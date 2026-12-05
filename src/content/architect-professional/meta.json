@@ -1,11 +1,11 @@
 {
  "exam": "architect-professional",
- "syncedAt": "2026-11-03T17:12:41.960Z",
- "contentHash": "09ff9e13aab8",
- "factsVerified": "2026-11-01",
+ "syncedAt": "2026-12-05T14:29:02.719Z",
+ "contentHash": "661c4c42ffc0",
+ "factsVerified": "2026-11-30",
  "counts": {
   "questions": 93,
-  "flashcards": 61,
+  "flashcards": 75,
   "guide": 3,
   "app": 10,
   "distinct": {

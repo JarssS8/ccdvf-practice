@@ -1,11 +1,11 @@
 {
  "exam": "architect-foundations",
- "syncedAt": "2026-11-03T17:06:05.463Z",
- "contentHash": "e740a273149c",
- "factsVerified": "2026-11-01",
+ "syncedAt": "2026-12-05T14:29:02.691Z",
+ "contentHash": "36d7d3459636",
+ "factsVerified": "2026-11-30",
  "counts": {
   "questions": 92,
-  "flashcards": 62,
+  "flashcards": 74,
   "guide": 12,
   "app": 0,
   "distinct": {

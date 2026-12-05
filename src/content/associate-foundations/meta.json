@@ -1,11 +1,11 @@
 {
  "exam": "associate-foundations",
- "syncedAt": "2026-11-03T17:06:05.368Z",
- "contentHash": "cb54f34ad149",
- "factsVerified": "2026-11-01",
+ "syncedAt": "2026-12-05T14:29:02.559Z",
+ "contentHash": "d102c338c385",
+ "factsVerified": "2026-11-30",
  "counts": {
   "questions": 83,
-  "flashcards": 61,
+  "flashcards": 75,
   "guide": 3,
   "app": 0,
   "distinct": {
