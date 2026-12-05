@@ -49,6 +49,69 @@
   "scope": "architect-foundations"
  },
  {
+  "id": "fc-57c65b6a7a",
+  "front": "Architect – Foundations: weight of Agentic architecture",
+  "back": "27%",
+  "kind": "blueprint",
+  "scope": "architect-foundations"
+ },
+ {
+  "id": "fc-c23f8283ab",
+  "front": "Architect – Foundations: weight of Claude Code workflows",
+  "back": "20%",
+  "kind": "blueprint",
+  "scope": "architect-foundations"
+ },
+ {
+  "id": "fc-3698f0478a",
+  "front": "Architect – Foundations: weight of Prompting, structured output",
+  "back": "20%",
+  "kind": "blueprint",
+  "scope": "architect-foundations"
+ },
+ {
+  "id": "fc-52177d1b86",
+  "front": "Architect – Foundations: weight of Tool design and MCP",
+  "back": "18%",
+  "kind": "blueprint",
+  "scope": "architect-foundations"
+ },
+ {
+  "id": "fc-9e274f2c57",
+  "front": "Architect – Foundations: weight of Context and reliability",
+  "back": "15%",
+  "kind": "blueprint",
+  "scope": "architect-foundations"
+ },
+ {
+  "id": "fc-637a16d19b",
+  "front": "Architect – Foundations: time limit and pass mark",
+  "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+  "kind": "facts",
+  "scope": "architect-foundations"
+ },
+ {
+  "id": "fc-0a788d86fb",
+  "front": "Architect – Foundations: how long the credential lasts",
+  "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+  "kind": "facts",
+  "scope": "architect-foundations"
+ },
+ {
+  "id": "fc-6017f4240f",
+  "front": "Architect – Foundations: does it count toward partner tier",
+  "back": "Counts toward partner tier",
+  "kind": "facts",
+  "scope": "architect-foundations"
+ },
+ {
+  "id": "fc-96e8ba0159",
+  "front": "Architect – Foundations: what to prepare with",
+  "back": "Claude Code in Action, Introduction to MCP, Building with the Claude API, Agent skills and subagents, The six published scenarios",
+  "kind": "facts",
+  "scope": "architect-foundations"
+ },
+ {
   "id": "fc-4072741bd6",
   "front": "Architect – Foundations: finish the rule: Agent loops need engineered termination, ...",
   "back": "Agent loops need engineered termination, not a token budget.",
@@ -112,6 +175,27 @@
   "scope": "architect-foundations"
  },
  {
+  "id": "fc-ab79f5f06b",
+  "front": "Which exams change on 7 December 2026",
+  "back": "Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
+  "id": "fc-fb6668a6e3",
+  "front": "What those three exams become on 7 December 2026",
+  "back": "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
+  "id": "fc-2184904c45",
+  "front": "What does not change on 7 December 2026",
+  "back": "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
   "id": "fc-0477602df0",
   "front": "Passing score on every Claude certification exam",
   "back": "720 on a scaled range of 100 to 1,000",
@@ -163,7 +247,7 @@
  {
   "id": "fc-c16f777e56",
   "front": "Free cancellation or reschedule window",
-  "back": "At least 24 hours before the appointment; inside that, the fee is forfeited",
+  "back": "One hour before an online exam, 48 hours before a test center exam; later than that, the fee is forfeited",
   "kind": "policy",
   "scope": "shared"
  },
@@ -310,7 +394,7 @@
  {
   "id": "fc-0f342a105e",
   "front": "Glossary: Cut score",
-  "back": "The passing threshold: 720 scaled, for all four exams",
+  "back": "The passing threshold: 720 scaled, for all five exams",
   "kind": "glossary",
   "scope": "shared"
  },

@@ -1,11 +1,11 @@
 {
  "exam": "developer-foundations",
- "syncedAt": "2026-11-13T17:48:35.185Z",
- "contentHash": "b0138e23014e",
- "factsVerified": "2026-11-01",
+ "syncedAt": "2026-12-05T14:29:02.626Z",
+ "contentHash": "91a4e1d54bdc",
+ "factsVerified": "2026-11-30",
  "counts": {
   "questions": 247,
-  "flashcards": 61,
+  "flashcards": 76,
   "guide": 3,
   "app": 4,
   "lotes": 160,
