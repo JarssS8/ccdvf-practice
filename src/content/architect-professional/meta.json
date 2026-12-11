@@ -1,21 +1,21 @@
 {
  "exam": "architect-professional",
- "syncedAt": "2026-11-03T17:12:41.960Z",
- "contentHash": "09ff9e13aab8",
- "factsVerified": "2026-11-01",
+ "syncedAt": "2026-12-11T22:05:52.976Z",
+ "contentHash": "16f28541429c",
+ "factsVerified": "2026-12-09",
  "counts": {
   "questions": 93,
-  "flashcards": 61,
+  "flashcards": 75,
   "guide": 3,
   "app": 10,
   "distinct": {
-   "Integration": 15,
-   "Solution Design & Architecture": 11,
-   "Evaluation, Testing & Optimization": 11,
-   "Governance, Safety & Risk Management": 11,
-   "Stakeholder Communication & Lifecycle Management": 11,
-   "Claude Models, Prompting & Context Engineering": 10,
-   "Developer Productivity & Operational Enablement": 6
+   "Integration": 16,
+   "Solution Design & Architecture": 0,
+   "Evaluation, Testing & Optimization": 1,
+   "Governance, Safety & Risk Management": 3,
+   "Stakeholder Communication & Lifecycle Management": 3,
+   "Claude Models, Prompting & Context Engineering": 5,
+   "Developer Productivity & Operational Enablement": 0
   }
  }
 }

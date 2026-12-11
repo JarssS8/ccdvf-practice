@@ -9,7 +9,7 @@
  {
   "id": "fc-c66eb61259",
   "front": "Architect – Professional: how many items",
-  "back": "63 items",
+  "back": "70 items, 60 scored",
   "kind": "facts",
   "scope": "architect-professional"
  },
@@ -23,21 +23,21 @@
  {
   "id": "fc-6e8074c20d",
   "front": "Architect – Professional: heaviest domain and its weight",
-  "back": "Integration at 19%",
+  "back": "Integration at 21%",
   "kind": "blueprint",
   "scope": "architect-professional"
  },
  {
   "id": "fc-6a99d6ddbe",
   "front": "Architect – Professional: lightest domain and its weight",
-  "back": "Developer enablement at 7%",
+  "back": "Stakeholders, lifecycle at 7%",
   "kind": "blueprint",
   "scope": "architect-professional"
  },
  {
   "id": "fc-6c58dd8b56",
   "front": "Architect – Professional: domains in weight order",
-  "back": "Integration 19% → Solution design 17% → Evaluation and testing 16% → Governance and risk 14% → Stakeholders, lifecycle 14% → Models and prompting 13% → Developer enablement 7%",
+  "back": "Integration 21% → Solution design 18% → Evaluation and testing 17% → Governance and risk 16% → Models and prompting 13% → Developer enablement 8% → Stakeholders, lifecycle 7%",
   "kind": "blueprint",
   "scope": "architect-professional"
  },
@@ -45,6 +45,83 @@
   "id": "fc-e5d676f4c1",
   "front": "Architect – Professional: who is it for",
   "back": "Architects governing systems at scale",
+  "kind": "facts",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-9082ebfb3e",
+  "front": "Architect – Professional: weight of Integration",
+  "back": "21%",
+  "kind": "blueprint",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-ec946ab5d6",
+  "front": "Architect – Professional: weight of Solution design",
+  "back": "18%",
+  "kind": "blueprint",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-addcae94d1",
+  "front": "Architect – Professional: weight of Evaluation and testing",
+  "back": "17%",
+  "kind": "blueprint",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-b9144a38bb",
+  "front": "Architect – Professional: weight of Governance and risk",
+  "back": "16%",
+  "kind": "blueprint",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-3efacac84b",
+  "front": "Architect – Professional: weight of Models and prompting",
+  "back": "13%",
+  "kind": "blueprint",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-45d314f5ed",
+  "front": "Architect – Professional: weight of Developer enablement",
+  "back": "8%",
+  "kind": "blueprint",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-581658b3de",
+  "front": "Architect – Professional: weight of Stakeholders, lifecycle",
+  "back": "7%",
+  "kind": "blueprint",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-c6b05ec58b",
+  "front": "Architect – Professional: time limit and pass mark",
+  "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+  "kind": "facts",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-91bc925b19",
+  "front": "Architect – Professional: how long the credential lasts",
+  "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+  "kind": "facts",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-64837ae985",
+  "front": "Architect – Professional: does it count toward partner tier",
+  "back": "No prerequisite. Foundations does not upgrade",
+  "kind": "facts",
+  "scope": "architect-professional"
+ },
+ {
+  "id": "fc-e7bb76b610",
+  "front": "Architect – Professional: what to prepare with",
+  "back": "MCP: Advanced Topics, Claude with Amazon Bedrock, Claude on Google Cloud, An end-to-end system you built, Anthropic engineering articles",
   "kind": "facts",
   "scope": "architect-professional"
  },
@@ -112,6 +189,27 @@
   "scope": "architect-professional"
  },
  {
+  "id": "fc-5ff24fb815",
+  "front": "Which exams were revised on 7 December 2026",
+  "back": "Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
+  "id": "fc-2eeb80a8c4",
+  "front": "What those three exams became on 7 December 2026",
+  "back": "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
+  "id": "fc-548cdf5bdf",
+  "front": "What the 7 December 2026 revision did not change",
+  "back": "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
   "id": "fc-0477602df0",
   "front": "Passing score on every Claude certification exam",
   "back": "720 on a scaled range of 100 to 1,000",
@@ -163,7 +261,7 @@
  {
   "id": "fc-c16f777e56",
   "front": "Free cancellation or reschedule window",
-  "back": "At least 24 hours before the appointment; inside that, the fee is forfeited",
+  "back": "One hour before an online exam, 48 hours before a test center exam; later than that, the fee is forfeited",
   "kind": "policy",
   "scope": "shared"
  },
@@ -268,7 +366,7 @@
  {
   "id": "fc-f027016441",
   "front": "Glossary: Domain weight",
-  "back": "The approximate share of scored items drawn from a domain, for example 33.1% for the Developer exam's Applications and integration domain",
+  "back": "The approximate share of scored items drawn from a domain, for example 20% for the Developer exam's Applications and integration domain",
   "kind": "glossary",
   "scope": "shared"
  },
@@ -303,7 +401,7 @@
  {
   "id": "fc-0f342a105e",
   "front": "Glossary: Cut score",
-  "back": "The passing threshold: 720 scaled, for all four exams",
+  "back": "The passing threshold: 720 scaled, for all five exams",
   "kind": "glossary",
   "scope": "shared"
  },

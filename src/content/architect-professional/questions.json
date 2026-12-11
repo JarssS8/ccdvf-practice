@@ -55,7 +55,7 @@
   "id": "architect-professional-practice-4",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "A bank wants a system that answers loan officers' policy questions with citations, and separately drafts decline letters from structured decision data. A vendor proposes one autonomous multi-agent system for both. What is the sounder architecture?",
   "options": {
    "A": "The proposed multi-agent system, since both tasks involve documents",
@@ -72,7 +72,7 @@
   "id": "architect-professional-practice-5",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "Your architecture review board asks why you chose a deterministic workflow over an autonomous agent for claims intake. Which justification reflects the tested decision framework?",
   "options": {
    "A": "Agents are a newer pattern and less proven in general",
@@ -89,13 +89,13 @@
   "id": "architect-professional-practice-6",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Evaluation, Testing & Optimization",
-  "question": "Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are \"good.\" What makes evaluation tractable?",
+  "domain": "Evaluation, Testing, and Optimization",
+  "question": "Legal review quality is subjective, and your team disagrees about whether the assistant's clause summaries are good. Two reviewers rank the same ten summaries differently, there is no single reference text per clause, and counsel has little time to give. What makes the evaluation tractable?",
   "options": {
-   "A": "Define a rubric with the failure modes that matter, build a labeled evaluation set with counsel, and combine rubric-based model grading with periodic human review",
-   "B": "Ship and count complaints",
-   "C": "Exact string match against one reference summary per clause",
-   "D": "Grade outputs by length"
+   "A": "Define a rubric with the failure modes that matter, build a labeled evaluation set with counsel, and combine rubric-based model grading with periodic human review.",
+   "B": "Ship it and count the complaints that come back, which is the only measure reflecting how it is really used.",
+   "C": "Exact string match against one reference summary per clause, scored as either correct or incorrect.",
+   "D": "Grade outputs by length, on the basis that a fuller summary has covered more of the clause it describes."
   },
   "answer": [
    "A"
@@ -106,7 +106,7 @@
   "id": "architect-professional-practice-7",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Evaluation, Testing & Optimization",
+  "domain": "Evaluation, Testing, and Optimization",
   "question": "A prompt change looks better in demos. Before rolling it to all users, what is the disciplined path?",
   "options": {
    "A": "Roll it out; demos are representative",
@@ -124,7 +124,7 @@
   "id": "architect-professional-practice-8",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Governance, Safety & Risk Management",
+  "domain": "Governance, Safety, and Risk Management",
   "question": "A healthcare client requires that no protected health information reach the model provider, while clinicians want free-text queries about patients. Which design meets both?",
   "options": {
    "A": "Trust clinicians to avoid typing identifiers",
@@ -142,7 +142,7 @@
   "id": "architect-professional-practice-9",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Stakeholder Communication & Lifecycle Management",
+  "domain": "Stakeholder Communication and Lifecycle Management",
   "question": "Your Claude solution's executive sponsor asks for \"99.9% accuracy or we cancel.\" Accuracy on the task plateaus near 92% with human review catching the rest. What is the architect's correct move?",
   "options": {
    "A": "Promise 99.9% and hope model upgrades close the gap",
@@ -159,7 +159,7 @@
   "id": "architect-professional-practice-10",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Developer Productivity & Operational Enablement",
+  "domain": "Developer Productivity and Operational Enablement",
   "question": "Three teams configure Claude Code independently: conventions drift, and new engineers take days to become productive. What is the enablement fix?",
   "options": {
    "A": "Ship a shared baseline: version-controlled team configuration, common skills and commands, and an onboarding path, with team-specific rules layered on top",
@@ -195,7 +195,7 @@
   "cert": "architect-professional",
   "source": "practice",
   "domain": "Integration",
-  "question": "An enterprise standardised on Google Cloud and requires identity, billing, and audit to run through existing controls. What follows?",
+  "question": "An enterprise standardized on Google Cloud and requires identity, billing, and audit to run through existing controls. What follows?",
   "options": {
    "A": "Deploy on Bedrock for feature parity",
    "B": "Use the Claude API and replicate the controls",
@@ -223,8 +223,7 @@
   "answer": [
    "D"
   ],
-  "rationale": "A single integration point is where cross-cutting concerns can be applied consistently and changed once. It does not reduce token cost (A) or remove the need to evaluate (B), and an extra hop generally adds latency (C).",
-  "dupGroup": "architect-professional-practice-13"
+  "rationale": "A single integration point is where cross-cutting concerns can be applied consistently and changed once. It does not reduce token cost (A) or remove the need to evaluate (B), and an extra hop generally adds latency (C)."
  },
  {
   "id": "architect-professional-practice-14",
@@ -248,12 +247,12 @@
   "cert": "architect-professional",
   "source": "practice",
   "domain": "Integration",
-  "question": "What is the most important consideration when a solution must run across two clouds?",
+  "question": "A solution must run on two clouds, because one region's data cannot leave it. The two platforms expose different model versions and different tool support, and the team holds a single evaluation suite written against the first of them. What is the most important consideration?",
   "options": {
-   "A": "Using identical prompts in both",
-   "B": "Establishing which behaviors must be identical and evaluating for those on each platform",
-   "C": "Choosing the cheaper platform for both",
-   "D": "Deploying to whichever region is nearest"
+   "A": "Using identical prompts in both, so that the two deployments cannot diverge in the way they are driven.",
+   "B": "Establishing which behaviors must be identical and evaluating for those on each platform.",
+   "C": "Choosing the cheaper platform for both, so that the second region does not raise the cost of a request.",
+   "D": "Deploying to whichever region is nearest the users, so that latency stays comparable across the two."
   },
   "answer": [
    "B"
@@ -264,7 +263,7 @@
   "id": "architect-professional-practice-16",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "A stakeholder asks for an autonomous agent to handle an end-to-end financial approval process. What should the architect establish first?",
   "options": {
    "A": "Which model to use",
@@ -281,7 +280,7 @@
   "id": "architect-professional-practice-17",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "Two designs meet the functional requirement. One is simpler and slightly less capable. What should decide?",
   "options": {
    "A": "The more capable design, since capability is the point",
@@ -299,7 +298,7 @@
   "id": "architect-professional-practice-18",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "A proposed architecture depends on the model behaving correctly for a control that regulation requires. What is the correct judgment?",
   "options": {
    "A": "Unacceptable: a required control must be enforced deterministically outside the model",
@@ -317,13 +316,13 @@
   "id": "architect-professional-practice-19",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Solution Design & Architecture",
-  "question": "What is the clearest sign that a solution has been over-engineered?",
+  "domain": "Solution Design and Architecture",
+  "question": "A review of a delivered solution finds a router between two models, an evaluation suite, a human approval step, a caching layer nothing reads from, and a second retrieval path that no requirement mentions. The team asks which of these indicates over-engineering. What is the clearest sign?",
   "options": {
-   "A": "It uses more than one model",
-   "B": "Components exist that no stated requirement depends on",
-   "C": "It has an evaluation suite",
-   "D": "It includes a human approval step"
+   "A": "It uses more than one model, which doubles the surface that has to be evaluated and then maintained.",
+   "B": "Components exist that no stated requirement depends on.",
+   "C": "It has an evaluation suite, which adds work to every change anybody makes to the system afterwards.",
+   "D": "It includes a human approval step, which reintroduces the delay that automation was meant to remove."
   },
   "answer": [
    "B"
@@ -334,13 +333,13 @@
   "id": "architect-professional-practice-20",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Evaluation, Testing & Optimization",
-  "question": "What must exist before a solution can be said to be ready for production?",
+  "domain": "Evaluation, Testing, and Optimization",
+  "question": "A steering group is asked to approve a solution for production. The sponsor was impressed by the demonstration, engineering is comfortable with it, and the cost estimate is signed off. Asked what accuracy it reaches on real cases, nobody in the room has a figure. What must exist first?",
   "options": {
-   "A": "A demonstration that impressed stakeholders",
-   "B": "Agreement from the engineering team",
-   "C": "A defined success criterion and measured performance against representative data",
-   "D": "A completed cost estimate"
+   "A": "A demonstration that impressed stakeholders, which showed the system handling a real case from end to end.",
+   "B": "Agreement from the engineering team, who are closest to how the system actually behaves in practice.",
+   "C": "A defined success criterion and measured performance against representative data.",
+   "D": "A completed cost estimate, which establishes that the solution can be afforded at the volume expected."
   },
   "answer": [
    "C"
@@ -352,7 +351,7 @@
   "id": "architect-professional-practice-21",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Evaluation, Testing & Optimization",
+  "domain": "Evaluation, Testing, and Optimization",
   "question": "An evaluation set is drawn entirely from cases the system already handles well. What is the consequence?",
   "options": {
    "A": "It gives a reliable measure of quality",
@@ -370,7 +369,7 @@
   "id": "architect-professional-practice-22",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Evaluation, Testing & Optimization",
+  "domain": "Evaluation, Testing, and Optimization",
   "question": "A prompt change improves the target metric but degrades an unmeasured behavior. How is this best prevented?",
   "options": {
    "A": "Maintaining a regression suite that covers behaviors the system must not lose",
@@ -387,13 +386,13 @@
   "id": "architect-professional-practice-23",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Evaluation, Testing & Optimization",
-  "question": "What should trigger re-evaluation of a deployed solution?",
+  "domain": "Evaluation, Testing, and Optimization",
+  "question": "A deployed solution was evaluated once, at launch. Since then the model version has changed, the prompt has been edited twice, and the mix of incoming documents has shifted toward a new product line. No incident has been reported and costs are flat. What should trigger re-evaluation?",
   "options": {
-   "A": "Only a reported incident",
-   "B": "A change to the model, the prompt, the data distribution, or the requirement",
-   "C": "A fixed annual schedule",
-   "D": "A change in cost"
+   "A": "Only a reported incident, since that is the point at which a problem is known to exist at all.",
+   "B": "A change to the model, the prompt, the data distribution, or the requirement.",
+   "C": "A fixed annual schedule, which guarantees the solution is re-checked at a predictable and planned interval.",
+   "D": "A change in cost, which is the clearest available signal that something about the system has moved."
   },
   "answer": [
    "B"
@@ -404,31 +403,30 @@
   "id": "architect-professional-practice-24",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Governance, Safety & Risk Management",
-  "question": "How should an architect treat a request to log full prompts and responses for audit?",
+  "domain": "Governance, Safety, and Risk Management",
+  "question": "An architect receives a request from internal audit to retain full prompts and responses for seven years. The prompts carry patient identifiers, the retention period was copied from another system's policy, and nobody has asked what questions the audit needs to answer. How should it be treated?",
   "options": {
-   "A": "Implement it, since audit requirements take precedence",
-   "B": "Refuse, since logging creates risk",
-   "C": "Establish what the audit actually requires, since prompts and responses may contain personal or confidential data",
-   "D": "Log responses only"
+   "A": "Implement it as specified, since audit requirements take precedence over the other design concerns here.",
+   "B": "Refuse, since retaining prompts and responses for seven years creates risk out of proportion to the benefit.",
+   "C": "Establish what the audit actually requires, since prompts and responses may contain personal or confidential data.",
+   "D": "Log responses only, which keeps a record of what the system said without storing the identifiers at all."
   },
   "answer": [
    "C"
   ],
-  "rationale": "Audit and data protection are both real constraints, and the design must satisfy the audit purpose without retaining more than is warranted. Blanket implementation (A) and blanket refusal (B) ignore one side, and a partial rule (D) is arbitrary without knowing the requirement.",
-  "dupGroup": "architect-professional-practice-24"
+  "rationale": "Audit and data protection are both real constraints, and the design must satisfy the audit purpose without retaining more than is warranted. Blanket implementation (A) and blanket refusal (B) ignore one side, and a partial rule (D) is arbitrary without knowing the requirement."
  },
  {
   "id": "architect-professional-practice-25",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Governance, Safety & Risk Management",
-  "question": "What is the correct treatment of content retrieved from an untrusted source before it reaches the model?",
+  "domain": "Governance, Safety, and Risk Management",
+  "question": "A support agent retrieves customer-supplied attachments and web pages, then acts on what it reads using tools that can issue refunds. The proposals for making this safe are scanning for known attack strings, instructing the model to ignore embedded instructions, and requiring TLS. What is the correct treatment of that retrieved content?",
   "options": {
-   "A": "It is safe once scanned for known attack strings",
-   "B": "It is safe if the model is instructed to disregard instructions within it",
-   "C": "It is safe if it comes over an encrypted channel",
-   "D": "It is untrusted data throughout, and the model's authority must be bounded regardless of its content"
+   "A": "It is safe once scanned for known attack strings, since that removes the payloads actually seen in practice.",
+   "B": "It is safe if the model is instructed to disregard any instructions that are contained within it.",
+   "C": "It is safe if it arrives over an encrypted channel, which prevents tampering while it is in transit.",
+   "D": "It is untrusted data throughout, and the model's authority must be bounded regardless of its content."
   },
   "answer": [
    "D"
@@ -439,43 +437,42 @@
   "id": "architect-professional-practice-26",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Governance, Safety & Risk Management",
-  "question": "Who is accountable for a wrong decision produced by an automated Claude workflow?",
+  "domain": "Governance, Safety, and Risk Management",
+  "question": "An automated workflow sets a customer's renewal price, gets it wrong, and the customer takes the matter to the ombudsman. A vendor supplied the model, a contractor wrote the prompt, and the deploying company configured the workflow and ran it unsupervised. Who is accountable for the decision?",
   "options": {
-   "A": "The organization that deployed the workflow",
-   "B": "The model provider",
-   "C": "The engineer who wrote the prompt",
-   "D": "Nobody, since the output was automated"
+   "A": "The organization that deployed the workflow.",
+   "B": "The model provider, whose model generated the price that was then quoted to the customer.",
+   "C": "The engineer who wrote the prompt, since the prompt is what produced the behavior in question.",
+   "D": "Nobody, since the output was produced automatically rather than decided on by any person."
   },
   "answer": [
    "A"
   ],
-  "rationale": "Deploying an automated decision means owning its outcomes, which is why the boundaries of automation are an architectural decision. The provider (B) supplies a capability, individual authorship (C) does not transfer organizational responsibility, and automation does not remove accountability (D).",
-  "dupGroup": "architect-professional-practice-26"
+  "rationale": "Deploying an automated decision means owning its outcomes, which is why the boundaries of automation are an architectural decision. The provider (B) supplies a capability, individual authorship (C) does not transfer organizational responsibility, and automation does not remove accountability (D)."
  },
  {
   "id": "architect-professional-practice-27",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Stakeholder Communication & Lifecycle Management",
+  "domain": "Stakeholder Communication and Lifecycle Management",
   "question": "An executive sponsor asks for a single number showing how good the solution is. What is the right response?",
   "options": {
    "A": "Provide the headline accuracy figure",
    "B": "Provide the measure that matches the decision they face, with its limits stated",
-   "C": "Explain that quality cannot be summarised",
+   "C": "Explain that quality cannot be summarized",
    "D": "Provide the model's benchmark score"
   },
   "answer": [
    "B"
   ],
-  "rationale": "A useful metric is one tied to the decision at hand and honest about what it does not cover. A bare accuracy figure (A) and a benchmark score (D) can mislead, and refusing to summarise (C) fails the sponsor.",
+  "rationale": "A useful metric is one tied to the decision at hand and honest about what it does not cover. A bare accuracy figure (A) and a benchmark score (D) can mislead, and refusing to summarize (C) fails the sponsor.",
   "dupGroup": "architect-professional-practice-27"
  },
  {
   "id": "architect-professional-practice-28",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Stakeholder Communication & Lifecycle Management",
+  "domain": "Stakeholder Communication and Lifecycle Management",
   "question": "A pilot succeeded with ten users and the business wants to roll out to two thousand. What should the architect raise first?",
   "options": {
    "A": "The cost of additional licenses",
@@ -493,77 +490,75 @@
   "id": "architect-professional-practice-29",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Stakeholder Communication & Lifecycle Management",
-  "question": "What most reduces the risk that a delivered solution decays after handover?",
+  "domain": "Stakeholder Communication and Lifecycle Management",
+  "question": "A solution is delivered with complete documentation, a six-month warranty, and training for every user. Eighteen months on, the data has shifted, nobody has re-run the evaluation, and no one is named as responsible for it. What most reduces the risk that it decays after handover?",
   "options": {
-   "A": "Full documentation at delivery",
-   "B": "A longer warranty period",
-   "C": "Training every user",
-   "D": "A named owner with a defined routine for evaluation, monitoring, and update"
+   "A": "Full documentation at delivery, which records how the system works for whoever happens to inherit it.",
+   "B": "A longer warranty period, so that defects found after handover remain the builder's responsibility to fix.",
+   "C": "Training every user, so the people relying on the system understand what it can and cannot do for them.",
+   "D": "A named owner with a defined routine for evaluation, monitoring, and update."
   },
   "answer": [
    "D"
   ],
-  "rationale": "Decay is prevented by ongoing ownership and a routine, not by artefacts produced once. Documentation (A) and training (C) age, and a warranty (B) covers defects rather than drift."
+  "rationale": "Decay is prevented by ongoing ownership and a routine, not by artifacts produced once. Documentation (A) and training (C) age, and a warranty (B) covers defects rather than drift."
  },
  {
   "id": "architect-professional-practice-30",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Claude Models, Prompting & Context Engineering",
-  "question": "How should an architect choose a model for a solution with several different tasks?",
+  "domain": "Claude Models, Prompting, and Context Engineering",
+  "question": "A contact-center solution has a routing step at very high volume, a sentiment check, a long call-transcript summary, and an escalation recommendation. The team would like one decision covering all four, to keep operations simple. How should the architect choose a model?",
   "options": {
-   "A": "Match each task to the smallest model that meets its requirement, and evaluate the choices",
-   "B": "One model for everything, for simplicity",
-   "C": "The largest model for everything, for safety",
-   "D": "The newest model for everything"
+   "A": "Match each task to the smallest model that meets its requirement, and evaluate the choices made.",
+   "B": "One model for everything, for the simplicity of a single configuration to run and to monitor.",
+   "C": "The largest model for everything, so that no task is ever constrained by the capability behind it.",
+   "D": "The newest model for everything, since the most recent release is the most capable one available."
   },
   "answer": [
    "A"
   ],
-  "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate while evidence supports the choice. Uniform choices (B, C, D) optimise for convenience rather than fit.",
-  "dupGroup": "architect-professional-practice-30"
+  "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate while evidence supports the choice. Uniform choices (B, C, D) optimize for convenience rather than fit."
  },
  {
   "id": "architect-professional-practice-31",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Claude Models, Prompting & Context Engineering",
-  "question": "What is the correct treatment of the context window in a production design?",
+  "domain": "Claude Models, Prompting, and Context Engineering",
+  "question": "A production retrieval design pulls twenty passages, prepends a four-thousand-token instruction block, and carries a conversation history that grows throughout the day. Answers degrade as the day goes on. The proposal is to retrieve more passages and move to a larger window. What is the correct treatment of the context window?",
   "options": {
-   "A": "A capacity to fill as fully as possible",
-   "B": "A budget to allocate deliberately between instructions, retrieved material, and working state",
-   "C": "A limit that only matters for long documents",
-   "D": "A setting to raise when quality drops"
+   "A": "A capacity to fill as fully as possible, since anything left unused is simply headroom going to waste.",
+   "B": "A budget to allocate deliberately between instructions, retrieved material, and working state.",
+   "C": "A limit that only matters for long documents, which are the only inputs large enough to reach it.",
+   "D": "A setting to raise whenever quality drops, since more room allows more context to be supplied at once."
   },
   "answer": [
    "B"
   ],
-  "rationale": "Context is a scarce resource whose allocation determines quality, so it is designed rather than consumed. Filling it (A) invites dilution, it matters well beyond long documents (C), and enlarging it (D) does not fix an allocation problem.",
-  "dupGroup": "architect-professional-practice-31"
+  "rationale": "Context is a scarce resource whose allocation determines quality, so it is designed rather than consumed. Filling it (A) invites dilution, it matters well beyond long documents (C), and enlarging it (D) does not fix an allocation problem."
  },
  {
   "id": "architect-professional-practice-32",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Claude Models, Prompting & Context Engineering",
+  "domain": "Claude Models, Prompting, and Context Engineering",
   "question": "A solution's prompts are maintained by three teams and have diverged. What is the appropriate remedy?",
   "options": {
    "A": "Appoint one team to own all prompting",
    "B": "Freeze the prompts",
-   "C": "Version the prompts as artefacts with defined ownership, review, and evaluation on change",
+   "C": "Version the prompts as artifacts with defined ownership, review, and evaluation on change",
    "D": "Move all prompts into the system prompt"
   },
   "answer": [
    "C"
   ],
-  "rationale": "Prompts that determine production behavior deserve the same lifecycle as code. Centralising ownership (A) may not fit the organization, freezing (B) blocks improvement, and relocation (D) does not address governance."
+  "rationale": "Prompts that determine production behavior deserve the same lifecycle as code. Centralizing ownership (A) may not fit the organization, freezing (B) blocks improvement, and relocation (D) does not address governance."
  },
  {
   "id": "architect-professional-practice-33",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Developer Productivity & Operational Enablement",
+  "domain": "Developer Productivity and Operational Enablement",
   "question": "An organization wants consistent Claude Code practice across many repositories. What is the most durable approach?",
   "options": {
    "A": "A written policy circulated by email",
@@ -581,25 +576,24 @@
   "id": "architect-professional-practice-34",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Developer Productivity & Operational Enablement",
-  "question": "What is the most useful measure of whether a developer enablement program is working?",
+  "domain": "Developer Productivity and Operational Enablement",
+  "question": "A developer enablement program reports four hundred people trained, ninety-two percent license utilization, and two million tool calls last quarter. The engineering director asks whether review turnaround and defect escape rate have moved, and nobody has looked. What is the most useful measure of whether the program is working?",
   "options": {
-   "A": "Change in the outcomes the tooling was adopted to improve",
-   "B": "The number of people trained",
-   "C": "License utilization",
-   "D": "The volume of tool calls"
+   "A": "Change in the outcomes the tooling was adopted to improve.",
+   "B": "The number of people trained, which shows how far the program has reached across the organization.",
+   "C": "License utilization, which shows that what the organization paid for is actually being used.",
+   "D": "The volume of tool calls, which shows how heavily the tooling is exercised from day to day."
   },
   "answer": [
    "A"
   ],
-  "rationale": "Enablement is justified by the outcome it moves, which is what should be measured. Attendance (B), utilization (C), and activity (D) measure uptake rather than benefit.",
-  "dupGroup": "architect-professional-practice-34"
+  "rationale": "Enablement is justified by the outcome it moves, which is what should be measured. Attendance (B), utilization (C), and activity (D) measure uptake rather than benefit."
  },
  {
   "id": "architect-professional-practice-35",
   "cert": "architect-professional",
   "source": "practice",
-  "domain": "Developer Productivity & Operational Enablement",
+  "domain": "Developer Productivity and Operational Enablement",
   "question": "A team reports that Claude Code helps with new code but hurts on a legacy service. What should the architect investigate?",
   "options": {
    "A": "Whether the team needs more training",
@@ -616,7 +610,7 @@
   "id": "architect-professional-mock1-1",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "A retailer wants Claude to answer product questions from a 40,000-document catalog that changes daily. Which architecture fits?",
   "options": {
    "A": "Fine-tune a model on the catalog nightly",
@@ -667,13 +661,13 @@
   "id": "architect-professional-mock1-4",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Evaluation, Testing & Optimization",
-  "question": "Which evaluation design best fits a summarization feature where quality is subjective?",
+  "domain": "Evaluation, Testing, and Optimization",
+  "question": "A summarization feature is going to production. Quality is subjective: two reviewers often disagree about which of two summaries is better, and there are no reference summaries for most of the inputs. The team needs an evaluation it can run on every change. Which design best fits?",
   "options": {
-   "A": "Exact match against reference summaries",
-   "B": "A rubric covering the failure modes that matter, applied by model graders and periodically audited by humans on a labeled set",
-   "C": "Average output length compared to references",
-   "D": "User thumbs-up counts alone"
+   "A": "Exact match against reference summaries, scoring a summary as correct only when it matches one of them.",
+   "B": "A rubric covering the failure modes that matter, applied by model graders and periodically audited by humans on a labeled set.",
+   "C": "Average output length compared with the references, on the basis that length tracks how complete a summary is.",
+   "D": "User thumbs-up counts alone, collected from the feature itself once it is in front of real people."
   },
   "answer": [
    "B"
@@ -684,13 +678,13 @@
   "id": "architect-professional-mock1-5",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Evaluation, Testing & Optimization",
-  "question": "Before a prompt change reaches all users, what is the disciplined sequence?",
+  "domain": "Evaluation, Testing, and Optimization",
+  "question": "A prompt change is expected to improve a classifier's handling of ambiguous cases. The team has a regression set, live traffic it can split, and metrics agreed in advance. Someone suggests simply shipping it and watching for complaints. What is the disciplined sequence before it reaches all users?",
   "options": {
-   "A": "Ship it and monitor complaints",
-   "B": "Team vote followed by rollout",
-   "C": "Regression evaluation, then a controlled A/B against the current prompt on predefined metrics, then rollout",
-   "D": "Rollout with a feedback form"
+   "A": "Ship it and monitor complaints, which is the fastest way to learn how the change behaves on real traffic.",
+   "B": "A team vote on the change, followed by rollout once there is agreement that it reads better than the current one.",
+   "C": "Regression evaluation, then a controlled A/B against the current prompt on predefined metrics, then rollout.",
+   "D": "Rollout accompanied by a feedback form, so that users can report anything which seems wrong to them."
   },
   "answer": [
    "C"
@@ -702,7 +696,7 @@
   "id": "architect-professional-mock1-6",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Governance, Safety & Risk Management",
+  "domain": "Governance, Safety, and Risk Management",
   "question": "A hospital system requires that protected health information never reach the model provider, while clinicians need free-text search. Which design satisfies both?",
   "options": {
    "A": "A policy instructing clinicians not to type identifiers",
@@ -720,13 +714,13 @@
   "id": "architect-professional-mock1-7",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Governance, Safety & Risk Management",
-  "question": "Which is the correct application of human-in-the-loop review at scale?",
+  "domain": "Governance, Safety, and Risk Management",
+  "question": "A claims system processes forty thousand cases a month. Reviewing all of them is not affordable, and the team holds both a confidence signal per case and the payout value at stake. Proposals include reviewing everything, a random tenth, or only what customers complain about. What is the correct application of human review at scale?",
   "options": {
-   "A": "Route by confidence and consequence, so low-confidence and high-impact cases reach humans while routine cases flow through",
-   "B": "Review every output regardless of risk",
-   "C": "Review a fixed 10% sample chosen at random",
-   "D": "Review only what users complain about"
+   "A": "Route by confidence and consequence, so low-confidence and high-impact cases reach humans while routine cases flow through.",
+   "B": "Review every output regardless of risk, so that nothing reaches a customer without a person having read it first.",
+   "C": "Review a fixed ten percent sample chosen at random, which gives an unbiased estimate of the system's quality.",
+   "D": "Review only what users complain about, which concentrates the effort where harm has actually been reported."
   },
   "answer": [
    "A"
@@ -737,7 +731,7 @@
   "id": "architect-professional-mock1-8",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Stakeholder Communication & Lifecycle Management",
+  "domain": "Stakeholder Communication and Lifecycle Management",
   "question": "An executive sponsor demands a single accuracy number for a system whose performance varies sharply by document type. What does a competent architect present?",
   "options": {
    "A": "The highest observed number",
@@ -754,7 +748,7 @@
   "id": "architect-professional-mock1-9",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Governance, Safety & Risk Management",
+  "domain": "Governance, Safety, and Risk Management",
   "question": "Your design must satisfy GDPR for EU customer data. Which requirement most directly shapes the architecture?",
   "options": {
    "A": "Response latency targets",
@@ -771,13 +765,13 @@
   "id": "architect-professional-mock1-10",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Solution Design & Architecture",
-  "question": "Which is the correct reason to prefer a workflow over an agent for a document intake process?",
+  "domain": "Solution Design and Architecture",
+  "question": "A document intake process always runs the same four steps in the same order: classify, extract, validate, route. Each step's output is checkable and the path never varies from one document to the next. An architect is asked why a workflow is preferred over an agent here. Which is the correct reason?",
   "options": {
-   "A": "Workflows are always more accurate",
-   "B": "Agents cannot process documents",
-   "C": "Workflows use less context",
-   "D": "The processing path is known in advance, so deterministic orchestration is cheaper, testable, and auditable"
+   "A": "Workflows are always more accurate than agents on document work of this particular kind.",
+   "B": "Agents cannot process documents, which makes them unsuitable for an intake pipeline from the outset.",
+   "C": "Workflows use less context, and that is what makes them cheaper to run at the volumes involved here.",
+   "D": "The processing path is known in advance, so deterministic orchestration is cheaper, testable, and auditable."
   },
   "answer": [
    "D"
@@ -788,7 +782,7 @@
   "id": "architect-professional-mock1-11",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Claude Models, Prompting & Context Engineering",
+  "domain": "Claude Models, Prompting, and Context Engineering",
   "question": "An application sends an identical 12,000-token policy preamble on every request. Which optimization addresses both latency and cost?",
   "options": {
    "A": "Ordering the static preamble first and enabling prompt caching",
@@ -806,13 +800,13 @@
   "id": "architect-professional-mock1-12",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Stakeholder Communication & Lifecycle Management",
-  "question": "What belongs in an architecture decision record for a Claude system?",
+  "domain": "Stakeholder Communication and Lifecycle Management",
+  "question": "A team is writing an architecture decision record for its choice to host the agent loop itself rather than use a managed service. The drafts variously record only the final design, the people who were in the room, and the delivery timeline. What belongs in the record?",
   "options": {
-   "A": "The final design only",
-   "B": "The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice",
-   "C": "The team members involved",
-   "D": "The implementation timeline"
+   "A": "The final design only, since that is what anyone reading the record later will actually need to work from.",
+   "B": "The decision, the alternatives considered, the tradeoffs, and the constraints that drove the choice.",
+   "C": "The team members involved, so that later questions about it can be directed to the right people.",
+   "D": "The implementation timeline, so that the record doubles as the plan for delivering the work it describes."
   },
   "answer": [
    "B"
@@ -823,13 +817,13 @@
   "id": "architect-professional-mock1-13",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Evaluation, Testing & Optimization",
-  "question": "Observability for a production agent should capture which of the following to make incidents diagnosable?",
+  "domain": "Evaluation, Testing, and Optimization",
+  "question": "An agent in production failed once last month and has not reproduced the fault since. The team has its final outputs, aggregate latency charts, and a feedback widget. None of those explains which tool call or retrieved document led the agent astray. What should observability capture to make incidents diagnosable?",
   "options": {
-   "A": "Final outputs only",
-   "B": "Aggregate latency metrics only",
-   "C": "Traces of tool calls, retrieved context, and decision points alongside outputs",
-   "D": "User feedback only"
+   "A": "Final outputs only, read closely for the point at which the agent's reasoning first went wrong.",
+   "B": "Aggregate latency metrics only, which show the moment the system's behavior departed from its normal range.",
+   "C": "Traces of tool calls, retrieved context, and decision points alongside the outputs themselves.",
+   "D": "User feedback only, since the people affected by a failure are best placed to describe what went wrong."
   },
   "answer": [
    "C"
@@ -840,7 +834,7 @@
   "id": "architect-professional-mock1-14",
   "cert": "architect-professional",
   "source": "mock-1",
-  "domain": "Developer Productivity & Operational Enablement",
+  "domain": "Developer Productivity and Operational Enablement",
   "question": "A partner team wants to adopt your Claude Code setup. What makes adoption durable rather than a one-time handoff?",
   "options": {
    "A": "A recorded walkthrough",
@@ -858,12 +852,12 @@
   "cert": "architect-professional",
   "source": "mock-1",
   "domain": "Integration",
-  "question": "Which change best reduces risk in an agent that can both read and modify production records?",
+  "question": "An agent can both read and modify production customer records. At present one credential grants both, every modification is logged for later review, and the system prompt asks the model to be careful. A wrong write has already reached a customer. Which change best reduces the risk?",
   "options": {
-   "A": "Separating read and write capabilities, granting write access only where the role requires it, and gating writes behind explicit approval",
-   "B": "Logging modifications for later review",
-   "C": "Requiring a longer system prompt about caution",
-   "D": "Running the agent during business hours only"
+   "A": "Separating read and write capabilities, granting write access only where the role requires it, and gating writes behind explicit approval.",
+   "B": "Logging modifications for later review, so that any wrong write can be found and corrected after the fact.",
+   "C": "Requiring a longer system prompt about caution, setting out when a modification is and is not appropriate.",
+   "D": "Running the agent during business hours only, so that somebody is always available at the time it acts."
   },
   "answer": [
    "A"
@@ -893,7 +887,7 @@
   "cert": "architect-professional",
   "source": "mock-2",
   "domain": "Integration",
-  "question": "An enterprise standardised on Google Cloud wants identity and audit handled by existing controls. What follows?",
+  "question": "An enterprise standardized on Google Cloud wants identity and audit handled by existing controls. What follows?",
   "options": {
    "A": "Deploy through Vertex AI so the platform's identity, billing, and audit apply",
    "B": "Use the Claude API and rebuild the controls",
@@ -911,24 +905,23 @@
   "cert": "architect-professional",
   "source": "mock-2",
   "domain": "Integration",
-  "question": "What is the main architectural benefit of routing all model traffic through one internal service?",
+  "question": "Six teams each call the model directly, with their own key, retry logic, and logging format. A security review asks who can see which prompts, and nobody can answer in one place. An architect proposes routing all model traffic through a single internal service. What is the main architectural benefit?",
   "options": {
-   "A": "Lower token prices",
-   "B": "It removes the need for evaluation",
-   "C": "It guarantees lower latency",
-   "D": "Authentication, rate limiting, logging, and routing are applied consistently in one place"
+   "A": "Lower token prices, since the traffic then arrives as one large account rather than as six smaller ones.",
+   "B": "It removes the need for evaluation, since one service can be tested once on behalf of all six teams at once.",
+   "C": "It guarantees lower latency, since the shared service sits closer to the model than the individual teams do.",
+   "D": "Authentication, rate limiting, logging, and routing are applied consistently in one place."
   },
   "answer": [
    "D"
   ],
-  "rationale": "A single integration point is where cross-cutting concerns are enforced and changed once. It does not change unit price (A), remove evaluation (B), or reduce latency (C)",
-  "dupGroup": "architect-professional-practice-13"
+  "rationale": "A single integration point is where cross-cutting concerns are enforced and changed once. It does not change unit price (A), remove evaluation (B), or reduce latency (C)"
  },
  {
   "id": "architect-professional-mock2-4",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "Two designs both satisfy the requirement; one is materially simpler. What decides?",
   "options": {
    "A": "The more capable design, since headroom is valuable",
@@ -946,7 +939,7 @@
   "id": "architect-professional-mock2-5",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "A required compliance control depends on the model behaving correctly. What is the correct judgment?",
   "options": {
    "A": "Acceptable if measured accuracy is very high",
@@ -964,13 +957,13 @@
   "id": "architect-professional-mock2-6",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Solution Design & Architecture",
-  "question": "Where should the boundary of automation be drawn in a solution that makes customer-affecting decisions?",
+  "domain": "Solution Design and Architecture",
+  "question": "A solution decides whether to decline a customer's insurance claim. The model performs well in testing, the budget would stretch to automating the decision outright, and the client has asked for it to be fully automatic. Where should the boundary of automation be drawn?",
   "options": {
-   "A": "Wherever the model performs well in testing",
-   "B": "As far as the budget allows",
-   "C": "At whatever the client requests",
-   "D": "Where accountability for the decision sits, keeping those decisions with a person"
+   "A": "Wherever the model performs well in testing, since measured performance is the best evidence the team has.",
+   "B": "As far as the budget allows, since the saving is the reason the project was commissioned in the first place.",
+   "C": "At whatever the client requests, since they own the process and carry its commercial risk themselves.",
+   "D": "Where accountability for the decision sits, keeping those decisions with a person."
   },
   "answer": [
    "D"
@@ -981,13 +974,13 @@
   "id": "architect-professional-mock2-7",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Evaluation, Testing & Optimization",
-  "question": "What must exist before a solution is declared production-ready?",
+  "domain": "Evaluation, Testing, and Optimization",
+  "question": "A team wants to declare a solution production-ready. It has demonstrated well to stakeholders, the engineering team has signed off, and the cost model is complete. Nobody has yet written down what good enough means, or measured the solution against it. What must exist first?",
   "options": {
-   "A": "A defined success criterion and measured performance against representative data",
-   "B": "A successful demonstration",
-   "C": "Sign-off from the engineering team",
-   "D": "A completed cost model"
+   "A": "A defined success criterion and measured performance against representative data.",
+   "B": "A successful demonstration, which shows the solution working end to end on a realistic case.",
+   "C": "Sign-off from the engineering team, who understand the system better than anybody else involved does.",
+   "D": "A completed cost model, which establishes that the solution is affordable to run at the volumes expected."
   },
   "answer": [
    "A"
@@ -999,7 +992,7 @@
   "id": "architect-professional-mock2-8",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Evaluation, Testing & Optimization",
+  "domain": "Evaluation, Testing, and Optimization",
   "question": "An evaluation set contains only cases the system already handles. What is the effect?",
   "options": {
    "A": "It provides a reliable quality measure",
@@ -1017,43 +1010,41 @@
   "id": "architect-professional-mock2-9",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Governance, Safety & Risk Management",
-  "question": "How should a request to log every prompt and response for audit be handled?",
+  "domain": "Governance, Safety, and Risk Management",
+  "question": "Compliance asks that every prompt and response be logged for audit. The prompts contain customer records, and nobody on the team yet knows what retention, access control, or scope the audit actually calls for. How should the request be handled?",
   "options": {
-   "A": "Implement it, since audit takes precedence",
-   "B": "Decline, because logging creates risk",
-   "C": "Log responses but not prompts",
-   "D": "Establish what the audit requires, because prompts and responses may contain personal or confidential data"
+   "A": "Implement it as asked, since an audit requirement takes precedence over the other considerations in play.",
+   "B": "Decline, because logging prompts and responses concentrates sensitive material in a single store.",
+   "C": "Log responses but not prompts, since the prompts are where the customer records actually appear.",
+   "D": "Establish what the audit requires, because prompts and responses may contain personal or confidential data."
   },
   "answer": [
    "D"
   ],
-  "rationale": "Audit and data protection are both real, and the design must serve the audit purpose without retaining more than warranted. Blanket action (A) or refusal (B) ignores one side, and an arbitrary split (C) is unjustified",
-  "dupGroup": "architect-professional-practice-24"
+  "rationale": "Audit and data protection are both real, and the design must serve the audit purpose without retaining more than warranted. Blanket action (A) or refusal (B) ignores one side, and an arbitrary split (C) is unjustified"
  },
  {
   "id": "architect-professional-mock2-10",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Governance, Safety & Risk Management",
-  "question": "Who is accountable when an automated Claude workflow produces a harmful decision?",
+  "domain": "Governance, Safety, and Risk Management",
+  "question": "An automated workflow declines a loan application incorrectly, and the customer complains to the regulator. The prompt was written by one engineer, the model is a vendor's, and no person reviewed the decision before it was issued. Who is accountable for the outcome?",
   "options": {
-   "A": "The model provider",
-   "B": "The engineer who wrote the prompt",
-   "C": "The organization that deployed it",
-   "D": "No one, because the decision was automated"
+   "A": "The model provider, whose model produced the output on which the decision was ultimately based.",
+   "B": "The engineer who wrote the prompt, since the prompt is what determined how the model behaved here.",
+   "C": "The organization that deployed it.",
+   "D": "No one, because the decision was taken automatically rather than by any particular person."
   },
   "answer": [
    "C"
   ],
-  "rationale": "Deploying an automated decision means owning its outcomes. The provider (A) supplies a capability, individual authorship (B) does not transfer organizational responsibility, and automation does not remove accountability (D)",
-  "dupGroup": "architect-professional-practice-26"
+  "rationale": "Deploying an automated decision means owning its outcomes. The provider (A) supplies a capability, individual authorship (B) does not transfer organizational responsibility, and automation does not remove accountability (D)"
  },
  {
   "id": "architect-professional-mock2-11",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Stakeholder Communication & Lifecycle Management",
+  "domain": "Stakeholder Communication and Lifecycle Management",
   "question": "A sponsor asks for one number that shows whether the solution is working. What is the right response?",
   "options": {
    "A": "Give the headline accuracy figure",
@@ -1071,7 +1062,7 @@
   "id": "architect-professional-mock2-12",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Stakeholder Communication & Lifecycle Management",
+  "domain": "Stakeholder Communication and Lifecycle Management",
   "question": "A ten-user pilot is about to expand to two thousand users. What should the architect raise first?",
   "options": {
    "A": "Which assumptions held at ten users and may not hold at two thousand",
@@ -1089,43 +1080,41 @@
   "id": "architect-professional-mock2-13",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Claude Models, Prompting & Context Engineering",
-  "question": "How should a model be chosen for a solution containing several distinct tasks?",
+  "domain": "Claude Models, Prompting, and Context Engineering",
+  "question": "A solution contains four distinct tasks: a short classification, a long-document summary, a single-field extraction, and a multi-step plan. The team is deciding what model each should use, and the proposals run from one model everywhere to the largest available everywhere. How should the choice be made?",
   "options": {
-   "A": "Match each task to the smallest model meeting its requirement, and evaluate the choices",
-   "B": "One model everywhere, for simplicity",
-   "C": "The largest model everywhere, for safety",
-   "D": "The newest model everywhere"
+   "A": "Match each task to the smallest model meeting its requirement, and evaluate the choices that result.",
+   "B": "One model everywhere, for the simplicity of having a single thing to configure, monitor, and reason about.",
+   "C": "The largest model everywhere, so that no task is ever limited by the capability available to it.",
+   "D": "The newest model everywhere, since the most recent release is the natural starting point for new work."
   },
   "answer": [
    "A"
   ],
-  "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate on evidence. Uniform choices (B, C, D) optimise for convenience rather than fit",
-  "dupGroup": "architect-professional-practice-30"
+  "rationale": "Different tasks have different requirements, and matching each keeps cost proportionate on evidence. Uniform choices (B, C, D) optimize for convenience rather than fit"
  },
  {
   "id": "architect-professional-mock2-14",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Claude Models, Prompting & Context Engineering",
-  "question": "How should the context window be treated in a production design?",
+  "domain": "Claude Models, Prompting, and Context Engineering",
+  "question": "A production design has a long system prompt, retrieved documents of varying length, and an agent's accumulating working state, all competing for the same window. Someone suggests simply moving to a model with a larger window whenever quality drops. How should the context window be treated?",
   "options": {
-   "A": "As capacity to fill as completely as possible",
-   "B": "As a budget allocated deliberately between instructions, retrieved material, and working state",
-   "C": "As a concern only for long documents",
-   "D": "As a setting to increase whenever quality drops"
+   "A": "As capacity to fill as completely as possible, since an unused window is headroom going to waste.",
+   "B": "As a budget allocated deliberately between instructions, retrieved material, and working state.",
+   "C": "As a concern only for long documents, which are the only inputs large enough to put it under strain.",
+   "D": "As a setting to increase whenever quality drops, since more room allows more context to be supplied."
   },
   "answer": [
    "B"
   ],
-  "rationale": "Context is scarce and its allocation drives quality, so it is designed. Filling it (A) dilutes, it matters beyond long documents (C), and enlarging it (D) does not fix allocation",
-  "dupGroup": "architect-professional-practice-31"
+  "rationale": "Context is scarce and its allocation drives quality, so it is designed. Filling it (A) dilutes, it matters beyond long documents (C), and enlarging it (D) does not fix allocation"
  },
  {
   "id": "architect-professional-mock2-15",
   "cert": "architect-professional",
   "source": "mock-2",
-  "domain": "Developer Productivity & Operational Enablement",
+  "domain": "Developer Productivity and Operational Enablement",
   "question": "An organization wants consistent Claude Code practice across dozens of repositories. What is most durable?",
   "options": {
    "A": "A policy document circulated once",
@@ -1161,12 +1150,12 @@
   "cert": "architect-professional",
   "source": "mock-3",
   "domain": "Integration",
-  "question": "What is the main risk of building directly against a single cloud's model service with no abstraction?",
+  "question": "An application calls one cloud provider's model service directly from a dozen places in its codebase, each passing provider-specific request shapes and parsing provider-specific responses. A second region later requires a different provider. What is the main risk of having built it this way?",
   "options": {
-   "A": "Moving later becomes expensive, because the coupling reaches into application code",
-   "B": "Higher token cost",
-   "C": "Lower accuracy",
-   "D": "Slower responses"
+   "A": "Moving later becomes expensive, because the coupling reaches into the application code itself.",
+   "B": "Higher token cost, since calls made without an abstraction cannot be batched together before sending.",
+   "C": "Lower accuracy, since provider-specific request shapes constrain the way prompts can be written.",
+   "D": "Slower responses, since every call site establishes its own connection to the service independently."
   },
   "answer": [
    "A"
@@ -1194,10 +1183,10 @@
   "id": "architect-professional-mock3-4",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "A requirement is stated as make it as accurate as possible. What should the architect do?",
   "options": {
-   "A": "Choose the largest model and optimise from there",
+   "A": "Choose the largest model and optimize from there",
    "B": "Establish the accuracy the use case actually needs and what an error costs",
    "C": "Build the most complex design the budget allows",
    "D": "Defer the question until after the pilot"
@@ -1211,7 +1200,7 @@
   "id": "architect-professional-mock3-5",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Solution Design & Architecture",
+  "domain": "Solution Design and Architecture",
   "question": "Two components each work correctly but the system fails intermittently at their boundary. What does this suggest?",
   "options": {
    "A": "One component needs a larger model",
@@ -1228,7 +1217,7 @@
   "id": "architect-professional-mock3-6",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Governance, Safety & Risk Management",
+  "domain": "Governance, Safety, and Risk Management",
   "question": "A design proposes storing every model interaction indefinitely. What should the architect raise?",
   "options": {
    "A": "Nothing, retention is always safer",
@@ -1245,13 +1234,13 @@
   "id": "architect-professional-mock3-7",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Governance, Safety & Risk Management",
-  "question": "How should a solution handle the case where the model is confident and wrong?",
+  "domain": "Governance, Safety, and Risk Management",
+  "question": "A pricing agent states a discount tier with complete assurance and is wrong about one case in fifty. Asking it to double-check returns the same answer, and a second model agrees with the first about as often as the first is right. How should a solution handle a model that is confident and wrong?",
   "options": {
-   "A": "Design so that consequential outputs are verified against something independent of the model",
-   "B": "Trust the confidence signal",
-   "C": "Ask the model to double-check",
-   "D": "Use two models and take the agreement"
+   "A": "Design so that consequential outputs are verified against something independent of the model.",
+   "B": "Trust the confidence signal, which is the model's own assessment of how far its answer can be relied on.",
+   "C": "Ask the model to double-check, giving it a second opportunity to notice the error for itself.",
+   "D": "Use two models and take the answer they agree on, since agreement between them is evidence of correctness."
   },
   "answer": [
    "A"
@@ -1262,7 +1251,7 @@
   "id": "architect-professional-mock3-8",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Evaluation, Testing & Optimization",
+  "domain": "Evaluation, Testing, and Optimization",
   "question": "An evaluation shows 94% accuracy. What else must be known before this is actionable?",
   "options": {
    "A": "The model version only",
@@ -1279,13 +1268,13 @@
   "id": "architect-professional-mock3-9",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Evaluation, Testing & Optimization",
-  "question": "What should happen when a model version is updated beneath a production solution?",
+  "domain": "Evaluation, Testing, and Optimization",
+  "question": "The model behind a production classifier is updated to a new version. The options on the table are to assume compatibility, to watch more closely for a week, to roll back automatically if complaints rise, or to re-run the evaluation suite first. What should happen before the change reaches production traffic?",
   "options": {
-   "A": "Nothing, versions are compatible",
-   "B": "Increase monitoring for a week",
-   "C": "Roll back automatically if complaints rise",
-   "D": "Re-run the evaluation suite before the change reaches production traffic"
+   "A": "Nothing, since versions are compatible and the interface has not changed in any respect that matters.",
+   "B": "Increase monitoring for a week, so that any regression shows up in the metrics reasonably quickly.",
+   "C": "Roll back automatically if complaints rise, which limits how long any regression is able to persist.",
+   "D": "Re-run the evaluation suite before the change reaches production traffic."
   },
   "answer": [
    "D"
@@ -1296,7 +1285,7 @@
   "id": "architect-professional-mock3-10",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Stakeholder Communication & Lifecycle Management",
+  "domain": "Stakeholder Communication and Lifecycle Management",
   "question": "A stakeholder asks why the solution cannot simply be fully automated. What is the most useful answer?",
   "options": {
    "A": "That the technology is not ready",
@@ -1313,24 +1302,24 @@
   "id": "architect-professional-mock3-11",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Stakeholder Communication & Lifecycle Management",
-  "question": "What should be handed over with a solution so it survives its first year?",
+  "domain": "Stakeholder Communication and Lifecycle Management",
+  "question": "A solution is handed from the team that built it to the team that will operate it. The handover pack holds the source code, a recorded demonstration, and a list of the prompts used. A year later nobody can say whether it still performs as it did. What should be handed over so that it survives its first year?",
   "options": {
-   "A": "The source code",
-   "B": "The evaluation suite, the criteria, the owner, and the routine for re-checking",
-   "C": "A recorded demonstration",
-   "D": "A list of prompts used"
+   "A": "The source code, which is the complete and authoritative description of what the system actually does.",
+   "B": "The evaluation suite, the criteria, the owner, and the routine for re-checking.",
+   "C": "A recorded demonstration, which shows the operating team what correct behavior is supposed to look like.",
+   "D": "A list of the prompts used, so that the operating team can see exactly how the model is being driven."
   },
   "answer": [
    "B"
   ],
-  "rationale": "Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artefacts without the means to verify them"
+  "rationale": "Continuity depends on being able to measure and maintain, with someone responsible. Code (A), a demonstration (C), and prompts (D) are artifacts without the means to verify them"
  },
  {
   "id": "architect-professional-mock3-12",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Claude Models, Prompting & Context Engineering",
+  "domain": "Claude Models, Prompting, and Context Engineering",
   "question": "A team reports the solution has become worse, but nothing was deployed. What is the most likely explanation?",
   "options": {
    "A": "The inputs or the surrounding usage changed",
@@ -1347,13 +1336,13 @@
   "id": "architect-professional-mock3-13",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Claude Models, Prompting & Context Engineering",
-  "question": "How should prompts that determine production behavior be managed?",
+  "domain": "Claude Models, Prompting, and Context Engineering",
+  "question": "Prompts determine how a production system behaves. At present they live in a shared document that anyone can edit, changes are made in place whenever somebody notices a problem, and nobody can say which version was live last month. How should prompts of this kind be managed?",
   "options": {
-   "A": "Versioned, owned, reviewed, and evaluated on change, like code",
-   "B": "Edited in place when someone notices a problem",
-   "C": "Kept in a shared document for easy editing",
-   "D": "Frozen after launch"
+   "A": "Versioned, owned, reviewed, and evaluated on change, like code.",
+   "B": "Edited in place when someone notices a problem, so that fixes reach production without any delay.",
+   "C": "Kept in a shared document for easy editing, so that non-engineers are able to improve them directly.",
+   "D": "Frozen after launch, so that the behavior stakeholders accepted cannot drift away from them afterwards."
   },
   "answer": [
    "A"
@@ -1364,7 +1353,7 @@
   "id": "architect-professional-mock3-14",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Developer Productivity & Operational Enablement",
+  "domain": "Developer Productivity and Operational Enablement",
   "question": "An organization asks how to measure whether Claude Code is worth the license cost. What should be measured?",
   "options": {
    "A": "Number of tool invocations",
@@ -1375,20 +1364,19 @@
   "answer": [
    "B"
   ],
-  "rationale": "Value is the outcome moved, not the activity generated. Invocations (A), onboarding (C), and time in tool (D) measure usage rather than benefit",
-  "dupGroup": "architect-professional-practice-34"
+  "rationale": "Value is the outcome moved, not the activity generated. Invocations (A), onboarding (C), and time in tool (D) measure usage rather than benefit"
  },
  {
   "id": "architect-professional-mock3-15",
   "cert": "architect-professional",
   "source": "mock-3",
-  "domain": "Developer Productivity & Operational Enablement",
-  "question": "What most often blocks a team from getting good results from Claude Code on an existing codebase?",
+  "domain": "Developer Productivity and Operational Enablement",
+  "question": "A team's first week with Claude Code on a large existing service goes badly: suggestions ignore the project's own patterns, put new files in the wrong places, and reintroduce approaches the team abandoned a year ago. The repository is large, polyglot, and has many contributors. What most often blocks good results here?",
   "options": {
-   "A": "The size of the repository",
-   "B": "The programming language",
-   "C": "The absence of committed context describing the conventions and structure",
-   "D": "The number of contributors"
+   "A": "The size of the repository, which exceeds what can be held in view at any one time.",
+   "B": "The programming language, since some languages are far better represented than others are.",
+   "C": "The absence of committed context describing the conventions and structure.",
+   "D": "The number of contributors, whose differing styles leave no single pattern there to follow."
   },
   "answer": [
    "C"

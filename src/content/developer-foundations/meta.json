@@ -1,11 +1,11 @@
 {
  "exam": "developer-foundations",
- "syncedAt": "2026-11-13T17:48:35.185Z",
- "contentHash": "b0138e23014e",
- "factsVerified": "2026-11-01",
+ "syncedAt": "2026-12-11T22:05:52.861Z",
+ "contentHash": "5d1c89a32c26",
+ "factsVerified": "2026-12-09",
  "counts": {
-  "questions": 247,
-  "flashcards": 61,
+  "questions": 255,
+  "flashcards": 76,
   "guide": 3,
   "app": 4,
   "lotes": 160,
@@ -13,11 +13,11 @@
    "Applications and Integration": 64,
    "Model Selection and Optimization": 31,
    "Agents and Workflows": 30,
-   "Prompt and Context Engineering": 23,
-   "Tools and MCPs": 21,
+   "Prompt and Context Engineering": 24,
+   "Tools and MCPs": 15,
    "Security and Safety": 14,
-   "Claude Code": 10,
-   "Eval, Testing, and Debugging": 6
+   "Claude Code": 15,
+   "Eval, Testing, and Debugging": 9
   }
  }
 }

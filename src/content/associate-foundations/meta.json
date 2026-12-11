@@ -1,21 +1,21 @@
 {
  "exam": "associate-foundations",
- "syncedAt": "2026-11-03T17:06:05.368Z",
- "contentHash": "cb54f34ad149",
- "factsVerified": "2026-11-01",
+ "syncedAt": "2026-12-11T22:05:52.783Z",
+ "contentHash": "11323538948b",
+ "factsVerified": "2026-12-09",
  "counts": {
-  "questions": 83,
-  "flashcards": 61,
+  "questions": 86,
+  "flashcards": 74,
   "guide": 3,
   "app": 0,
   "distinct": {
-   "Output Evaluation and Validation": 18,
-   "Workflow Integration and Solution Design": 13,
-   "Governance, Risk, and Responsible Use": 12,
-   "Prompting and Task Execution": 12,
-   "Product and Model Selection": 10,
-   "Configuration and Knowledge Management": 10,
-   "Troubleshooting and Optimization": 7
+   "Output Evaluation and Validation": 1,
+   "Workflow Integration and Solution Design": 0,
+   "Governance, Risk, and Responsible Use": 1,
+   "Prompting and Task Execution": 0,
+   "Product and Model Selection": 1,
+   "Configuration and Knowledge Management": 12,
+   "Troubleshooting and Optimization": 0
   }
  }
 }
