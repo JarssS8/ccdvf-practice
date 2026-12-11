@@ -143,7 +143,7 @@
   "id": "developer-foundations-practice-9",
   "cert": "developer-foundations",
   "source": "practice",
-  "domain": "Tools and MCPs",
+  "domain": "Tools and MCP",
   "question": "Three internal applications each need to query the same inventory service through Claude. The capability must be maintained by the platform team independently of the apps. What fits?",
   "options": {
    "A": "Each app embeds its own inventory tool, copied from a shared snippet and kept in its own repository",
@@ -267,10 +267,10 @@
   "domain": "Applications and Integration",
   "question": "A long-running conversation eventually exceeds the context window. What is the appropriate design response?",
   "options": {
-   "A": "Summarize earlier turns into a compact running state and carry it forward",
-   "B": "Truncate the oldest turns as the window fills and continue the conversation",
-   "C": "Increase the maximum output tokens so the conversation has more room to grow",
-   "D": "Start a new conversation with no history once the window is full"
+   "A": "Summarize earlier turns into a compact running state and carry that forward",
+   "B": "Truncate the oldest turns and continue",
+   "C": "Increase the maximum output tokens",
+   "D": "Start a new conversation with no history"
   },
   "answer": [
    "A"
@@ -282,12 +282,12 @@
   "cert": "developer-foundations",
   "source": "practice",
   "domain": "Applications and Integration",
-  "question": "Which signal best indicates that a failed request should not be retried?",
+  "question": "A client retries every failed request three times with backoff. Its logs show one request that took unusually long, one that had already failed once, one rejected for a malformed tool definition, and one made while the account was near its spending limit. Which signal best indicates a request should not be retried?",
   "options": {
-   "A": "The response took noticeably longer than usual before the failure came back",
-   "B": "The error indicates a malformed request rather than a transient condition",
-   "C": "The same request already failed once before, a few seconds earlier",
-   "D": "The account is approaching the spending limit set for the organization"
+   "A": "The response took longer than usual, which suggests the service was struggling at the moment the call was made.",
+   "B": "The error indicates a malformed request rather than a transient condition, so repeating it unchanged cannot succeed.",
+   "C": "The same request failed once before, which makes a second failure rather more likely than a first one was.",
+   "D": "The account is near its spending limit, so further attempts risk pushing it past the threshold that was set."
   },
   "answer": [
    "B"
@@ -333,12 +333,12 @@
   "cert": "developer-foundations",
   "source": "practice",
   "domain": "Model Selection and Optimization",
-  "question": "Which task most clearly justifies the most capable model available?",
+  "question": "Four tasks are on a team's list: deciding a multi-step migration plan across several interacting systems, extracting a date from a short well-formed string, converting a list into title case, and detecting whether a message is in English. Which most clearly justifies the most capable model available?",
   "options": {
-   "A": "Deciding a multi-step migration plan across several interacting systems",
-   "B": "Extracting a date from a short, well-formed string that uses a fixed format",
-   "C": "Converting a long list of product names into a consistent title case",
-   "D": "Detecting whether each incoming customer message is written in English or not"
+   "A": "Deciding a multi-step migration plan across several interacting systems, where each choice constrains the ones that follow.",
+   "B": "Extracting a date from a short, well-formed string whose format is already known and does not vary.",
+   "C": "Converting a list into title case, applying the same transformation to every entry that it contains.",
+   "D": "Detecting whether a message is in English, which is a single judgment made once per message received."
   },
   "answer": [
    "A"
@@ -367,12 +367,12 @@
   "cert": "developer-foundations",
   "source": "practice",
   "domain": "Model Selection and Optimization",
-  "question": "What is the correct way to decide between two models for a specific task?",
+  "question": "A team must choose between two models for classifying inbound email. One leads the published benchmarks, the other was released more recently, and the larger of them would consume most of the feature's budget. The team also holds a labeled sample of its own mail. What is the correct way to decide?",
   "options": {
-   "A": "Choose the one with the better published benchmark scores on reasoning tasks",
-   "B": "Choose the newer model, since each release supersedes the one before it",
-   "C": "Measure both on a representative sample of the real task and its quality bar",
-   "D": "Choose the larger model for quality and reduce the cost somewhere else"
+   "A": "Choose the one with the better published benchmark scores, since those are the broadest evidence available to the team.",
+   "B": "Choose the newer model, on the basis that a later release supersedes the one that came before it.",
+   "C": "Measure both against a representative sample of the real task and the quality bar it actually has to meet.",
+   "D": "Choose the larger model and reduce cost elsewhere in the system in order to pay for the difference."
   },
   "answer": [
    "C"
@@ -401,12 +401,12 @@
   "cert": "developer-foundations",
   "source": "practice",
   "domain": "Agents and Workflows",
-  "question": "What most reliably distinguishes a task that genuinely needs an agent?",
+  "question": "A team is deciding whether a task needs an agent or a fixed workflow. The task is long, calls five different tools, must return structured output, and at each point the right next step depends on what the previous step turned up. What most reliably distinguishes a task that genuinely needs an agent?",
   "options": {
-   "A": "The steps required cannot be known until intermediate results are seen",
-   "B": "The task is long and takes many separate model calls before it is complete",
-   "C": "The task involves several different tools that come from more than one system",
-   "D": "The output must be structured and validated against a schema"
+   "A": "The steps required cannot be known until the intermediate results have actually been seen.",
+   "B": "The task is long, taking more steps than any single call to the model could reasonably cover on its own.",
+   "C": "The task involves several different tools, each of which is needed at some point during the work.",
+   "D": "The output must be structured, conforming to a shape that the consumer downstream depends upon."
   },
   "answer": [
    "A"
@@ -435,12 +435,12 @@
   "cert": "developer-foundations",
   "source": "practice",
   "domain": "Agents and Workflows",
-  "question": "What is the primary reason to give an agent a hard step limit?",
+  "question": "An agent occasionally fails to converge and keeps calling tools until its context is exhausted, having spent twenty times the tokens of a normal run by that point. The team adds a hard step limit, and finds that successful runs finish well inside it. What is the primary reason to impose the limit?",
   "options": {
-   "A": "To reduce the token cost of runs that complete their task successfully",
-   "B": "To make the agent respond faster by cutting each run short",
-   "C": "To bound the damage and expense when the agent fails to converge",
-   "D": "To simplify the prompt by removing the need to explain when to stop"
+   "A": "To reduce the cost of a successful run, which is where the bulk of the spend accumulates over time.",
+   "B": "To make the agent respond faster, by stopping it from taking an unnecessarily long path to its answer.",
+   "C": "To bound the damage and expense when the agent fails to converge at all.",
+   "D": "To simplify the prompt, which then no longer has to describe the conditions under which the agent should stop."
   },
   "answer": [
    "C"
@@ -452,12 +452,12 @@
   "cert": "developer-foundations",
   "source": "practice",
   "domain": "Prompt and Context Engineering",
-  "question": "Which change most improves reliability when a prompt must follow several constraints at once?",
+  "question": "A prompt must satisfy four constraints at once: a word limit, a fixed section order, no direct quotation, and a required disclaimer. The model honors any three of them and drops the fourth, varying which one it drops. Emphasis and repetition have both been tried. Which change most improves reliability?",
   "options": {
-   "A": "Adding emphasis to the most important constraint",
-   "B": "Repeating the constraints at the end of the prompt",
-   "C": "Raising the temperature so the model explores more options",
-   "D": "Giving the model an example of a compliant output"
+   "A": "Adding emphasis to the most important constraint, so that it is less likely to be the one that gets dropped.",
+   "B": "Repeating the constraints at the end of the prompt, so they are the last thing read before generation begins.",
+   "C": "Raising the temperature so that the model explores more options before it settles on the answer it returns.",
+   "D": "Giving the model an example of a compliant output, so the constraints and the way they interact are shown."
   },
   "answer": [
    "D"
@@ -469,18 +469,17 @@
   "cert": "developer-foundations",
   "source": "practice",
   "domain": "Prompt and Context Engineering",
-  "question": "Where should stable, reusable instructions about role and behavior be placed?",
+  "question": "A team is deciding where to put instructions about the assistant's role and tone, which should hold on every exchange for the life of the integration. The proposals on the table are the first user message, the final message, every user message, and the system prompt. Where should they be placed?",
   "options": {
-   "A": "In the system prompt, so they apply consistently across the exchange",
-   "B": "In the first user message of every conversation, before the request",
-   "C": "In the final message, so they are the freshest thing the model reads",
-   "D": "Repeated in every user message so the model never loses sight of them"
+   "A": "In the system prompt, so that they apply consistently across the whole exchange.",
+   "B": "In the first user message of every conversation, so they are established before anything else gets asked.",
+   "C": "In the final message, so that they are the freshest content present when the model generates its reply.",
+   "D": "Repeated in every user message, so that there is no turn on which they could possibly be missed."
   },
   "answer": [
    "A"
   ],
-  "rationale": "The system prompt is the designated place for persistent framing and keeps it separate from turn-specific content. Placing it in user turns (B, C, D) mixes configuration with input and invites drift.",
-  "dupGroup": "developer-foundations-practice-28"
+  "rationale": "The system prompt is the designated place for persistent framing and keeps it separate from turn-specific content. Placing it in user turns (B, C, D) mixes configuration with input and invites drift."
  },
  {
   "id": "developer-foundations-practice-29",
@@ -503,25 +502,24 @@
   "id": "developer-foundations-practice-30",
   "cert": "developer-foundations",
   "source": "practice",
-  "domain": "Tools and MCPs",
-  "question": "What most determines whether a model calls a tool correctly?",
+  "domain": "Tools and MCP",
+  "question": "An agent has nine tools, all of which return JSON, declared in alphabetical order. It calls the wrong one on roughly one request in eight, then answers from whatever that call returned. The team is deciding what to change first. What most determines whether a model calls a tool correctly?",
   "options": {
-   "A": "The number of tools available to the model in the same request",
-   "B": "The order in which the tools are declared in the request's list of tool definitions",
-   "C": "How clearly the tool's description and parameters say what it does and when",
-   "D": "Whether the tool returns JSON rather than plain text to the model as its result"
+   "A": "The number of tools available, since each one added makes the choice between them harder to get right.",
+   "B": "The order the tools are declared in, since the model works through them in the order they are presented.",
+   "C": "How clearly the tool's description and parameters state what it does and when it should be used.",
+   "D": "Whether the tool returns JSON, since a structured result is easier for the model to act upon afterwards."
   },
   "answer": [
    "C"
   ],
-  "rationale": "A tool description is the model's only guide to selection and use, so it is where correctness is won or lost. Tool count (A) and declaration order (B) matter far less, and the return format (D) affects consumption rather than selection.",
-  "dupGroup": "developer-foundations-practice-30"
+  "rationale": "A tool description is the model's only guide to selection and use, so it is where correctness is won or lost. Tool count (A) and declaration order (B) matter far less, and the return format (D) affects consumption rather than selection."
  },
  {
   "id": "developer-foundations-practice-31",
   "cert": "developer-foundations",
   "source": "practice",
-  "domain": "Tools and MCPs",
+  "domain": "Tools and MCP",
   "question": "An MCP server exposes forty overlapping tools and the model frequently picks the wrong one. What is the best remedy?",
   "options": {
    "A": "Add instructions to the system prompt telling the model to choose tools carefully",
@@ -538,13 +536,13 @@
   "id": "developer-foundations-practice-32",
   "cert": "developer-foundations",
   "source": "practice",
-  "domain": "Tools and MCPs",
-  "question": "What is the correct handling when a tool call returns an error?",
+  "domain": "Tools and MCP",
+  "question": "A tool call fails because the agent passed a date outside the range the backing service holds any data for. The run has four steps still to go, and the team is deciding what the loop should do with the error it just received. What is the correct handling when a tool call returns an error?",
   "options": {
-   "A": "Return the error to the model as a tool result so it can adapt",
-   "B": "Return the raw error message straight to the end user who made the request",
-   "C": "Retry the identical call automatically until it finally succeeds",
-   "D": "Abandon the run and log the failure so it can be reviewed later"
+   "A": "Return the error to the model as a tool result, so that it can adapt its arguments or choose another path.",
+   "B": "Return the raw error to the end user, who can then decide for themselves how they would like to proceed.",
+   "C": "Retry the identical call until it succeeds, since the service may recover in the interval between attempts.",
+   "D": "Abandon the run, since an error means the agent can no longer be relied on to finish the work correctly."
   },
   "answer": [
    "A"
@@ -574,12 +572,12 @@
   "cert": "developer-foundations",
   "source": "practice",
   "domain": "Security and Safety",
-  "question": "What is the appropriate way to give an integration access to a database?",
+  "question": "An integration needs to read order status and update a delivery address. The options being weighed are full database credentials, read and write access with a prompt telling the model not to write anything else, a tool exposing just those two operations scoped to the customer in hand, and an unscoped query tool. What is the appropriate way to grant access?",
   "options": {
-   "A": "Provide full database credentials so the model can handle any request",
-   "B": "Provide read and write access but instruct the model to avoid writes",
-   "C": "Expose only the operations the task requires, scoped to what it may touch",
-   "D": "Provide access through a tool with no schema so that it stays fully flexible"
+   "A": "Provide full credentials, so that the model can handle any request that comes up without needing a change.",
+   "B": "Provide read and write access, with an instruction telling the model to avoid any write it was not asked to make.",
+   "C": "Expose only the specific operations the task requires, scoped to what it is permitted to touch.",
+   "D": "Provide access through a tool with no schema, so that it stays flexible as the requirements change over time."
   },
   "answer": [
    "C"
@@ -603,6 +601,142 @@
   ],
   "rationale": "Three hand-picked examples cannot distinguish a real improvement from noise, which is what an evaluation set exists to settle. Self-assessment (B) is not measurement, and shipping first (A, C) makes users the test set.",
   "dupGroup": "developer-foundations-practice-35"
+ },
+ {
+  "id": "developer-foundations-practice-36",
+  "cert": "developer-foundations",
+  "source": "practice",
+  "domain": "Claude Code",
+  "question": "Your team keeps a CLAUDE.md at the repository root with the project's build and test commands. You personally prefer a terser commit style and want Claude Code to follow it in every repository you work in, without imposing it on your colleagues. Where does that instruction belong?",
+  "options": {
+   "A": "In the repository's root CLAUDE.md, since that is where instructions live",
+   "B": "In your user-level CLAUDE.md, which applies to your sessions across repositories",
+   "C": "Pasted at the start of each session so it is always fresh",
+   "D": "In a comment in the repository README, where the team will see it"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "Project and user memory are separate on purpose. The repository's CLAUDE.md is committed and shared, so a personal preference placed there (A) is imposed on everyone. A user-level file is read in every session you start and is not part of the repository, which is exactly the scope asked for. Pasting it each time (C) is the thing memory exists to stop, and a README comment (D) is documentation, not something the tool reads as instruction."
+ },
+ {
+  "id": "developer-foundations-practice-37",
+  "cert": "developer-foundations",
+  "source": "practice",
+  "domain": "Claude Code",
+  "question": "A refactor touches 200 files. Approving each edit individually is impractical, but the work must not be able to run arbitrary shell commands. What is the right way to set this up?",
+  "options": {
+   "A": "Run with all permission checks disabled for the duration of the refactor",
+   "B": "Approve each edit and accept the cost in time",
+   "C": "Allow the file-editing tools and leave command execution still requiring approval",
+   "D": "Run the refactor outside Claude Code entirely"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "Permissions are per tool, so the two halves of the requirement can be satisfied at once: the edits that are the point of the task proceed without prompting, and the capability that carries the risk still stops for a human. Disabling checks wholesale (A) grants the shell access the requirement explicitly rules out. Approving every edit (B) and abandoning the tool (D) both treat an adjustable control as fixed."
+ },
+ {
+  "id": "developer-foundations-practice-38",
+  "cert": "developer-foundations",
+  "source": "practice",
+  "domain": "Claude Code",
+  "question": "Every engineer on your team runs the same twelve-point review before opening a pull request. They run it on demand, not automatically, and the steps should stay identical across the team and move with the repository. Which extension mechanism fits?",
+  "options": {
+   "A": "A hook, so the review runs on every tool call",
+   "B": "A slash command committed to the repository",
+   "C": "A paragraph in the README describing the twelve points",
+   "D": "A separate subagent that each engineer configures locally"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "The requirement names three things: invoked deliberately, identical for everyone, and versioned with the code. A repository slash command is all three. A hook (A) fires on events rather than on request, which contradicts \"on demand\". Documentation (C) is not an extension and drifts from what people actually do. A locally configured subagent (D) fails the \"identical across the team\" requirement precisely because each person sets it up themselves."
+ },
+ {
+  "id": "developer-foundations-practice-39",
+  "cert": "developer-foundations",
+  "source": "practice",
+  "domain": "Claude Code",
+  "question": "Your repository requires that the formatter run after any file is written. Asking for it in CLAUDE.md works most of the time but not always. What change makes it reliable?",
+  "options": {
+   "A": "Repeat the instruction more emphatically in CLAUDE.md",
+   "B": "Move the instruction to the user-level memory file as well",
+   "C": "Configure a hook that runs the formatter on the file-write event",
+   "D": "Add the formatter to the README's contributing section"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "An instruction in memory is an instruction: the model follows it at its discretion and discretion is occasionally wrong. A hook is configuration, and it runs on the event whether or not the model thought of it, which is the difference between \"usually\" and \"always\". Emphasis (A) and duplication (B) change the odds rather than the mechanism, and (D) is documentation."
+ },
+ {
+  "id": "developer-foundations-practice-40",
+  "cert": "developer-foundations",
+  "source": "practice",
+  "domain": "Claude Code",
+  "question": "A task begins by searching a large monorepo for every call site of a deprecated function. The search alone returns far more output than the rest of the task needs, and that output crowds out the context the actual edit depends on. What is the appropriate structure?",
+  "options": {
+   "A": "Raise the context limit and continue in one session",
+   "B": "Delegate the search to a subagent and work from the list it returns",
+   "C": "Search in smaller batches in the same session, clearing between them",
+   "D": "Skip the search and edit the files you already know about"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "A subagent does the reading in its own context and returns only its conclusion, so the file dumps never enter the session doing the edit. That is the problem as stated. Raising a limit (A) delays the same crowding, batching in one session (C) still accumulates the output, and (D) trades a context problem for an incomplete refactor."
+ },
+ {
+  "id": "developer-foundations-practice-41",
+  "cert": "developer-foundations",
+  "source": "practice",
+  "domain": "Eval, Testing, and Debugging",
+  "question": "You built an LLM-as-judge to score summary quality. Spot checks on a handful of outputs look sensible, so the team proposes using its score as the release gate. What should happen first?",
+  "options": {
+   "A": "Nothing: agreement on spot checks is what calibration means",
+   "B": "Raise the judge to a larger model, which will be more accurate",
+   "C": "Measure the judge against a human-labeled set and report its agreement",
+   "D": "Have the judge score its own reliability"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "A judge is itself a measuring instrument and an uncalibrated one is not evidence. Agreement with a human-labeled set, stated as a number, is what turns the score into something a gate can rest on and is what would reveal a judge that is confidently wrong in one direction. Spot checks (A) are the sample size the problem is complaining about, a larger model (B) changes cost and not whether anyone checked, and self-assessment (D) measures nothing independent."
+ },
+ {
+  "id": "developer-foundations-practice-42",
+  "cert": "developer-foundations",
+  "source": "practice",
+  "domain": "Eval, Testing, and Debugging",
+  "question": "A feature returns well-formed JSON for short requests. On long conversations the prose is still good but fields start going missing and the shape drifts. Which diagnosis fits the evidence?",
+  "options": {
+   "A": "The model is hallucinating and needs a stricter system prompt",
+   "B": "Format adherence is degrading as the conversation grows, so the structure needs enforcing outside the prompt",
+   "C": "The integration layer is corrupting the response",
+   "D": "The model is refusing part of the request"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "The signal is the pattern: correct when short, drifting when long, and the content itself stays good. That points at format adherence weakening with conversation length rather than at the content being invented. The fix is to constrain the shape where it can be enforced rather than requested. Hallucination (A) would show as wrong content, not a wrong shape; a corrupting integration layer (C) would not correlate with length; and a refusal (D) looks nothing like a partly filled object."
+ },
+ {
+  "id": "developer-foundations-practice-43",
+  "cert": "developer-foundations",
+  "source": "practice",
+  "domain": "Eval, Testing, and Debugging",
+  "question": "Users report occasional empty responses. You need to know whether the fault is in the model's output or in your own code before you change anything. What establishes that?",
+  "options": {
+   "A": "Retry the request and see whether it succeeds",
+   "B": "Ask the model why it returned nothing",
+   "C": "Capture the raw API response alongside what your application rendered, for the same request",
+   "D": "Switch to a larger model and see whether the reports stop"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "The question is where the content was lost, and the only thing that answers it is seeing both ends of the same request: if the raw response carried content and the application showed none, the fault is yours. Retrying (A) tells you it is intermittent, which you knew. Asking the model (B) invites a plausible story about a response it cannot inspect. Changing the model (D) is a change made before the diagnosis, which is the thing to avoid."
  },
  {
   "id": "developer-foundations-mock1-1",
@@ -644,12 +778,12 @@
   "cert": "developer-foundations",
   "source": "mock-1",
   "domain": "Applications and Integration",
-  "question": "Which change makes a repeated 10,000-token system prompt cheaper and faster without losing content?",
+  "question": "A document service sends the same ten-thousand-token system prompt and tool definitions with every request, followed by the user's question. Input tokens dominate the bill and time to first token is slow. The team wants the cost down without dropping any of the prompt's content. Which change achieves that?",
   "options": {
-   "A": "Moving the prompt to the end of the request, after the user's message",
-   "B": "Compressing the prompt text with abbreviations and removing all whitespace",
-   "C": "Putting the stable prompt first and enabling prompt caching on that prefix",
-   "D": "Sending the prompt only on the first request of each user session"
+   "A": "Moving the prompt to the end of the request, after the user's question, so that the question is the first thing read.",
+   "B": "Compressing the prompt text with abbreviations and shorthand, so the same instructions occupy materially fewer tokens.",
+   "C": "Placing the stable prompt first and enabling prompt caching, so the unchanged prefix is reused from one request to the next.",
+   "D": "Sending the prompt only on the first request of a session, and relying on the conversation itself to carry it forward."
   },
   "answer": [
    "C"
@@ -696,12 +830,12 @@
   "cert": "developer-foundations",
   "source": "mock-1",
   "domain": "Agents and Workflows",
-  "question": "Which is the correct use of a subagent in an agent system?",
+  "question": "An agent researching a company reads forty regulatory filings, and the extraction chatter from those reads fills the parent context before the synthesis step has even begun. An engineer proposes delegating the reading to a subagent. Which is the correct use of a subagent here?",
   "options": {
-   "A": "To run the same prompt twice for consensus and keep only the answer both runs agree on",
-   "B": "To isolate a self-contained subtask so its verbose context does not fill the parent's",
-   "C": "To spread requests across separate quotas so that the system can bypass its rate limits",
-   "D": "To provide a fallback agent that takes over whenever the main model is unavailable"
+   "A": "To run the same prompt twice and compare the results, so that a consensus answer can be taken from the two of them.",
+   "B": "To isolate a self-contained subtask so that its verbose intermediate context does not fill the parent's window.",
+   "C": "To bypass rate limits, since the work is then spread across more than one concurrent request to the service.",
+   "D": "To provide a fallback if the main model is unavailable, so that the run can complete on a second model instead."
   },
   "answer": [
    "B"
@@ -746,13 +880,13 @@
   "id": "developer-foundations-mock1-9",
   "cert": "developer-foundations",
   "source": "mock-1",
-  "domain": "Tools and MCPs",
-  "question": "Which describes the correct relationship between an MCP server and the applications that use it?",
+  "domain": "Tools and MCP",
+  "question": "A platform team is introducing MCP so that three internal applications can share one set of tools for querying the customer data warehouse. They are deciding how the server should relate to those applications and who maintains it. Which describes the correct relationship?",
   "options": {
-   "A": "It exposes tools and resources that many clients connect to, maintained apart from any app",
-   "B": "Each application embeds its own copy of the server code and runs it in its own process",
-   "C": "The server replaces the Messages API as the way applications talk to the model",
-   "D": "The server must run in the same process as the model in order to serve its tools"
+   "A": "The server exposes tools and resources that multiple clients connect to, maintained independently of any one application.",
+   "B": "Each application embeds its own copy of the server code, so the tools ship with whichever application happens to use them.",
+   "C": "The server replaces the Messages API, taking over the request path between the application and the model itself.",
+   "D": "The server must run in the same process as the model, so that a tool call is resolved without crossing a process boundary."
   },
   "answer": [
    "A"
@@ -782,12 +916,12 @@
   "cert": "developer-foundations",
   "source": "mock-1",
   "domain": "Prompt and Context Engineering",
-  "question": "When is few-shot prompting the right tool?",
+  "question": "A classifier prompt returns correct categories but formats them differently from call to call, and it mishandles tickets that mention two products at once. The underlying categories are right throughout. The team is deciding whether few-shot examples are the remedy. When is few-shot prompting the right tool?",
   "options": {
-   "A": "When the model needs more factual knowledge about the domain it works in",
-   "B": "When latency must be reduced and the prompt has to be processed faster",
-   "C": "When format or edge-case handling is inconsistent and examples can show the target",
-   "D": "When the context window is too small to hold the full set of instructions and rules"
+   "A": "When the model needs more factual knowledge than its training gave it about the domain the task sits in.",
+   "B": "When latency must be reduced, since worked examples let the model reach its answer in appreciably fewer tokens.",
+   "C": "When output format or edge-case handling is inconsistent and examples can demonstrate the target behavior.",
+   "D": "When the context window is too small for the task, since examples compress what would otherwise have to be explained."
   },
   "answer": [
    "C"
@@ -817,12 +951,12 @@
   "cert": "developer-foundations",
   "source": "mock-1",
   "domain": "Applications and Integration",
-  "question": "Which statement about the Message Batches API is correct?",
+  "question": "A team must classify two million archived documents. Nothing downstream reads any of the results until the whole set is finished, and cost per document is the binding constraint on the project. They are evaluating the Message Batches API. Which statement about it is correct?",
   "options": {
-   "A": "It runs large asynchronous workloads at reduced cost, matching results by custom_id",
-   "B": "It supports multi-turn tool calling, with each tool result returned within the batch",
-   "C": "It guarantees sub-second latency for each request, which suits interactive use",
-   "D": "It requires a dedicated endpoint for each of the requests that are included in the batch"
+   "A": "It processes large asynchronous workloads at reduced cost within a processing window, correlating requests by custom_id.",
+   "B": "It supports multi-turn tool calling within a batch, so an agent loop can run to completion inside a single submission.",
+   "C": "It guarantees sub-second latency, which is what makes it suitable for requests a person is waiting on directly.",
+   "D": "It requires a dedicated endpoint per request, so each document in the set is submitted to an address of its own."
   },
   "answer": [
    "A"
@@ -903,12 +1037,12 @@
   "cert": "developer-foundations",
   "source": "mock-2",
   "domain": "Applications and Integration",
-  "question": "What does a stop reason indicating the maximum token limit tell you?",
+  "question": "A support integration shows answers that occasionally end mid-sentence with no error raised anywhere in the logs. The handler is changed to read the stop reason, and on the affected responses it reports that the maximum token limit was reached. What does that tell the team?",
   "options": {
-   "A": "The input was too long for the model's context window",
-   "B": "The request was malformed and could not be fully processed",
-   "C": "The model refused to complete the request partway through",
-   "D": "The output was cut off before the model finished"
+   "A": "The input was too long, and the request should be retried with less context attached to it than before.",
+   "B": "The request was malformed, and a parameter will have to be corrected before it is submitted a second time.",
+   "C": "The model refused the request, and what was displayed is the refusal rather than the content that was asked for.",
+   "D": "The output was cut off before the model finished, so what was shown is incomplete rather than incorrect."
   },
   "answer": [
    "D"
@@ -922,10 +1056,10 @@
   "domain": "Applications and Integration",
   "question": "A tool result returns 50,000 tokens of JSON, most of it unused. What is the right fix?",
   "options": {
-   "A": "Raise the model's context limit so the full payload always fits",
+   "A": "Raise the model's context limit",
    "B": "Change the tool to return only the fields the task needs",
-   "C": "Summarize the JSON with a second model call before using it",
-   "D": "Call the tool less frequently and reuse its earlier results"
+   "C": "Summarize the JSON with a second model call",
+   "D": "Call the tool less frequently"
   },
   "answer": [
    "B"
@@ -937,12 +1071,12 @@
   "cert": "developer-foundations",
   "source": "mock-2",
   "domain": "Applications and Integration",
-  "question": "Which condition warrants a retry with backoff rather than surfacing an error?",
+  "question": "An integration logs four kinds of failure: an invalid parameter, a rate limit response, a transient server error, and one answer a reviewer disagreed with. The team is deciding which of them the client should retry by itself. Which condition warrants a retry with backoff rather than surfacing an error?",
   "options": {
-   "A": "The request contained an invalid parameter that the API rejected",
-   "B": "The service returned a rate limit or a transient server error",
-   "C": "The model returned an answer that you disagree with on the facts",
-   "D": "The response was much longer than the length you expected"
+   "A": "The request contained an invalid parameter, which the service will reject the same way on every attempt made.",
+   "B": "The service returned a rate limit or a transient server error, which a later attempt can reasonably be expected to succeed on.",
+   "C": "The model returned an answer the reviewer disagrees with, which a second attempt might well improve upon.",
+   "D": "The response exceeded the length the caller expected, which suggests the model misread what was being asked of it."
   },
   "answer": [
    "B"
@@ -1022,12 +1156,12 @@
   "cert": "developer-foundations",
   "source": "mock-2",
   "domain": "Agents and Workflows",
-  "question": "What should terminate an agent loop?",
+  "question": "An agent loop in production sometimes stops with the task half done and sometimes runs until it has exhausted its context window. The team is writing down what should end a run, and wants the same rule to cover both cases. What should terminate the loop?",
   "options": {
-   "A": "A fixed wall-clock timeout only, set for every run",
-   "B": "The model deciding on its own that it is finished",
-   "C": "An explicit success condition, with a step ceiling as a backstop",
-   "D": "Running out of context window space during the run"
+   "A": "A fixed wall-clock timeout only, so that no run can occupy a worker for longer than the slot it was given.",
+   "B": "The model deciding that it is finished, since it has the fullest view of whether the work has actually been completed.",
+   "C": "An explicit success condition, with a step ceiling as a backstop for the runs that never manage to reach it.",
+   "D": "Running out of context, which is the natural point beyond which a run can make no further progress anyway."
   },
   "answer": [
    "C"
@@ -1039,30 +1173,29 @@
   "cert": "developer-foundations",
   "source": "mock-2",
   "domain": "Prompt and Context Engineering",
-  "question": "Where should a stable instruction that must apply to every turn be placed?",
+  "question": "An instruction that must apply on every turn of a conversation running to dozens of turns is currently appended to the latest user message. It is followed on some turns and quietly dropped on others, with no pattern the team can find. Where should a stable instruction of this kind be placed?",
   "options": {
-   "A": "At the end of the latest user turn",
-   "B": "In the system prompt of the request",
-   "C": "Repeated in each user message",
-   "D": "In one of the tool descriptions"
+   "A": "At the end of the latest user message, which is the text closest to the point the model generates its answer from.",
+   "B": "In the system prompt, which applies to the conversation as a whole rather than to any single turn within it.",
+   "C": "Repeated in each user message, so that the instruction is never far from whatever is being asked at the time.",
+   "D": "In a tool description, so that the instruction travels with the capability it is intended to constrain."
   },
   "answer": [
    "B"
   ],
-  "rationale": "The system prompt is designed for persistent framing across the exchange. Placing it in user turns (A, C) mixes configuration with input, and tool descriptions (D) govern tool selection",
-  "dupGroup": "developer-foundations-practice-28"
+  "rationale": "The system prompt is designed for persistent framing across the exchange. Placing it in user turns (A, C) mixes configuration with input, and tool descriptions (D) govern tool selection"
  },
  {
   "id": "developer-foundations-mock2-12",
   "cert": "developer-foundations",
   "source": "mock-2",
   "domain": "Prompt and Context Engineering",
-  "question": "Which change most improves output that is correct but inconsistently formatted?",
+  "question": "An extraction prompt returns the right values but presents them differently on each call: sometimes a JSON object, sometimes a bulleted list, sometimes prose with the values embedded in it. The content is correct every time. Which change most improves the consistency of the format?",
   "options": {
-   "A": "Providing an example of the exact output required",
-   "B": "Raising the temperature for more natural phrasing",
-   "C": "Asking clearly for the output to be neat and tidy",
-   "D": "Using a larger model with stronger writing skills"
+   "A": "Providing an example of the exact output required, so that the target shape is demonstrated rather than described.",
+   "B": "Raising the temperature, so that the model explores more phrasings and settles on whichever of them reads best.",
+   "C": "Asking for the output to be neat, so that the model applies more care to how it lays the values out.",
+   "D": "Using a larger model, which follows formatting instructions more closely than a smaller one is able to."
   },
   "answer": [
    "A"
@@ -1073,19 +1206,18 @@
   "id": "developer-foundations-mock2-13",
   "cert": "developer-foundations",
   "source": "mock-2",
-  "domain": "Tools and MCPs",
-  "question": "What is the most important property of a tool description?",
+  "domain": "Tools and MCP",
+  "question": "A team is reviewing the description for a tool that cancels a subscription. The drafts variously keep it as short as possible, name the language it is implemented in, and restate the function name. Its only reader is the model deciding whether and how to call it. What is the most important property of the description?",
   "options": {
-   "A": "It says what the tool does, when to use it, and what each parameter means",
-   "B": "It is kept as short as possible so that it uses few tokens",
-   "C": "It lists the language and libraries the tool is implemented in",
-   "D": "It repeats the function name exactly, so the two always match"
+   "A": "It states what the tool does, when to use it, and what each of its parameters means.",
+   "B": "It is short, so that it occupies as little of the context window as the tool surface can manage.",
+   "C": "It lists the implementation language, so that the model knows what kind of system it is calling into.",
+   "D": "It matches the function name exactly, so that the name and the description cannot drift apart over time."
   },
   "answer": [
    "A"
   ],
-  "rationale": "The description is the model's only basis for choosing and calling the tool correctly. Brevity (B) is secondary to clarity, and implementation detail (C) and naming (D) do not guide selection",
-  "dupGroup": "developer-foundations-practice-30"
+  "rationale": "The description is the model's only basis for choosing and calling the tool correctly. Brevity (B) is secondary to clarity, and implementation detail (C) and naming (D) do not guide selection"
  },
  {
   "id": "developer-foundations-mock2-14",
@@ -1145,12 +1277,12 @@
   "cert": "developer-foundations",
   "source": "mock-3",
   "domain": "Applications and Integration",
-  "question": "What is the purpose of correlating a request identifier through an integration?",
+  "question": "An integration handles thousands of concurrent requests and logs each response as it arrives. When a customer reports a wrong answer, nobody can establish which request produced it, because the logs record responses without anything tying them back. The team adds a correlating identifier. What is its purpose?",
   "options": {
-   "A": "It lets a specific response be traced back to the request that produced it",
-   "B": "It reduces token cost by letting repeated requests share a single response",
-   "C": "It improves model accuracy by giving the model extra context about the request",
-   "D": "It is required by the API, which rejects requests that lack one"
+   "A": "It lets a specific response be traced back to the request that produced it.",
+   "B": "It reduces token cost, since the identifier stands in for context that would otherwise have to be resent.",
+   "C": "It improves model accuracy, since the model can use the identifier to keep concurrent requests distinct.",
+   "D": "It is required by the API, which rejects any request that arrives without one attached to it."
   },
   "answer": [
    "A"
@@ -1179,12 +1311,12 @@
   "cert": "developer-foundations",
   "source": "mock-3",
   "domain": "Applications and Integration",
-  "question": "Which is the strongest reason to put a queue between an application and the model?",
+  "question": "A feature's traffic arrives in bursts: quiet for an hour, then several hundred requests in a minute when a scheduled report fires. During the bursts the integration hits rate limits and drops work outright. An engineer proposes putting a queue in front of the model. What is the strongest reason to do so?",
   "options": {
-   "A": "It makes responses more accurate by giving the model more time",
-   "B": "It absorbs bursts so load stays within rate limits without dropping work",
-   "C": "It reduces the token count by merging similar requests together into one",
-   "D": "It removes the need for retries, since no request ever reaches the model twice"
+   "A": "It makes responses more accurate, since each request is then handled at a moment when the service has capacity.",
+   "B": "It absorbs bursts so that load stays within the rate limits without any work being dropped.",
+   "C": "It reduces the token count, since requests can be combined with one another while they wait to be sent.",
+   "D": "It removes the need for retries, since anything placed on the queue is guaranteed to be delivered eventually."
   },
   "answer": [
    "B"
@@ -1213,12 +1345,12 @@
   "cert": "developer-foundations",
   "source": "mock-3",
   "domain": "Model Selection and Optimization",
-  "question": "What is the practical consequence of choosing a model with a much larger context window than the task needs?",
+  "question": "A team selects a model whose context window is many times larger than its longest prompt, on the reasoning that headroom cannot hurt. The task itself is a short classification over a few hundred tokens, run at high volume. What is the practical consequence of that choice?",
   "options": {
-   "A": "Better accuracy on every task, whatever its size",
-   "B": "Fewer rate limit errors under heavy request load",
-   "C": "More reliable structured output in every response",
-   "D": "Cost and latency that the task does not require"
+   "A": "Better accuracy on every task, since the model with the larger window is more capable across the board.",
+   "B": "Fewer rate limit errors, since a larger window admits more work within each request that is made.",
+   "C": "More reliable structured output, since the model has room to lay its answer out carefully before returning it.",
+   "D": "Cost and latency that the task does not require."
   },
   "answer": [
    "D"
@@ -1230,12 +1362,12 @@
   "cert": "developer-foundations",
   "source": "mock-3",
   "domain": "Model Selection and Optimization",
-  "question": "How should a team decide when to move a task to a smaller model?",
+  "question": "A team is under pressure to cut spend on a summarization feature. Volume has tripled this quarter, users have begun complaining about latency, and the budget for the feature is already exceeded. Someone proposes switching to a smaller model straight away. How should the team decide when to move the task?",
   "options": {
-   "A": "When measurement shows the smaller model meets the task's quality bar",
-   "B": "When the monthly budget for the task has been exceeded",
-   "C": "When the task grows to a high volume of daily requests",
-   "D": "When users start to complain about slow response times"
+   "A": "When measurement shows the smaller model meets the task's stated quality bar.",
+   "B": "When the budget is exceeded, since cost is the constraint that is actually forcing the change to be considered.",
+   "C": "When the task becomes high volume, since volume is what makes a per-call saving add up to anything material.",
+   "D": "When latency becomes a common complaint, since the people using it are the ones who decide whether it is fast enough."
   },
   "answer": [
    "A"
@@ -1264,12 +1396,12 @@
   "cert": "developer-foundations",
   "source": "mock-3",
   "domain": "Agents and Workflows",
-  "question": "What distinguishes a workflow from an agent in practice?",
+  "question": "Two designs are proposed for the same document pipeline. In the first, four steps always run in the same order and each step's output is checked before the next begins. In the second, the model decides at each point which of eight tools to call next. What distinguishes a workflow from an agent in practice?",
   "options": {
-   "A": "Workflows are shorter and finish in fewer steps than agents do",
-   "B": "Agents cannot use tools, while workflows can call any tool they need",
-   "C": "Workflows cannot call the model, so every step is ordinary code",
-   "D": "In a workflow the steps are fixed in advance; in an agent the model picks the next"
+   "A": "Workflows are shorter, completing in fewer steps than an agent would take over the same piece of work.",
+   "B": "Agents cannot use tools, and must rely on whatever the model can do within a single call to it.",
+   "C": "Workflows cannot call the model, and are limited to deterministic code running between their steps.",
+   "D": "In a workflow the control flow is fixed in advance; in an agent the model chooses the next step."
   },
   "answer": [
    "D"
@@ -1298,12 +1430,12 @@
   "cert": "developer-foundations",
   "source": "mock-3",
   "domain": "Prompt and Context Engineering",
-  "question": "What is the effect of placing the most important instruction in the middle of a very long prompt?",
+  "question": "A prompt runs to thirty thousand tokens: a long corpus, then the key constraint, then more corpus, then the question. The same constraint is obeyed reliably in the team's short test prompts and missed in the long ones. What is the effect of placing the most important instruction in the middle of a prompt this long?",
   "options": {
-   "A": "None, because position in the prompt is irrelevant to the model",
-   "B": "It is more likely to be overlooked than at a boundary",
-   "C": "It is followed more closely than anything else in the prompt",
-   "D": "It causes the request to fail with an error"
+   "A": "None, since position within a prompt has no bearing on how closely an instruction ends up being followed.",
+   "B": "It is more likely to be overlooked than it would be at either boundary of the prompt.",
+   "C": "It is followed more closely, since the material around it gives the instruction context to be applied against.",
+   "D": "It causes an error, since an instruction is expected either before or after the material that it governs."
   },
   "answer": [
    "B"
@@ -1314,13 +1446,13 @@
   "id": "developer-foundations-mock3-12",
   "cert": "developer-foundations",
   "source": "mock-3",
-  "domain": "Tools and MCPs",
-  "question": "When should a tool return an identifier rather than the full object?",
+  "domain": "Tools and MCP",
+  "question": "A tool returns a customer record of several thousand tokens. In the traces, the model uses only the record's id, which it passes straight into a second tool call; the rest of the record is never referred to again. When should a tool return an identifier rather than the full object?",
   "options": {
-   "A": "When the object is large and is only needed for a later call",
-   "B": "Never, because the model always needs the full object to work",
-   "C": "Always, since a short identifier keeps the cost in tokens down",
-   "D": "Only for write operations, never for read operations at all"
+   "A": "When the object is large and the model only needs it in order to make a subsequent call.",
+   "B": "Never, since the model needs the full object in order to reason about what it is working with.",
+   "C": "Always, since returning less is the cheapest available option in every situation the tool might meet.",
+   "D": "Only for write operations, where the object is being changed rather than simply read back."
   },
   "answer": [
    "A"
@@ -1331,7 +1463,7 @@
   "id": "developer-foundations-mock3-13",
   "cert": "developer-foundations",
   "source": "mock-3",
-  "domain": "Tools and MCPs",
+  "domain": "Tools and MCP",
   "question": "An MCP server is added and the agent's success rate falls. What should be checked first?",
   "options": {
    "A": "Whether the new tools overlap with existing ones or have unclear descriptions",
@@ -1351,10 +1483,10 @@
   "domain": "Security and Safety",
   "question": "A model output will be rendered directly into a web page. What must the application do?",
   "options": {
-   "A": "Nothing, because model output is safe to render as is",
-   "B": "Treat the output as untrusted and escape or sanitize it",
-   "C": "Ask the model in the prompt never to produce markup",
-   "D": "Use a larger model that is less likely to emit unsafe HTML"
+   "A": "Nothing, model output is safe",
+   "B": "Treat the output as untrusted and escape or sanitize it before rendering",
+   "C": "Ask the model not to produce markup",
+   "D": "Use a larger model"
   },
   "answer": [
    "B"
@@ -1366,12 +1498,12 @@
   "cert": "developer-foundations",
   "source": "mock-3",
   "domain": "Eval, Testing, and Debugging",
-  "question": "What does a regression suite protect against that a one-off evaluation does not?",
+  "question": "A prompt change fixes the handling of multi-product tickets, and the team confirms the fix on twenty examples of exactly that case. Two weeks later it emerges that single-product tickets, which had always worked, have been misrouted ever since the change went in. What does a regression suite protect against that a one-off evaluation does not?",
   "options": {
-   "A": "Responses that gradually become slower with each new release",
-   "B": "Hitting rate limits as the request volume keeps growing",
-   "C": "A change that fixes one behavior while breaking another",
-   "D": "Cost increases caused by longer prompts"
+   "A": "Slow responses, by establishing a latency baseline that the system is held to from then onwards.",
+   "B": "Rate limits, by bounding how many calls the evaluation itself is permitted to make in a run.",
+   "C": "A change that improves the target behavior while quietly breaking another.",
+   "D": "Cost increases, by measuring tokens per call across the whole suite every time that it is run."
   },
   "answer": [
    "C"

@@ -9,7 +9,7 @@
  {
   "id": "fc-9ac8aa474b",
   "front": "Associate – Foundations: how many items",
-  "back": "60 items",
+  "back": "70 items, 60 scored",
   "kind": "facts",
   "scope": "associate-foundations"
  },
@@ -23,21 +23,21 @@
  {
   "id": "fc-dc698029cd",
   "front": "Associate – Foundations: heaviest domain and its weight",
-  "back": "Output evaluation at 21%",
+  "back": "Output evaluation and quality control at 20%",
   "kind": "blueprint",
   "scope": "associate-foundations"
  },
  {
   "id": "fc-11ba272e7d",
   "front": "Associate – Foundations: lightest domain and its weight",
-  "back": "Troubleshooting at 10%",
+  "back": "Configuration and knowledge at 15%",
   "kind": "blueprint",
   "scope": "associate-foundations"
  },
  {
   "id": "fc-bd8345f684",
   "front": "Associate – Foundations: domains in weight order",
-  "back": "Output evaluation 21% → Workflow integration 16% → Governance and risk 15% → Prompting 14% → Product and model choice 12% → Configuration 12% → Troubleshooting 10%",
+  "back": "Output evaluation and quality control 20% → Workflow design and integration 18% → Responsible use and governance 17% → Task definition and prompting 15% → Capability, model, and context choice 15% → Configuration and knowledge 15%",
   "kind": "blueprint",
   "scope": "associate-foundations"
  },
@@ -45,6 +45,76 @@
   "id": "fc-1d2ae59636",
   "front": "Associate – Foundations: who is it for",
   "back": "Consultants, sellers, and delivery leads",
+  "kind": "facts",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-3d958f97eb",
+  "front": "Associate – Foundations: weight of Output evaluation and quality control",
+  "back": "20%",
+  "kind": "blueprint",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-d5e44768a4",
+  "front": "Associate – Foundations: weight of Workflow design and integration",
+  "back": "18%",
+  "kind": "blueprint",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-c4a8636eec",
+  "front": "Associate – Foundations: weight of Responsible use and governance",
+  "back": "17%",
+  "kind": "blueprint",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-9168d139fc",
+  "front": "Associate – Foundations: weight of Task definition and prompting",
+  "back": "15%",
+  "kind": "blueprint",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-99e25ab797",
+  "front": "Associate – Foundations: weight of Capability, model, and context choice",
+  "back": "15%",
+  "kind": "blueprint",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-180093809a",
+  "front": "Associate – Foundations: weight of Configuration and knowledge",
+  "back": "15%",
+  "kind": "blueprint",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-9cac32d340",
+  "front": "Associate – Foundations: time limit and pass mark",
+  "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+  "kind": "facts",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-875a0db0e5",
+  "front": "Associate – Foundations: how long the credential lasts",
+  "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+  "kind": "facts",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-b2b861f9ed",
+  "front": "Associate – Foundations: does it count toward partner tier",
+  "back": "Does not count toward partner tier",
+  "kind": "facts",
+  "scope": "associate-foundations"
+ },
+ {
+  "id": "fc-871d43fe83",
+  "front": "Associate – Foundations: what to prepare with",
+  "back": "Claude 101, Claude Platform 101, AI Fluency: Framework, AI Capabilities and Limits, Introduction to Cowork",
   "kind": "facts",
   "scope": "associate-foundations"
  },
@@ -112,6 +182,27 @@
   "scope": "associate-foundations"
  },
  {
+  "id": "fc-5ff24fb815",
+  "front": "Which exams were revised on 7 December 2026",
+  "back": "Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
+  "id": "fc-2eeb80a8c4",
+  "front": "What those three exams became on 7 December 2026",
+  "back": "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
+  "id": "fc-548cdf5bdf",
+  "front": "What the 7 December 2026 revision did not change",
+  "back": "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
   "id": "fc-0477602df0",
   "front": "Passing score on every Claude certification exam",
   "back": "720 on a scaled range of 100 to 1,000",
@@ -163,7 +254,7 @@
  {
   "id": "fc-c16f777e56",
   "front": "Free cancellation or reschedule window",
-  "back": "At least 24 hours before the appointment; inside that, the fee is forfeited",
+  "back": "One hour before an online exam, 48 hours before a test center exam; later than that, the fee is forfeited",
   "kind": "policy",
   "scope": "shared"
  },
@@ -268,7 +359,7 @@
  {
   "id": "fc-f027016441",
   "front": "Glossary: Domain weight",
-  "back": "The approximate share of scored items drawn from a domain, for example 33.1% for the Developer exam's Applications and integration domain",
+  "back": "The approximate share of scored items drawn from a domain, for example 20% for the Developer exam's Applications and integration domain",
   "kind": "glossary",
   "scope": "shared"
  },
@@ -303,7 +394,7 @@
  {
   "id": "fc-0f342a105e",
   "front": "Glossary: Cut score",
-  "back": "The passing threshold: 720 scaled, for all four exams",
+  "back": "The passing threshold: 720 scaled, for all five exams",
   "kind": "glossary",
   "scope": "shared"
  },
