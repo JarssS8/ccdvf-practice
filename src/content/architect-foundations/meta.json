@@ -1,19 +1,19 @@
 {
  "exam": "architect-foundations",
- "syncedAt": "2026-11-03T17:06:05.463Z",
- "contentHash": "e740a273149c",
- "factsVerified": "2026-11-01",
+ "syncedAt": "2026-12-19T10:52:11.052Z",
+ "contentHash": "412ff3818f45",
+ "factsVerified": "2026-12-17",
  "counts": {
-  "questions": 92,
-  "flashcards": 62,
+  "questions": 107,
+  "flashcards": 74,
   "guide": 12,
   "app": 0,
   "distinct": {
-   "Agentic Architecture & Orchestration": 17,
-   "Claude Code Configuration & Workflows": 17,
+   "Agentic Architecture & Orchestration": 31,
+   "Claude Code Configuration & Workflows": 19,
    "Prompt Engineering & Structured Output": 14,
-   "Tool Design & MCP Integration": 14,
-   "Context Management & Reliability": 16
+   "Tool Design & MCP Integration": 17,
+   "Context Management & Reliability": 18
   }
  }
 }

@@ -38,7 +38,7 @@
   {
    "id": "scaled-score-or-percentage",
    "title": "Scaled score or percentage",
-   "body": "720 is a scaled score on a range of 100 to 1,000. It is not 72%.\n\nA scaled score places your result on a standard range so that different versions\nof the paper, which may differ slightly in difficulty, can be compared. There is\nno published mapping from questions answered to scaled score, so any \"you can\nafford to miss N\" figure you have been told was invented.\n\n**The question:** am I treating this as a fraction of questions?\n\nIf so, stop. Use the per-domain breakdown on the score report instead, which is\nthe half that tells you what to do next."
+   "body": "720 is a scaled score on a range of 100 to 1,000. It is not 72%.\n\nA scaled score places your result on a standard range so that different versions\nof the paper, which may differ slightly in difficulty, can be compared. There is\nno published mapping from questions answered to scaled score, so any \"you can\nafford to miss N\" figure you have been told was invented.\n\nThe dotted line is the whole confusion. There is a step between what you\nanswered and what you are scored, and you cannot see into it.\n\n**The question:** am I treating this as a fraction of questions?\n\nIf so, stop. Use the per-domain breakdown on the score report instead, which is\nthe half that tells you what to do next."
   },
   {
    "id": "retake-wait-or-appeal-window",
@@ -135,6 +135,14 @@
     "architect-foundations",
     "architect-professional"
    ]
+  },
+  {
+   "id": "introduction-to-evals",
+   "title": "Introduction to evals",
+   "summary": "Building a graded eval on your own cases, so a model and prompt are chosen from evidence rather than impression, and keep being checked after launch",
+   "url": "https://academy.claude.com/courses/introduction-to-evals",
+   "section": "Developer and integration",
+   "certs": []
   },
   {
    "id": "introduction-to-model-context-protocol",
@@ -327,6 +335,14 @@
    ]
   },
   {
+   "id": "ai-fluency-for-scientists-beta",
+   "title": "AI Fluency for Scientists (beta)",
+   "summary": "The framework applied to life-sciences research: getting help with sensitive data without exposing it, asking for answers you can check with the code, assumptions and sources shown, and handing off a whole workflow then testing whether the result can be trusted",
+   "url": "https://academy.claude.com/courses/ai-fluency-for-scientists",
+   "section": "AI Fluency",
+   "certs": []
+  },
+  {
    "id": "building-effective-human-agent-teams-beta",
    "title": "Building Effective Human Agent Teams (Beta)",
    "summary": "Moving a team from single-player AI to multiplayer: how the work changes, how a multiplayer agent differs from a chatbot, the team norms that support one, and four principles for healthy human-agent teams",
@@ -383,10 +399,10 @@
    "Corporate network domains cleared with IT, or a personal machine and network arranged",
    "Know the shutdown list: browsers, Zoom, Teams, Outlook, Discord, remote-access tools, and the Claude desktop app",
    "Private room arranged, desk clear, second monitor disconnected",
-   "Reschedule decision made no later than 24 hours out, since after that the fee is forfeited"
+   "Reschedule decision made before the free window closes, an hour out online or 48 hours at a test center, since after that the fee is forfeited"
   ],
   "during": [
-   "120 minutes for 53 to 63 questions is roughly two minutes each. Flag and move on rather than stalling; unanswered questions score zero, so answer everything.",
+   "120 minutes for 70 questions is about 103 seconds each, and two minutes on the 60-item Architect Foundations paper. Work out your own exam's pace before the day: the [simulator](exam-simulator.md) prints it. Flag and move on rather than stalling; unanswered questions score zero, so answer everything.",
    "Multiple-response items state how many responses to select. Read that line first.",
    "Scenario questions reward the best answer among defensible ones. The official rationales consistently prefer the option that addresses the stated constraint (cost, privacy, least privilege) over the generically reasonable one.",
    "If a question seems faulty, note its number mentally and [report it afterward](policies.md#reporting-a-problem-with-a-question); reporting never hurts your result."
