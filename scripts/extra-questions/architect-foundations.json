@@ -1436,5 +1436,2602 @@
   "evidence": "Scope tools to what the role needs and enforce restrictions with permission rules outside the model; prompts alone are probabilistic.",
   "ref": "https://code.claude.com/docs/en/permissions",
   "calibrated": "2026-11-04T23:27:00Z"
+ },
+ {
+  "id": "architect-foundations-twt-2",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Design and implement agentic loops for autonomous task execution",
+  "question": "To save tokens, a developer rewrites the history after each iteration so that every tool_result keeps its tool_use_id but its content becomes a placeholder:\n\n```json\n{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_01A\", \"content\": \"done\"}\n```\n\nThe agent now gives answers that ignore what the tools returned. What is happening, and what should the developer do instead?",
+  "options": {
+   "A": "The model cannot see what the tools returned any more; keep the results and trim large outputs to the fields that matter.",
+   "B": "The API keeps earlier tool results on its side, so the cause lies elsewhere; leave the placeholders and review the system prompt.",
+   "C": "The model will call every tool again to recover the data, so set a fixed iteration cap to stop the extra calls.",
+   "D": "The tool_use inputs are enough to infer the outputs, so the placeholders are harmless; shorten the tool descriptions instead."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "The Messages API is stateless: the model reasons only over the history sent in each request, so a placeholder erases the information it needs for the next step. The way to save tokens is to trim verbose outputs to the relevant fields before they enter the history. Nothing is remembered server-side (B), inputs do not imply outputs (D), and an iteration cap (C) treats a symptom while the data is still missing.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+  "note": "Stateless history comes from the Messages docs; trimming to relevant fields is an exam-guide rule."
+ },
+ {
+  "id": "architect-foundations-twt-3",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Design and implement agentic loops for autonomous task execution",
+  "question": "Which use of an iteration limit in an agentic loop is appropriate?",
+  "options": {
+   "A": "A safety net (say 20 iterations) that logs a warning, while stop_reason decides normal termination.",
+   "B": "The main stop condition, set low so that the agent finishes quickly and costs stay predictable in production.",
+   "C": "A limit of one tool call per user message, which removes the need to inspect stop_reason at all in the loop.",
+   "D": "A dynamic cap that ends the loop as soon as the assistant text grows beyond a set token threshold."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "An iteration cap is only a guard against runaway loops; normal termination comes from stop_reason (\"end_turn\"). Using the cap as the primary stop (B) cuts off legitimate multi-step work, a single tool call per message (C) defeats the loop, and stopping on text length (D) uses assistant text as a completion signal, which is an anti-pattern.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+ },
+ {
+  "id": "architect-foundations-twt-4",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+  "question": "To cut latency, an engineer proposes letting the web search subagent send its findings straight to the synthesis subagent instead of returning them to the coordinator. How should the architect respond?",
+  "options": {
+   "A": "Reject it: routing through the coordinator keeps observability, consistent error handling and control over each subagent's context.",
+   "B": "Accept it: a coordinator that only forwards data adds latency without adding any value to the result.",
+   "C": "Accept it, as long as the direct messages are also written to a shared log file that can be audited later.",
+   "D": "Reject it: subagents can only return free text, so the synthesis subagent could not parse the findings."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "In a hub-and-spoke design every inter-subagent exchange goes through the coordinator, which is what gives observability, uniform error handling and controlled information flow. Direct subagent-to-subagent links (B) and (C) give that up for a small latency gain, and a side log does not restore control. Subagents can return structured output, so (D) rejects the idea for a false reason.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-5",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+  "question": "A user asks the research system a simple factual question (a company's founding year). The coordinator still invokes the search, document analysis, synthesis and report subagents. What should change?",
+  "options": {
+   "A": "The coordinator should analyse the query and invoke only what it needs, here a single web search.",
+   "B": "Cache the outputs of the three unneeded subagents so that the extra calls become cheap to repeat later.",
+   "C": "Merge the four subagents into one agent that holds every tool, so no routing decision is needed.",
+   "D": "Add a confidence threshold so the report subagent can decline queries it considers low value."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "The coordinator is responsible for analysing the request and choosing which subagents to invoke, instead of always running the full pipeline. Caching (B) still pays the latency of calls that were never needed, a single agent with every tool (C) loses the benefits of specialisation, and a threshold inside the last subagent (D) acts after the unnecessary work is done.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-6",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+  "question": "Two search subagents keep returning overlapping articles on \"battery storage markets\", doubling cost without improving coverage. What is the coordinator-level fix?",
+  "options": {
+   "A": "Partition the scope so that each subagent gets distinct subtopics or source types.",
+   "B": "Lower the number of results that each subagent is allowed to return to the coordinator.",
+   "C": "Let the second subagent read the first one's output directly so it can skip duplicates.",
+   "D": "Run the two subagents one after the other instead of in parallel to save tokens."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Duplicate work comes from overlapping assignments, so the coordinator should give each subagent a distinct slice of the topic (subtopics or source types). Fewer results (B) keeps the overlap, direct subagent-to-subagent reads (C) break the hub-and-spoke flow, and sequential execution (D) costs latency without changing what each one searches for.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-7",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Orchestrate multi-agent systems with coordinator-subagent patterns",
+  "question": "The synthesis output for \"supply chain risks in EV manufacturing\" covers raw materials well but has almost nothing on logistics. Which actions reflect the coordinator's responsibilities? (Select TWO.)",
+  "options": {
+   "A": "Evaluate the synthesis for coverage gaps and re-delegate targeted logistics queries to search and analysis.",
+   "B": "Re-invoke synthesis once the new findings arrive, and repeat the cycle until coverage is sufficient.",
+   "C": "Ask the synthesis subagent to complete the logistics section from the model's own general knowledge.",
+   "D": "Give the synthesis subagent the full web search toolset so that it can research any gap by itself."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "This is the iterative refinement loop: the coordinator checks the synthesis for gaps, re-delegates targeted queries to the search and analysis subagents (A), and then re-invokes synthesis until coverage is sufficient (B). Filling the section from general knowledge (C) produces unsourced claims, and handing synthesis the whole search toolset (D) blurs roles and bypasses the coordinator.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-8",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Configure subagent invocation, context passing, and spawning",
+  "question": "A coordinator built with the Agent SDK never spawns its subagents and tries to do all the research itself. The subagent definitions are correct. Its options are:\n\n```python\noptions = ClaudeAgentOptions(\n    allowed_tools=[\"Read\", \"Grep\", \"WebSearch\"],\n    agents={\"searcher\": searcher, \"analyst\": analyst},\n)\n```\n\nWhat is the most likely cause?",
+  "options": {
+   "A": "\"Task\" is missing from the coordinator's allowed tools.",
+   "B": "The subagents' system prompts are too long to be loaded.",
+   "C": "The model in use does not support parallel tool calls.",
+   "D": "Subagents must be defined in files, not in the options."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Subagents are spawned through the Task tool, so a coordinator whose allowed tools omit \"Task\" has no way to delegate and does the work itself. Prompt length (B) does not disable delegation, parallel tool calls (C) affect concurrency and not whether a subagent can be launched, and programmatic definitions in the options are a supported way to declare subagents (D).",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/subagents",
+  "note": "Key follows the exam guide wording (\"Task\"); recent Agent SDK releases call the same tool \"Agent\". In the current SDK allowed_tools is a pre-approval list; the unlisted Agent tool falls through to the permission mode."
+ },
+ {
+  "id": "architect-foundations-twt-9",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Configure subagent invocation, context passing, and spawning",
+  "question": "The coordinator needs results from four independent search subtopics. It currently spawns one subagent, waits for the result, then spawns the next. What is the recommended change?",
+  "options": {
+   "A": "Emit the four Task tool calls in one coordinator response so that the subagents run in parallel.",
+   "B": "Spawn a single subagent and pass it all four subtopics as a numbered list to work through in order.",
+   "C": "Fork the coordinator session four times and let each fork research one of the subtopics.",
+   "D": "Keep the sequence as it is and lower each subagent's max_tokens so that every step finishes sooner."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Independent subtasks are parallelised by emitting several Task tool calls in a single coordinator response. A single subagent with all four subtopics (B) is still sequential and shares one context, forking sessions (C) is meant for exploring divergent approaches from a shared baseline, and lowering max_tokens (D) truncates output without removing the waiting.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/subagents"
+ },
+ {
+  "id": "architect-foundations-twt-10",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Configure subagent invocation, context passing, and spawning",
+  "question": "Search results reach the coordinator in this shape:\n\n```json\n{\"claim\": \"Cell prices fell 14% in 2024\", \"source_url\": \"https://example.org/report\", \"page_number\": 12}\n```\n\nThe coordinator then rewrites them as a prose paragraph inside the synthesis prompt. Final reports contain claims without citations. Where is the problem?",
+  "options": {
+   "A": "In context passing: the coordinator drops the metadata when it turns the findings into prose.",
+   "B": "In the synthesis model: it is too small to keep citations across such a long prompt.",
+   "C": "In the topology: the search subagent should deliver its results directly to the synthesis subagent.",
+   "D": "In the report step: that subagent should repeat the searches to recover the sources."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Attribution survives only if content and metadata (source URL, page number) stay separated in a structured format when context is passed between agents. Converting to prose discards it before synthesis ever sees it. Model size (B) is not the cause, direct subagent links (C) bypass the coordinator, and re-running searches (D) duplicates work to rebuild data that was already available.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-11",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Configure subagent invocation, context passing, and spawning",
+  "question": "How should a coordinator's prompt to a document analysis subagent be written so that the subagent can adapt to what it finds?",
+  "options": {
+   "A": "State the research goal, the quality criteria and the relevant prior findings, and leave the method open.",
+   "B": "List each step in order, including which files to open and which tools to call at every point.",
+   "C": "Pass only the topic name, since the subagent can consult the coordinator's history for details.",
+   "D": "Pass the coordinator's whole system prompt so that the subagent behaves exactly as it does."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Subagent prompts should specify goals and quality criteria instead of step-by-step procedures, and must include the context explicitly because a subagent does not inherit the coordinator's history. Rigid steps (B) remove adaptability, a bare topic (C) assumes shared memory that does not exist, and the coordinator's system prompt (D) describes a different role.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-12",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Implement multi-step workflows with enforcement and handoff patterns",
+  "question": "Policy says an agent may issue store credit only after confirming that the order was delivered. Logs show 6% of credits issued without a delivery check, despite a clear instruction in the system prompt. Which fix is appropriate?",
+  "options": {
+   "A": "A programmatic gate that rejects issue_credit unless lookup_order returned a delivered status in this session.",
+   "B": "A stronger version of the instruction, repeated at the top and at the end of the system prompt.",
+   "C": "Five few-shot examples in the system prompt in which the agent always checks delivery first.",
+   "D": "A routing classifier that sends every credit request to a separate, specialised credit agent."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "When a business rule needs guaranteed compliance, the ordering must be enforced in code: a prerequisite gate blocks the downstream call until the check has completed. Stronger wording (B) and few-shot examples (C) remain probabilistic and keep a non-zero failure rate, and a classifier (D) decides who handles the request, not the order of the steps.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/hooks"
+ },
+ {
+  "id": "architect-foundations-twt-13",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Implement multi-step workflows with enforcement and handoff patterns",
+  "question": "A customer writes: \"I was charged twice, my parcel is late, and I want to change my email address.\" How should the agent handle it?",
+  "options": {
+   "A": "Split it into three items, investigate each with the shared account context, then send one combined resolution.",
+   "B": "Resolve the double charge first and ask the customer to open new tickets for the two other matters.",
+   "C": "Escalate to a human straight away, because one message that contains several issues is too complex.",
+   "D": "Answer each concern in its own separate reply, strictly in the order in which the customer wrote them."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Multi-concern requests are decomposed into distinct items, investigated (in parallel where possible) with shared context, and synthesised into one unified resolution. Pushing work back to the customer (B) or fragmenting the answer (D) degrades the experience, and the number of issues is not an escalation trigger (C).",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-14",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Implement multi-step workflows with enforcement and handoff patterns",
+  "question": "The agent escalates a disputed refund to a human agent who cannot see the conversation transcript. Which contents belong in the handoff? (Select TWO.)",
+  "options": {
+   "A": "The customer ID, what was requested and attempted, and the root cause found.",
+   "B": "The refund amount at stake and the action recommended to the human agent.",
+   "C": "A link to the raw conversation, so that the human can read all of it first.",
+   "D": "The agent's own confidence in its analysis, as a score from 1 to 10."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "A handoff must be self-contained because the human does not have the transcript: customer ID, summary and root cause (A), plus the amount and a recommended action (B). A link to the conversation (C) assumes access the human lacks and forces a re-read, and a self-reported confidence score (D) is not a reliable or actionable piece of handoff data.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-15",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Apply Agent SDK hooks for tool call interception and data normalization",
+  "question": "Three backend tools return the same delivery date in different formats, and the agent sometimes swaps day and month:\n\n```json\n{\"orders_api\": 1741305600, \"billing_api\": \"2025-03-07\", \"warehouse_api\": \"07/03/2025\"}\n```\n\nWhere should this be fixed?",
+  "options": {
+   "A": "In a PostToolUse hook that normalises every result to ISO 8601 before the model sees it.",
+   "B": "In a PreToolUse hook that rewrites the date arguments of each outgoing tool call.",
+   "C": "In the system prompt, with a paragraph that explains the three formats in detail.",
+   "D": "In few-shot examples that show how each of the three formats has to be read."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "PostToolUse hooks intercept tool results and can transform them deterministically before the model processes them, which is the place to normalise heterogeneous formats. PreToolUse (B) only sees the outgoing call, not the returned data. Prompt explanations (C) and examples (D) leave the interpretation to the model and remain probabilistic.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/hooks"
+ },
+ {
+  "id": "architect-foundations-twt-16",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Apply Agent SDK hooks for tool call interception and data normalization",
+  "question": "Refunds above $500 must always be handled by a human. Which mechanism guarantees this?",
+  "options": {
+   "A": "A PreToolUse hook that denies process_refund above $500 and redirects the agent to escalate_to_human.",
+   "B": "A PostToolUse hook that flags each refund above $500 immediately after process_refund has been executed.",
+   "C": "A system prompt rule that states the $500 limit and explains why the limit exists.",
+   "D": "A daily report listing refunds above $500 so that a manager can reverse them."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A guarantee requires interception before execution: a PreToolUse hook can block the policy-violating call and redirect to the escalation workflow. PostToolUse (B) and a daily report (D) act after the money has moved, and a prompt rule (C) is followed only probabilistically.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/hooks"
+ },
+ {
+  "id": "architect-foundations-twt-17",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Apply Agent SDK hooks for tool call interception and data normalization",
+  "question": "Which statement about Agent SDK hooks is correct?",
+  "options": {
+   "A": "PreToolUse can block a call before it runs; PostToolUse can transform its result.",
+   "B": "PostToolUse is the place to block policy violations, because it sees the full result.",
+   "C": "PreToolUse is the hook that changes what the model sees from the tool result.",
+   "D": "Hooks are probabilistic, so compliance rules also need to be stated in the prompt."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "PreToolUse runs before the tool executes and can deny or alter the call, which makes it the place for policy enforcement; PostToolUse runs afterwards and can normalise the result but cannot undo the action. (B) and (C) swap those roles, and (D) is wrong because hooks are code and therefore deterministic.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/hooks"
+ },
+ {
+  "id": "architect-foundations-twt-18",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Design task decomposition strategies for complex workflows",
+  "question": "An agent must investigate why an unfamiliar legacy billing system occasionally double-posts invoices. Which decomposition approach fits?",
+  "options": {
+   "A": "Dynamic decomposition that revises the plan as dependencies and findings emerge.",
+   "B": "A fixed sequential pipeline with the same predefined steps for every module in the system.",
+   "C": "A single pass over the entire codebase, driven by one very detailed investigation prompt.",
+   "D": "A batch job that analyses every file overnight and reports all anomalies the next morning."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "When the scope is unknown and each finding changes what to look at next, the plan has to adapt: dynamic decomposition based on intermediate findings. A fixed pipeline (B) suits predictable, repeated steps; a single pass (C) dilutes attention across the codebase; and a batch job (D) cannot follow leads as they appear.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents"
+ },
+ {
+  "id": "architect-foundations-twt-19",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Design task decomposition strategies for complex workflows",
+  "question": "Every incoming purchase order goes through the same four steps: classify, extract, validate, export. Which approach is appropriate?",
+  "options": {
+   "A": "A fixed sequential pipeline (prompt chaining): consistent and easy to monitor.",
+   "B": "Dynamic decomposition, so that the agent can plan new steps for each incoming document.",
+   "C": "A coordinator that delegates each field of the order to its own subagent.",
+   "D": "A single prompt that performs all four steps and chooses their order itself."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "When the steps are known in advance and identical for every input, prompt chaining gives consistency and makes each stage easy to check. Dynamic decomposition (B) adds variance where none is needed, a subagent per field (C) is overhead without benefit, and a single prompt (D) removes the checkpoints between stages.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents"
+ },
+ {
+  "id": "architect-foundations-twt-20",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Design task decomposition strategies for complex workflows",
+  "question": "A review of a 20-file pull request gives detailed comments on the first files and superficial ones on the last, and in file 17 it approves the same pattern it flagged in file 3. Which changes address the root cause? (Select TWO.)",
+  "options": {
+   "A": "Review each file in its own focused pass, so that every file gets the same depth of analysis.",
+   "B": "Add a separate integration pass that looks only at cross-file data flow and consistency.",
+   "C": "Move to a model with a larger context window, so that all 20 files fit in it comfortably.",
+   "D": "Run the whole review three times and keep the findings that a majority of runs agree on."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "The cause is attention dilution in a single large pass, which is structural. Splitting the work into per-file local passes (A) plus a dedicated cross-file integration pass (B) fixes it. A larger window (C) does not restore attention quality, and majority voting over full-PR runs (D) repeats the diluted pass and suppresses findings that appear only intermittently.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents"
+ },
+ {
+  "id": "architect-foundations-twt-21",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Configure subagent invocation, context passing, and spawning",
+  "question": "Yesterday's Claude Code session analysed 60 files and found five bugs. Overnight a refactor was merged that renamed, moved or rewrote most of those files. Today you want to continue the work. What is the best approach?",
+  "options": {
+   "A": "Start a new session with a structured summary of the findings that still hold, and re-analyse the changed files.",
+   "B": "Resume the earlier session with --resume and carry on from where it stopped, since it already knows the codebase.",
+   "C": "Fork the earlier session, so that the new branch starts from the full analysis and picks up the new code.",
+   "D": "Start a new session with an empty context and repeat the full 60-file analysis, discarding what was learned before."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "After a refactor of this size, most tool results in the old session describe code that no longer exists, so resuming (B) or forking (C) carries stale context that the model will trust. A fresh session seeded with a structured summary of still-valid findings, plus targeted re-analysis of what changed, is more reliable. Starting from nothing (D) throws away conclusions that remain valid.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/sessions",
+  "note": "Tests Task Statement 1.7 (session state, resumption, forking), which is missing from blueprint.json; mapped to 1.3 as the closest entry."
+ },
+ {
+  "id": "architect-foundations-twt-22",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Configure subagent invocation, context passing, and spawning",
+  "question": "After a shared codebase analysis, the team wants to compare two refactoring strategies without one exploration contaminating the other. What should they use?",
+  "options": {
+   "A": "fork_session from the shared analysis, to create two independent branches.",
+   "B": "--resume twice on the same session, exploring one strategy after the other.",
+   "C": "Two brand-new sessions that each repeat the analysis with no shared context.",
+   "D": "One single session that alternates between the two strategies turn by turn."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Forking creates independent branches that share the same analysis baseline, which is exactly the case of exploring divergent approaches. Resuming the same session twice (B) or alternating in one session (D) mixes the two explorations in one context, and two new sessions (C) pay for the shared analysis again.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/sessions",
+  "note": "Fork-based session management is named in 1.3; the full session topic is Task Statement 1.7, missing from blueprint.json."
+ },
+ {
+  "id": "architect-foundations-twt-23",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Configure subagent invocation, context passing, and spawning",
+  "question": "You stopped a Claude Code session at lunchtime. No files have changed since, and you want to keep going with the full context. What is appropriate?",
+  "options": {
+   "A": "Resume the same session, for example with claude --resume or claude -c.",
+   "B": "Start a new session from a written summary, because resumed context is unreliable.",
+   "C": "Fork the session first, so that the original one is kept safe from any changes.",
+   "D": "Paste the transcript of the old session into the first prompt of a new session."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "When the prior context is still valid (nothing changed on disk), resuming the session is the direct and lossless option. A summary (B) or a pasted transcript (D) loses or duplicates information for no benefit, and forking (C) is meant for exploring divergent approaches, not for simply continuing.",
+  "ref": "https://code.claude.com/docs/en/headless",
+  "note": "Tests Task Statement 1.7 (session resumption), which is missing from blueprint.json; mapped to 1.3 as the closest entry."
+ },
+ {
+  "id": "architect-foundations-twt-24",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Design effective tool interfaces with clear descriptions and boundaries",
+  "question": "An agent has search_code (\"Searches code\") and find_symbol (\"Finds symbols\") and often uses search_code when asked where a class is defined. The toolkit has five tools. What is the most effective first step?",
+  "options": {
+   "A": "Expand both descriptions: inputs, example queries, edge cases and when to use each one.",
+   "B": "Add a keyword-based router in front of the model that pre-selects the tool for each query.",
+   "C": "Merge the two tools into a single generic lookup tool, so that there is no choice to make.",
+   "D": "Add eight few-shot examples of correct tool selection to the system prompt of the agent."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Tool descriptions are the main input the model uses to choose a tool, and these two are minimal and overlapping. With only five tools, rewriting the descriptions with inputs, examples, edge cases and boundaries is the cheapest and most direct fix. A router (B), a merged generic tool (C) or few-shot examples (D) add effort without fixing the missing information.",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+ },
+ {
+  "id": "architect-foundations-twt-25",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Design effective tool interfaces with clear descriptions and boundaries",
+  "question": "After improving lookup_order's description, the agent still calls get_customer for order questions. The system prompt says \"Always check the customer's details before doing anything.\" What should you check?",
+  "options": {
+   "A": "Whether that system prompt sentence is steering the model to get_customer.",
+   "B": "Whether lookup_order is declared after get_customer in the tools array.",
+   "C": "Whether the name lookup_order is too short for the model to notice it.",
+   "D": "Whether the two tools are served by the same MCP server or by two different servers."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Keyword-sensitive wording in the system prompt can create unintended tool associations that override well-written descriptions, so the prompt must be reviewed when tool selection stays wrong. Declaration order (B), name length (C) and which server hosts a tool (D) are not what drives the choice here.",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+ },
+ {
+  "id": "architect-foundations-twt-26",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Design effective tool interfaces with clear descriptions and boundaries",
+  "question": "A generic analyze_document tool is used for extraction, summaries and claim checks, and the agent often uses it in the wrong way. Which redesign is recommended?",
+  "options": {
+   "A": "Split it into extract_data_points, summarize_content and verify_claim_against_source.",
+   "B": "Keep one tool, add a mode parameter and explain the three modes in detail in the system prompt.",
+   "C": "Keep the tool as it is and add few-shot examples that cover each of the three uses.",
+   "D": "Remove the tool and let the agent read the documents with the built-in Read tool."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Splitting a generic tool into purpose-specific tools with clear names, descriptions and input/output contracts gives the model an unambiguous choice. A mode parameter documented elsewhere (B) keeps the ambiguity inside one tool, few-shot examples (C) patch the symptom, and removing the tool (D) discards the capability.",
+  "ref": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+ },
+ {
+  "id": "architect-foundations-twt-27",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Implement structured error responses for MCP tools",
+  "question": "The MCP tool lookup_order receives this call, but order IDs must match the pattern #NNNNN:\n\n```json\n{\"name\": \"lookup_order\", \"arguments\": {\"order_id\": \"ORD-ab12\"}}\n```\n\nHow should the tool respond?",
+  "options": {
+   "A": "With isError true, errorCategory \"validation\", isRetryable false and the expected format.",
+   "B": "With isError true, errorCategory \"transient\" and isRetryable true, so the agent tries again.",
+   "C": "With isError false and an empty result list, as if no order had matched the identifier.",
+   "D": "With isError true and the generic text \"Operation failed\", so internals are not exposed."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Malformed input is a validation error: sending the same request again cannot succeed, so it is not retryable, and the message should tell the agent what format is expected so it can correct the call. Marking it transient (B) invites pointless retries, an empty success (C) hides the failure as \"no such order\", and a generic message (D) gives the agent nothing to act on.",
+  "ref": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+  "note": "errorCategory and isRetryable come from the exam guide; the MCP spec defines only isError."
+ },
+ {
+  "id": "architect-foundations-twt-28",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Implement structured error responses for MCP tools",
+  "question": "get_customer searches by email, the query runs correctly and no account exists. The tool returns the response below; the agent then retries three times and escalates.\n\n```json\n{\"isError\": true, \"content\": [{\"type\": \"text\", \"text\": \"Lookup failed\"}]}\n```\n\nWhat should the tool have returned?",
+  "options": {
+   "A": "A successful result (isError false) with zero matches, so the agent can say that no account exists.",
+   "B": "An error with errorCategory \"transient\" and isRetryable true, so that the agent waits before it retries.",
+   "C": "An error with errorCategory \"permission\" and isRetryable false, so the agent stops retrying.",
+   "D": "An error with errorCategory \"validation\" and a hint that asks the customer for a different email format."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A query that ran and found nothing is a valid empty result, not a failure. Reporting it as an error makes the agent retry or escalate; returning success with zero matches lets it answer correctly. The transient (B), permission (C) and validation (D) categories all describe failures that did not happen here.",
+  "ref": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+  "note": "errorCategory and isRetryable come from the exam guide; the MCP spec defines only isError."
+ },
+ {
+  "id": "architect-foundations-twt-29",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Implement structured error responses for MCP tools",
+  "question": "process_refund rejects a $750 refund because agent-issued refunds are capped at $500. Which error payload lets the agent recover correctly?",
+  "options": {
+   "A": "errorCategory \"business\", isRetryable false, and a message that suggests escalating to a human.",
+   "B": "errorCategory \"transient\", isRetryable true, so that the agent attempts the same refund again later.",
+   "C": "errorCategory \"validation\", isRetryable true, so that the agent lowers the amount to $500.",
+   "D": "isError false, with a note in the content field saying that the refund was not processed."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A policy limit is a business error: the same request will never succeed, so it is not retryable, and the useful recovery path is a different workflow (escalation). Treating it as transient (B) causes futile retries, treating it as validation (C) invites the agent to change the amount on its own, and a success flag (D) hides the rejection.",
+  "ref": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools",
+  "note": "errorCategory and isRetryable come from the exam guide; the MCP spec defines only isError."
+ },
+ {
+  "id": "architect-foundations-twt-30",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Distribute tools appropriately across agents and configure tool choice",
+  "question": "An extraction system receives invoices, receipts and contracts without knowing the type in advance. Every response must be a call to one of three extraction tools. Which tool_choice setting fits?",
+  "options": {
+   "A": "{\"type\": \"any\"}: a tool call is required, and the model picks which one.",
+   "B": "{\"type\": \"auto\"}: the model decides freely between a tool call and plain text.",
+   "C": "{\"type\": \"tool\", \"name\": \"extract_invoice\"}: that one tool is always called.",
+   "D": "No tool_choice and no tools: request the JSON in the prompt and parse the text."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "\"any\" guarantees that the model calls some tool while leaving the choice of schema to it, which is what an unknown document type needs. \"auto\" (B) allows a text answer instead of a tool call, forcing one named tool (C) applies the invoice schema to receipts and contracts, and prompt-only JSON (D) gives no structural guarantee.",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+  "note": "Key follows the exam guide; the newest models reject forced tool_choice (400), where the docs recommend auto with strict tool use or structured outputs."
+ },
+ {
+  "id": "architect-foundations-twt-31",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Distribute tools appropriately across agents and configure tool choice",
+  "question": "Before any field extraction, the pipeline must always call extract_metadata first. How is this guaranteed?",
+  "options": {
+   "A": "Force it on the first request with tool_choice {\"type\": \"tool\", \"name\": \"extract_metadata\"}.",
+   "B": "Set tool_choice to {\"type\": \"any\"} on every request, so that some tool call is always made first.",
+   "C": "Place extract_metadata first in the tools array, since the model favours earlier tools.",
+   "D": "State in the system prompt that every extraction must begin with the metadata tool."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Forced tool selection makes the model call the named tool on that request, which guarantees the first step; later requests go back to \"auto\" so the same tool is not repeated. \"any\" (B) forces a call but not which tool, array order (C) is not a guarantee, and a system prompt instruction (D) is followed only probabilistically.",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+  "note": "Key follows the exam guide; the newest models reject forced tool_choice (400), where the docs recommend auto with strict tool use or structured outputs."
+ },
+ {
+  "id": "architect-foundations-twt-32",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Distribute tools appropriately across agents and configure tool choice",
+  "question": "A data-analysis agent has 3 query tools and 19 transformation tools (pivot, percentile, currency normalisation and so on), all with detailed descriptions. Since the transformations were added it often picks a transformation when it should query, and the wrong transformation when it should transform. What is the best redesign?",
+  "options": {
+   "A": "Move the transformations to a dedicated subagent, leaving the main agent with the query tools and delegation.",
+   "B": "Move the 19 transformation tools to a second MCP server, so that they sit apart from the query tools.",
+   "C": "Set tool_choice to {\"type\": \"any\"} on every request, so that the model always commits to one of the 22 tools.",
+   "D": "Lengthen all 22 descriptions with further examples until each tool is fully documented."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Tool selection degrades when one agent holds far more tools than its role needs (22 here instead of a handful). Scoping tools by role fixes it: the main agent keeps the query tools and delegates transformations to a subagent that only sees those. A second MCP server (B) changes nothing because the model still sees one flat list, forcing a call (C) does not make the choice better, and the descriptions are already detailed (D).",
+  "ref": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+ },
+ {
+  "id": "architect-foundations-twt-33",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Distribute tools appropriately across agents and configure tool choice",
+  "question": "A synthesis subagent has a generic fetch_url tool and sometimes browses unrelated websites. What does least privilege suggest?",
+  "options": {
+   "A": "Replace it with a constrained tool that loads only the documents already collected for the task.",
+   "B": "Keep fetch_url and add a system prompt rule that tells the subagent to stay strictly on the task topic.",
+   "C": "Remove every tool from the synthesis subagent, so that it can only work from its prompt.",
+   "D": "Give it the full web search toolset, so that it finds the relevant pages with far fewer attempts."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Each subagent should hold only the tools its role needs, and a generic tool should be replaced by a constrained one that cannot be misused. A prompt rule (B) leaves the capability in place, removing every tool (C) takes away the legitimate need to load the collected documents, and a broader toolset (D) widens the problem.",
+  "ref": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+ },
+ {
+  "id": "architect-foundations-twt-34",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Integrate MCP servers into Claude Code and agent workflows",
+  "question": "The whole team needs a GitHub MCP server in Claude Code, and each developer has a personal access token. A first draft looks like this:\n\n```json\n{\"mcpServers\": {\"github\": {\"command\": \"npx\", \"args\": [\"-y\", \"github-mcp\"], \"env\": {\"GITHUB_TOKEN\": \"ghp_4f9c...\"}}}}\n```\n\nWhich decisions are correct for this setup? (Select TWO.)",
+  "options": {
+   "A": "Commit the server definition in .mcp.json at the repository root, so the whole team gets it.",
+   "B": "Reference the token as ${GITHUB_TOKEN}, so each developer supplies the value from the environment.",
+   "C": "Keep one shared token in the committed file, which is acceptable when the repository is private.",
+   "D": "Describe the connection steps in CLAUDE.md, so that Claude starts the server when it is needed."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "Team-wide servers belong in the project-scoped .mcp.json under version control (A), and credentials are injected with environment variable expansion so no secret is committed (B). A shared token in the repository (C) leaks a credential to everyone with read access and to the git history, and CLAUDE.md (D) is instructions for the model, not MCP configuration.",
+  "ref": "https://code.claude.com/docs/en/mcp"
+ },
+ {
+  "id": "architect-foundations-twt-35",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Integrate MCP servers into Claude Code and agent workflows",
+  "question": "A developer wants to try an experimental code-search MCP server in Claude Code without affecting teammates. Where should it be configured?",
+  "options": {
+   "A": "In ~/.claude.json, at user level, where it stays personal.",
+   "B": "In .mcp.json at the repository root, next to the team servers.",
+   "C": "In .claude/settings.json in the repository, under permissions.",
+   "D": "In the project CLAUDE.md, as a section that describes the server."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Personal or experimental servers go in user-level configuration (~/.claude.json), which is not shared through version control. The repository .mcp.json (B) would roll it out to the whole team, the committed settings file (C) is shared too and is not where servers are declared, and CLAUDE.md (D) does not configure MCP servers.",
+  "ref": "https://code.claude.com/docs/en/mcp"
+ },
+ {
+  "id": "architect-foundations-twt-36",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Integrate MCP servers into Claude Code and agent workflows",
+  "question": "The team needs Slack access from Claude Code. A developer proposes writing a custom MCP server. What is the recommended first step?",
+  "options": {
+   "A": "Evaluate the existing Slack MCP servers and build a custom one only for needs they cannot cover.",
+   "B": "Write the custom server anyway, so that the team controls each endpoint and data field.",
+   "C": "Skip MCP and have Claude call the Slack HTTP API with curl through the Bash tool.",
+   "D": "Ask each developer to install a Slack plugin in the editor and paste messages by hand."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "For standard integrations the first choice is an existing community or vendor MCP server; custom servers are reserved for team-specific workflows that nothing existing covers. Building first (B) spends effort on a solved problem, raw curl through Bash (C) loses tool descriptions and typed inputs, and manual pasting (D) is not an integration.",
+  "ref": "https://code.claude.com/docs/en/mcp",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-37",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Integrate MCP servers into Claude Code and agent workflows",
+  "question": "An agent spends many calls on list_tables and describe_table before every database query. Which MCP feature addresses this?",
+  "options": {
+   "A": "Expose the schema as an MCP resource, so the catalogue is visible up front.",
+   "B": "Add one more MCP tool that accepts and runs any SQL statement the agent writes.",
+   "C": "Raise the agent's max_tokens, so that it can plan more queries in each turn.",
+   "D": "Split describe_table into one tool per table to make each call more specific."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "MCP resources expose content catalogues (schemas, documentation hierarchies, issue summaries) so the agent can see what data exists without exploratory tool calls. A run-any-SQL tool (B) does not tell the agent what the tables are, max_tokens (C) is unrelated to discovery, and a tool per table (D) multiplies tools and still needs calls.",
+  "ref": "https://modelcontextprotocol.io/specification/2025-06-18/server/resources"
+ },
+ {
+  "id": "architect-foundations-twt-38",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+  "question": "You need every place that calls formatInvoice() in a 3,000-file repository. Which built-in tool should you start with?",
+  "options": {
+   "A": "Grep, with the pattern \"formatInvoice\".",
+   "B": "Glob, with the pattern \"**/*formatInvoice*\".",
+   "C": "Read, opening every file under src/ in turn.",
+   "D": "Bash, running ls -R to list the whole tree."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Grep searches file contents, which is what finding call sites requires. Glob (B) matches file paths and names, so it would only find files whose name contains the text. Reading every file (C) is slow and floods the context, and listing the tree (D) shows names without contents.",
+  "ref": "https://code.claude.com/docs/en/tools-reference",
+  "note": "Follows exam-guide tool names; current Claude Code on macOS/Linux searches via Bash by default."
+ },
+ {
+  "id": "architect-foundations-twt-39",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+  "question": "Grep finds formatInvoice in two files, but you know that five modules use it. You notice that invoice/index.ts re-exports it as renderInvoice. What is the next step?",
+  "options": {
+   "A": "Grep for renderInvoice and for imports of the invoice module, to find consumers of the re-export.",
+   "B": "Glob for files whose name contains renderInvoice, as wrappers are usually named after it.",
+   "C": "Read every file in the repository that imports anything at all from the invoice/ directory.",
+   "D": "Report that only two modules use the function, since the content search was exhaustive."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A re-export under another name hides the remaining usages from a search for the original identifier, so the next content search targets the new name and the barrel module. Glob (B) matches file names, not usages; reading every importer (C) is costly compared with one more Grep; and stopping (D) ignores the wrapper that was just found.",
+  "ref": "https://code.claude.com/docs/en/tools-reference",
+  "note": "Follows exam-guide tool names; current Claude Code on macOS/Linux searches via Bash by default."
+ },
+ {
+  "id": "architect-foundations-twt-40",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+  "question": "Edit keeps failing because the text you want to change appears several times in the file, and no surrounding context makes the match unique. What is the reliable fallback?",
+  "options": {
+   "A": "Read the file, then Write the complete updated content.",
+   "B": "Run sed through Bash to replace all of the occurrences at once.",
+   "C": "Use Glob to locate which occurrence is the right one.",
+   "D": "Drop the change and ask the user to edit it by hand."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Edit depends on a unique text match. When no unique anchor can be found, loading the full file with Read and saving the complete updated content with Write is the dependable fallback. A blanket sed replacement (B) changes occurrences that should stay, Glob (C) matches file paths and cannot pick an occurrence inside a file, and giving up (D) is unnecessary.",
+  "ref": "https://code.claude.com/docs/en/tools-reference"
+ },
+ {
+  "id": "architect-foundations-twt-41",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+  "question": "Your teammate's Claude Code always runs tests with the project's custom script; yours never does. Same repository, same branch. What is the most likely cause?",
+  "options": {
+   "A": "The instruction is in your teammate's ~/.claude/CLAUDE.md, which git does not share.",
+   "B": "Your installed Claude Code version is too old to read the project's CLAUDE.md file at all.",
+   "C": "You have to run /memory once in each session to load the project instructions.",
+   "D": "The instruction is in .claude/rules/, which is loaded only in your teammate's editor."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Behaviour that only one person gets points to user-level configuration: ~/.claude/CLAUDE.md applies to that user alone and is not under version control. The fix is to move the instruction into the project CLAUDE.md. Project memory is loaded automatically, so (C) is wrong, and .claude/rules/ (D) is part of the repository and would reach both developers.",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twt-42",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+  "question": "A project CLAUDE.md has grown long because it embeds the API, testing and deployment standards. You want to keep the standards in separate files and pull them in. Which line imports another file?",
+  "options": {
+   "A": "A line that references the file as @./standards/testing.md",
+   "B": "A directive written as @import \"./standards/testing.md\"",
+   "C": "A YAML frontmatter key such as include: standards/testing.md",
+   "D": "A Markdown link written as [testing](./standards/testing.md)"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "CLAUDE.md files import other files with the @path syntax, which keeps the main file short and the standards modular. There is no @import directive (B) and no include key in frontmatter (C), and an ordinary Markdown link (D) is just text: the linked file is not loaded.",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twt-43",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+  "question": "Which configuration belongs in the user-level ~/.claude/CLAUDE.md?",
+  "options": {
+   "A": "One developer's personal preference for terse responses.",
+   "B": "The naming conventions that the whole team has agreed on.",
+   "C": "The REST conventions that apply only to the API package.",
+   "D": "The commit message rules that every contributor follows."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "User-level memory is for personal preferences that apply only to that developer across projects. Team conventions (B) and contributor rules (D) belong in the project CLAUDE.md so they are shared through version control, and package-specific conventions (C) belong in that directory's CLAUDE.md or a path-scoped rule.",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twt-44",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Create and configure custom slash commands and skills",
+  "question": "A developer adds a skill file, but /deploy-check does not appear in Claude Code:\n\n```text\n.claude/\n  skills/\n    deploy-check.md\n```\n\nWhy?",
+  "options": {
+   "A": "A skill is a directory that contains SKILL.md: .claude/skills/deploy-check/SKILL.md.",
+   "B": "Skills are loaded from ~/.claude/skills/ only, never from inside a repository.",
+   "C": "A skill file needs the .yaml extension, because its frontmatter is YAML.",
+   "D": "A skill must also be registered by name in .claude/settings.json to appear."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Each skill lives in its own directory with a SKILL.md file; a loose Markdown file directly under .claude/skills/ is not picked up. (A single-file command would go in .claude/commands/deploy-check.md.) Project skills are supported (B), the file is Markdown with YAML frontmatter (C), and no registration in settings is needed (D).",
+  "ref": "https://code.claude.com/docs/en/skills"
+ },
+ {
+  "id": "architect-foundations-twt-45",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Create and configure custom slash commands and skills",
+  "question": "A /map-codebase skill produces thousands of lines of exploration output that clutter the main conversation. Its frontmatter is:\n\n```yaml\n---\nname: map-codebase\ndescription: Map the modules and dependencies of this repository\n---\n```\n\nWhich addition helps?",
+  "options": {
+   "A": "context: fork, which runs the skill in an isolated subagent context.",
+   "B": "argument-hint: [path], which tells the user what argument to provide.",
+   "C": "allowed-tools: Read, Grep, Glob, which pre-approves those tools.",
+   "D": "A longer description, which makes Claude invoke the skill less often."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "context: fork runs the skill in a separate subagent context, so the verbose exploration stays out of the main conversation and only the result comes back. argument-hint (B) only documents the expected argument, allowed-tools (C) changes tool permissions, not where the output goes, and the description (D) affects when the skill is selected.",
+  "ref": "https://code.claude.com/docs/en/skills"
+ },
+ {
+  "id": "architect-foundations-twt-46",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Create and configure custom slash commands and skills",
+  "question": "Where should a multi-step release checklist that the team runs occasionally be defined?",
+  "options": {
+   "A": "In a project skill or command, which is loaded only when it is invoked.",
+   "B": "In the root CLAUDE.md, so that it is available in every single session.",
+   "C": "In each developer's ~/.claude/CLAUDE.md, copied by hand when it changes.",
+   "D": "In a .claude/rules/ file with no paths frontmatter, alongside other rules."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "On-demand procedures belong in skills or slash commands: shared through the repository and loaded only when invoked. The root CLAUDE.md (B) and a rule without paths (D) load in every session and spend context on a rarely used checklist, and user-level memory (C) is not shared with the team.",
+  "ref": "https://code.claude.com/docs/en/skills"
+ },
+ {
+  "id": "architect-foundations-twt-47",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply path-specific rules for conditional convention loading",
+  "question": "Storybook stories (*.stories.tsx) sit next to components in 40 folders and must all follow the same conventions. What is the most maintainable setup?",
+  "options": {
+   "A": "One .claude/rules/stories.md file with paths: [\"**/*.stories.tsx\"] in its frontmatter.",
+   "B": "A CLAUDE.md file in each of the 40 component folders, repeating the same conventions.",
+   "C": "A \"Stories\" section in the root CLAUDE.md, loaded with everything else in each session.",
+   "D": "A /stories skill that developers remember to run before they edit any story file."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Conventions for a file type that is spread across the tree fit a path-scoped rule with a glob: one file, loaded only when matching files are involved. Forty directory CLAUDE.md files (B) duplicate content, the root CLAUDE.md (C) loads the conventions even for unrelated work, and a skill (D) depends on someone remembering to invoke it.",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twt-48",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply path-specific rules for conditional convention loading",
+  "question": "Why are path-scoped rules preferable to placing Terraform conventions in the root CLAUDE.md?",
+  "options": {
+   "A": "They load only when matching files are involved, saving context in other work.",
+   "B": "The root CLAUDE.md is reserved for application code, not for infrastructure.",
+   "C": "Rules take precedence over CLAUDE.md, so conflicting instructions disappear.",
+   "D": "Rules are enforced deterministically by the harness, exactly as hook scripts are."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "The benefit of path-scoped rules is conditional loading: Terraform conventions enter the context only when Terraform files are involved, which keeps irrelevant instructions out of frontend work. CLAUDE.md can hold any convention (B), rules are not a conflict-resolution mechanism (C), and rules are still instructions the model follows, not deterministic enforcement (D).",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twt-49",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply path-specific rules for conditional convention loading",
+  "question": "A repository contains two rule files:\n\n```text\n.claude/rules/style.md        (no frontmatter)\n.claude/rules/terraform.md    (paths: [\"infra/**/*.tf\"])\n```\n\nWhich statement is correct?",
+  "options": {
+   "A": "style.md loads in every session; terraform.md loads when a matching file is involved.",
+   "B": "Neither file is loaded until a developer invokes it by name with a slash command.",
+   "C": "Both files are ignored, as rules must sit in the directory of the files they govern.",
+   "D": "style.md replaces the project CLAUDE.md, and terraform.md is merged into it."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A rule file without paths frontmatter is loaded unconditionally, like CLAUDE.md; with paths it is loaded only when Claude works with files that match the glob. Rules are not invoked like commands (B), they live under .claude/rules/ regardless of what they govern (C), and they complement CLAUDE.md instead of replacing it (D).",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twt-50",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Determine when to use plan mode vs direct execution",
+  "question": "Which tasks should start in plan mode? (Select TWO.)",
+  "options": {
+   "A": "Introducing a new authentication approach that has several valid designs.",
+   "B": "Replacing a deprecated HTTP client in 35 files with differing call patterns.",
+   "C": "Fixing an off-by-one error in one function, pinpointed by a failing test.",
+   "D": "Renaming a local variable in one file where the scope is already clear."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "Plan mode pays off when there are several valid approaches, architectural decisions or multi-file changes whose details vary (A, B). A well-scoped bug with a clear stack trace or failing test (C) and a trivial single-file rename (D) are better done with direct execution.",
+  "ref": "https://code.claude.com/docs/en/permission-modes",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-51",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Determine when to use plan mode vs direct execution",
+  "question": "A developer wants Claude Code to explore a large migration and propose a plan, with the guarantee that no source file is edited until the plan is approved. Which method provides that guarantee?",
+  "options": {
+   "A": "Entering plan mode itself: --permission-mode plan, Shift+Tab or the /plan prefix.",
+   "B": "Starting the prompt with \"do not edit anything yet\", which the model then obeys.",
+   "C": "Adding \"always plan before editing\" to CLAUDE.md, which applies it to every session.",
+   "D": "Asking for the plan first and reading it carefully before sending the next prompt."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Plan mode is a permission mode: once it is active, Claude Code blocks edits until the plan is approved. It is entered with the CLI flag, the Shift+Tab cycle or the /plan prefix. A prose request (B) or a CLAUDE.md line (C) is an instruction the model follows only probabilistically, and reading the plan (D) does nothing to stop an edit made in the same turn.",
+  "ref": "https://code.claude.com/docs/en/permission-modes"
+ },
+ {
+  "id": "architect-foundations-twt-52",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Determine when to use plan mode vs direct execution",
+  "question": "Before migrating a module, an engineer wants a broad discovery pass across the repository without filling the main context with search output. What should they use?",
+  "options": {
+   "A": "The Explore subagent, which works in isolation and returns a summary.",
+   "B": "Direct execution with a long prompt that lists every directory to search.",
+   "C": "A /compact right before starting, to free room for the search output.",
+   "D": "A model with a bigger context window, so that the output fits anyway."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "The Explore subagent runs verbose discovery in its own context and hands back a summary, which keeps the main conversation free for the migration. Direct execution (B) puts all the search output in the main context, compacting beforehand (C) only delays the problem, and a larger window (D) still fills with low-value output.",
+  "ref": "https://code.claude.com/docs/en/sub-agents"
+ },
+ {
+  "id": "architect-foundations-twt-53",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply iterative refinement techniques for progressive improvement",
+  "question": "You need Claude to convert callbacks to async/await, and each attempt interprets your prose description differently. You know exactly what the output should look like. What is the fastest fix?",
+  "options": {
+   "A": "Provide two or three concrete before/after code examples.",
+   "B": "Rewrite the prose description with more precise terminology.",
+   "C": "Ask Claude to interview you about the conversion requirements.",
+   "D": "Switch to plan mode and review the plan before each attempt."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "When a natural-language description is read inconsistently and the target is known, a few concrete input/output examples communicate the transformation directly. More prose (B) repeats what already failed, the interview pattern (C) is for surfacing unknown requirements, and plan mode (D) helps with approach decisions, not with ambiguous output format.",
+  "ref": "https://code.claude.com/docs/en/best-practices",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-54",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply iterative refinement techniques for progressive improvement",
+  "question": "You are implementing a date-normalisation function with many edge cases (time zones, null values, partial dates). Which refinement technique fits best?",
+  "options": {
+   "A": "Write the tests first, then share each failure as \"expected X, got Y\".",
+   "B": "Describe the whole function and all of its edge cases in one long paragraph.",
+   "C": "Use the interview pattern, so that Claude asks you about your preferences.",
+   "D": "Send each edge case as an unrelated request in a new session each time."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "For transformations with many edge cases, test-driven iteration works best: a test suite written up front defines the expected behaviour, and concrete failures guide each improvement. A long paragraph (B) is easy to misread, the interview pattern (C) suits unfamiliar domains with open design questions, and isolated requests (D) lose the interactions between cases.",
+  "ref": "https://code.claude.com/docs/en/best-practices"
+ },
+ {
+  "id": "architect-foundations-twt-55",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply iterative refinement techniques for progressive improvement",
+  "question": "You must add caching to a service, but you have never built a cache and are unsure about invalidation and failure modes. What should you ask Claude to do first?",
+  "options": {
+   "A": "Interview you about invalidation, TTL, consistency and failure handling before any implementation.",
+   "B": "Implement the most common caching approach straight away, so there is something to refine.",
+   "C": "Write a test suite for the cache first, even though its behaviour has not been decided yet.",
+   "D": "Copy the caching code from another service in the company and adapt names where needed."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "In an unfamiliar domain the interview pattern comes first: Claude asks questions that surface considerations the developer has not anticipated, such as invalidation strategy and failure modes. Implementing immediately (B) or copying code (D) bakes in unexamined decisions, and tests (C) cannot be written before the expected behaviour is known.",
+  "ref": "https://code.claude.com/docs/en/best-practices"
+ },
+ {
+  "id": "architect-foundations-twt-56",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply iterative refinement techniques for progressive improvement",
+  "question": "A CI step must post review findings as inline pull request comments, so the output has to be machine-parseable and match a schema. The current step hangs waiting for input:\n\n```yaml\n- name: Review\n  run: claude \"Review the changes in this pull request\" > review.txt\n```\n\nWhich changes are needed? (Select TWO.)",
+  "options": {
+   "A": "Run Claude Code with the -p (--print) flag, so that it works non-interactively.",
+   "B": "Add --output-format json together with --json-schema to get validated fields.",
+   "C": "Set the CLAUDE_HEADLESS=true environment variable in the job configuration.",
+   "D": "Keep the text output and extract each finding with regular expressions."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "The -p flag runs Claude Code in non-interactive (print) mode, which is what stops the job from waiting for input (A), and --output-format json with --json-schema produces structured output that conforms to the schema (B). CLAUDE_HEADLESS (C) is not a Claude Code setting, and regular expressions over free text (D) are brittle and enforce no schema.",
+  "ref": "https://code.claude.com/docs/en/headless",
+  "note": "Tests Task Statement 3.6 (Claude Code in CI/CD pipelines), which is missing from blueprint.json; mapped to 3.5 as the closest entry."
+ },
+ {
+  "id": "architect-foundations-twt-57",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply iterative refinement techniques for progressive improvement",
+  "question": "Your pipeline uses Claude Code to generate tests and then, in the same session, asks it to review them. The reviews rarely find problems. What should change?",
+  "options": {
+   "A": "Run the review as a separate claude -p invocation, without the generation context.",
+   "B": "Ask the same session to review once more, with the instruction to be very strict this time.",
+   "C": "Enable extended thinking in the generating session, so that it reasons before writing tests.",
+   "D": "Have the session write a self-critique section at the end of each test file."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A session that reviews its own output keeps the reasoning that produced it and tends to confirm its own decisions. An independent instance without that context reviews more effectively. Stricter wording (B), more thinking during generation (C) and a self-critique (D) all stay inside the same context and share its blind spots.",
+  "ref": "https://code.claude.com/docs/en/best-practices",
+  "note": "Tests Task Statement 3.6 (Claude Code in CI/CD pipelines), which is missing from blueprint.json; mapped to 3.5 as the closest entry."
+ },
+ {
+  "id": "architect-foundations-twt-58",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply iterative refinement techniques for progressive improvement",
+  "question": "On every push, the automated reviewer re-posts the same findings it already reported, including ones the developer has since fixed. What is the recommended approach?",
+  "options": {
+   "A": "Pass the earlier findings into the new run and ask only for new or unaddressed issues.",
+   "B": "Restrict each run to the diff of the latest commit and ignore the rest of the pull request.",
+   "C": "Resume the session of the first run, so that the reviewer remembers what it said before.",
+   "D": "Run the reviewer on the first push only and rely on human review for later pushes."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "For re-runs after new commits, the previous findings are included in the context with an instruction to report only new or still-unaddressed issues, which avoids duplicate comments. Reviewing only the last commit (B) misses interactions with earlier changes, resuming (C) drags along the whole earlier context and its stale reads, and disabling later runs (D) drops coverage.",
+  "ref": "https://code.claude.com/docs/en/headless",
+  "note": "Rule from exam guide 3.6; cited page covers CI and PR review with claude -p only, not re-runs."
+ },
+ {
+  "id": "architect-foundations-twt-59",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Apply iterative refinement techniques for progressive improvement",
+  "question": "Your CI reviewer must remain a coding assistant with Claude Code's default behaviour, and also follow extra rules about which issues to report. Which flag fits?",
+  "options": {
+   "A": "--append-system-prompt, which adds the rules to the default prompt.",
+   "B": "--system-prompt, which swaps the default prompt for your own set of rules.",
+   "C": "--add-dir, which gives the session access to a further directory.",
+   "D": "--output-format json, which makes the result machine-readable."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "--append-system-prompt adds instructions while keeping the default Claude Code system prompt, so the reviewer keeps its coding-assistant behaviour. --system-prompt (B) replaces the default prompt entirely, --add-dir (C) only extends file access, and --output-format (D) changes the output encoding, not the instructions.",
+  "ref": "https://code.claude.com/docs/en/headless",
+  "note": "Tests Task Statement 3.6 (Claude Code in CI/CD pipelines), which is missing from blueprint.json; mapped to 3.5 as the closest entry. The flag itself is not named in the exam guide; review whether to keep."
+ },
+ {
+  "id": "architect-foundations-twt-60",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Design prompts with explicit criteria to improve precision and reduce false positives",
+  "question": "Your CI reviewer's \"naming\" category is wrong about half the time, and developers have started to ignore all of its comments. Which actions are recommended? (Select TWO.)",
+  "options": {
+   "A": "Disable the naming category for now, so that the reliable categories regain developer trust.",
+   "B": "Rewrite the naming criteria with concrete code examples of what to report and what to skip.",
+   "C": "Add \"only report naming issues you are highly confident about\" to the review prompt.",
+   "D": "Keep the category active but render its findings as collapsed notes under each comment."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "High false-positive categories undermine trust in the accurate ones, so the noisy category is temporarily disabled (A) while its criteria are rewritten as explicit, example-backed rules (B). A vague confidence instruction (C) does not improve precision, and collapsing the comments (D) hides noise without fixing it.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twt-61",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Design prompts with explicit criteria to improve precision and reduce false positives",
+  "question": "Which instruction is most likely to reduce false positives in an automated review of code comments?",
+  "options": {
+   "A": "\"Flag a comment only when the behaviour it describes contradicts what the code does.\"",
+   "B": "\"Be conservative when you flag comments, and use your best judgement in unclear cases.\"",
+   "C": "\"Only report the findings about comments in which you have a high level of confidence.\"",
+   "D": "\"Report fewer comment issues than usual, and concentrate on the ones that matter most.\""
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Explicit, categorical criteria with a concrete trigger (the comment contradicts the code) tell the model exactly what counts. \"Be conservative\" (B), \"high confidence\" (C) and \"report fewer\" (D) are vague instructions that do not define the boundary and do not improve precision.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twt-62",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Design prompts with explicit criteria to improve precision and reduce false positives",
+  "question": "Different runs classify the same SQL injection risk as \"critical\", \"major\" or \"minor\". How should severity be defined in the prompt?",
+  "options": {
+   "A": "With concrete code examples for each of the severity levels.",
+   "B": "With adjectives such as \"could cause serious failures\" per level.",
+   "C": "With a confidence score that the model reports for each finding.",
+   "D": "With the majority label from three separate runs on each finding."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Consistent classification needs explicit criteria anchored in concrete code examples for each level. Adjectives (B) are interpreted differently on every run, a confidence score (C) does not define the levels, and majority voting (D) triples the cost while leaving the criteria just as vague.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twt-63",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Apply few-shot prompting to improve output consistency and quality",
+  "question": "Contract extraction works for tables but leaves the renewal date empty when it appears inside a paragraph. The instructions already list every field. What should you do?",
+  "options": {
+   "A": "Add a few targeted examples that show extraction from tables and from narrative paragraphs.",
+   "B": "Convert every paragraph into a table in a preprocessing step before the extraction itself runs.",
+   "C": "Retry the extraction on the same document until the renewal date field is filled in.",
+   "D": "Move to a model with a larger context window, so that long paragraphs are no longer dropped."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Few-shot examples that demonstrate the failing document structure (dates inside narrative text) teach the model to generalise across formats. Converting paragraphs (B) is a fragile preprocessing step, blind retries (C) repeat the same behaviour or encourage a made-up value, and the context window (D) is not the limiting factor.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twt-64",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Apply few-shot prompting to improve output consistency and quality",
+  "question": "Detailed instructions still give inconsistent results on ambiguous cases. What kind of few-shot examples should be added to the prompt?",
+  "options": {
+   "A": "Two to four targeted examples of ambiguous cases, each with the reasoning for the choice made.",
+   "B": "Ten to fifteen examples that cover every variant the system could receive, without any commentary.",
+   "C": "A single example that shows the ideal answer to a typical case, kept as short as possible.",
+   "D": "As many examples as the context window allows, since more examples are always more reliable."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A small set of targeted examples (2-4) for the ambiguous scenarios, each showing why one action was chosen over the plausible alternatives, lets the model generalise the judgement. Exhaustive lists (B) and (D) spend context and still miss new variants, and one clean example (C) says nothing about where the boundary lies.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+  "note": "2-4 is the exam guide figure; the docs say 3-5."
+ },
+ {
+  "id": "architect-foundations-twt-65",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Apply few-shot prompting to improve output consistency and quality",
+  "question": "Your review agent rates variable shadowing as critical in one file and trivial in another, despite detailed written guidelines. What is the most effective fix?",
+  "options": {
+   "A": "Few-shot examples of shadowing cases with the expected severity and the reason for it.",
+   "B": "Longer written guidelines that describe shadowing and its risks in more detail.",
+   "C": "A confidence threshold under which shadowing findings are dropped from the output.",
+   "D": "A second review pass that re-rates each shadowing finding from the first pass."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Inconsistent judgement on ambiguous cases, when detailed instructions already exist, is the situation where few-shot examples with reasoning work best. More prose (B) repeats what already failed, a confidence threshold (C) filters findings without making the rating consistent, and a second pass (D) applies the same unclear criteria again.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twt-66",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Enforce structured output using tool use and JSON schemas",
+  "question": "Some delivery notes carry no delivery date, and the model fills in plausible ones. The tool schema is:\n\n```json\n{\"type\": \"object\",\n \"properties\": {\"supplier\": {\"type\": \"string\"}, \"delivery_date\": {\"type\": \"string\", \"format\": \"date\"}},\n \"required\": [\"supplier\", \"delivery_date\"]}\n```\n\nWhat fixes this at the source?",
+  "options": {
+   "A": "Make delivery_date nullable, so the model can return null when the note has no date.",
+   "B": "Add the sentence \"never invent dates\" to the system prompt of the extraction step.",
+   "C": "Drop the tool and request the same JSON in the prompt, where fields can simply be left out.",
+   "D": "Validate every date downstream and write the mismatches to a log for later review."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A required, non-nullable field forces the model to produce a value even when the source has none, which invites fabrication. Making the field optional or nullable gives it an honest way to say the data is absent. A prompt rule (B) fights the schema, prompt-only JSON (C) loses structural guarantees, and downstream validation (D) cannot tell an invented date from a real one.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+ },
+ {
+  "id": "architect-foundations-twt-67",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Enforce structured output using tool use and JSON schemas",
+  "question": "Which problem does tool use with a strict JSON schema (strict: true) eliminate?",
+  "options": {
+   "A": "Malformed JSON, missing required fields and wrong types.",
+   "B": "Line items whose amounts do not add up to the stated total.",
+   "C": "Correct values that end up in the wrong field of the object.",
+   "D": "Invented values for information that the source lacks."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Strict tool use constrains generation to the schema, so syntax errors, missing required fields and type mismatches cannot occur. It does not check meaning: totals that do not add up (B), values in the wrong field (C) and fabricated content (D) are semantic errors that still need validation.",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+ },
+ {
+  "id": "architect-foundations-twt-68",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Enforce structured output using tool use and JSON schemas",
+  "question": "Expense categories are mostly travel, meals and software, but new kinds keep appearing. The current schema forces the closest match:\n\n```json\n{\"category\": {\"type\": \"string\", \"enum\": [\"travel\", \"meals\", \"software\"]}}\n```\n\nWhich schema pattern handles this better?",
+  "options": {
+   "A": "Add \"other\" to the enum, plus a free-text category_detail field.",
+   "B": "Replace the enum with a free-text category field that accepts any string.",
+   "C": "Keep the enum and tell the model to choose the closest category.",
+   "D": "Add one required boolean per category that could ever appear."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "An enum with an \"other\" value plus a detail string keeps the common categories consistent while letting new ones be reported honestly. Free text (B) loses consistency for the common cases, forcing the closest match (C) misclassifies anything new, and a boolean per category (D) cannot anticipate categories that do not exist yet.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-69",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Implement validation, retry, and feedback loops for extraction quality",
+  "question": "An extraction fails validation because the line items do not add up to the stated total:\n\n```json\n{\"line_items\": [{\"amount\": 700}, {\"amount\": 480}], \"stated_total\": 1240}\n```\n\nWhat should the retry request contain?",
+  "options": {
+   "A": "The original document, the failed extraction and the specific error (items sum to 1,180, total says 1,240).",
+   "B": "The original document alone, sent again with the same prompt so that the model starts from a clean state.",
+   "C": "The failed extraction and the error message, without the document, to keep the request short.",
+   "D": "The original document plus a general instruction to be more careful with numbers."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Retry with error feedback works when the model gets everything needed to self-correct: the source document, its previous extraction and the specific validation error. Resending only the document (B) repeats the same attempt, omitting the document (C) leaves nothing to check the numbers against, and a generic warning (D) does not say what was wrong.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-70",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Implement validation, retry, and feedback loops for extraction quality",
+  "question": "Two invoices fail validation. In the first, one line item has a misplaced decimal point. In the second, the cost centre field is empty because the invoice does not mention a cost centre anywhere. How should they be handled? (Select TWO.)",
+  "options": {
+   "A": "Retry the first invoice, appending the specific validation error to the request.",
+   "B": "Return null for the second invoice's cost centre, or route it to human review.",
+   "C": "Retry the second invoice until the model returns a cost centre that validates.",
+   "D": "Send both invoices to human review, since a retry cannot fix extraction errors."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "Retries with specific feedback fix format and calculation errors such as a misplaced decimal (A). They cannot produce information that is absent from the source, so the missing cost centre is returned as null or sent to a human (B). Retrying until something validates (C) pushes the model to invent a value, and skipping the retry for the first invoice (D) wastes reviewer time on an error the model can correct.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-71",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Implement validation, retry, and feedback loops for extraction quality",
+  "question": "A contract states payment terms of 30 days on page 2 and 45 days on page 7. What should the extraction return?",
+  "options": {
+   "A": "Both values, with a conflict_detected flag set for review.",
+   "B": "The value on the later page, since later clauses usually prevail.",
+   "C": "The value that appears first, as the main body of the agreed terms.",
+   "D": "A single value of 45 days, the safer one for the buyer."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "When the source contradicts itself, the extraction should surface the inconsistency: capture both values and set a conflict flag so a person decides. Picking the later (B), the earlier (C) or the \"safer\" value (D) silently resolves a legal question the model has no basis to settle.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-72",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Design efficient batch processing strategies",
+  "question": "Extracted data must be delivered within 36 hours of each document arriving, and you use the Message Batches API. How often should batches be submitted?",
+  "options": {
+   "A": "At least every 12 hours, since a batch can take up to 24 hours.",
+   "B": "Once a day, because most batches complete in under an hour.",
+   "C": "Every 30 hours, which leaves six hours of margin before the limit.",
+   "D": "Whenever 1,000 documents have accumulated, whatever the time."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Planning uses the worst case: a batch may take up to 24 hours, so a document can wait at most 36 - 24 = 12 hours before submission. Daily submission (B) relies on typical instead of guaranteed latency, a 30-hour interval (C) leaves only six hours for processing that may take 24, and a volume trigger (D) puts no bound on waiting time.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+ },
+ {
+  "id": "architect-foundations-twt-73",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Design efficient batch processing strategies",
+  "question": "After a batch of 5,000 documents, 220 requests failed, most of them because the document exceeded the context limit. What is the recommended handling? (Select TWO.)",
+  "options": {
+   "A": "Use custom_id to identify the failed requests and resubmit only those 220.",
+   "B": "Modify the failed requests before resubmitting, e.g. chunk long documents.",
+   "C": "Resubmit all 5,000 requests, so that the results come from a single batch.",
+   "D": "Send the 220 requests again exactly as they were, as failures are random."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "custom_id correlates each result with its request, so only the failed documents are resubmitted (A), and they are changed first to remove the cause of failure, for example by chunking documents that exceeded the context limit (B). Resubmitting everything (C) pays twice for 4,780 good results, and unchanged requests (D) fail again for the same reason.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+ },
+ {
+  "id": "architect-foundations-twt-74",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Design efficient batch processing strategies",
+  "question": "Which workload is a poor fit for the Message Batches API?",
+  "options": {
+   "A": "An agent that must run your tools mid-request and reason over their results.",
+   "B": "A technical debt report that is generated overnight for the whole of the codebase.",
+   "C": "A weekly compliance audit over all of the contract documents received that week.",
+   "D": "A bulk classification of the support tickets that were closed last month."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A batch request is a single asynchronous call: it cannot execute your tools mid-request and continue with their results, so multi-turn tool loops do not fit. Overnight reports (B), weekly audits (C) and bulk classification (D) are latency-tolerant, non-blocking jobs, which is what the Batches API and its 50% discount are for.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-75",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Implement validation, retry, and feedback loops for extraction quality",
+  "question": "A model generates a database migration script and is then asked, in the same conversation, to review it. It approves a subtle bug. What is the better design?",
+  "options": {
+   "A": "Review with an independent instance that has not seen the generation's reasoning.",
+   "B": "Ask the same conversation to review it once again, this time with a stricter checklist.",
+   "C": "Enable extended thinking for generation, so that the script is right the first time.",
+   "D": "Have the same conversation review the script twice and compare the two reviews."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "The generator keeps its reasoning in context and is unlikely to question its own decisions, so an independent instance without that context catches more. A stricter checklist (B) and a double review (D) stay in the same context, and extended thinking (C) improves generation without providing an independent check.",
+  "ref": "https://code.claude.com/docs/en/best-practices",
+  "note": "Tests Task Statement 4.6 (multi-instance and multi-pass review), which is missing from blueprint.json; mapped to 4.4 as the closest entry."
+ },
+ {
+  "id": "architect-foundations-twt-76",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.5: Design human review workflows and confidence calibration",
+  "question": "Your reviewer outputs a confidence score with each finding, and you want to route low-confidence findings to humans. What must happen first?",
+  "options": {
+   "A": "Calibrate the routing threshold against a labelled validation set.",
+   "B": "Set the threshold at 0.7, the value that most production systems use.",
+   "C": "Instruct the model to be honest and precise about its own confidence.",
+   "D": "Route all findings below 0.9 to humans and tune it down later."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Self-reported confidence is not calibrated by default, so thresholds must be set by comparing scores with correct labels on a validation set. A fixed number (B) and (D) is arbitrary without that comparison, and asking the model to be honest (C) does not make its scores track accuracy.",
+  "ref": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+  "note": "Tests 5.5 (confidence calibrated on labelled validation sets). Ref is general evaluation guidance; it does not mention confidence or calibration."
+ },
+ {
+  "id": "architect-foundations-twt-77",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Implement validation, retry, and feedback loops for extraction quality",
+  "question": "To reduce noise, a team runs three independent full reviews of each pull request and keeps only the issues found by at least two of them. Why is this weak?",
+  "options": {
+   "A": "It drops real bugs that are caught only intermittently.",
+   "B": "It makes each run cheaper, and so less thorough overall.",
+   "C": "It lets the three instances share context and biases.",
+   "D": "It only works when all three runs use different models."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Requiring consensus filters out real issues that a single pass catches only some of the time, and each run still suffers the attention dilution of a full-PR review; per-file passes plus an integration pass are the better structure. Cost goes up, not down (B), independent instances do not share context (C), and nothing requires different models (D).",
+  "ref": "https://code.claude.com/docs/en/best-practices",
+  "note": "Tests Task Statement 4.6 (multi-instance and multi-pass review), which is missing from blueprint.json; mapped to 4.4 as the closest entry. Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-78",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage conversation context to preserve critical information across long interactions",
+  "question": "After several turns, your support agent refers to \"your recent order\" instead of order #48213 for EUR 312.40, because older turns are summarised. What is the fix?",
+  "options": {
+   "A": "Keep transactional facts in a persistent case-facts block in every prompt, outside the summarised history.",
+   "B": "Tell the summariser to copy every number verbatim, so that the summaries always keep amounts and order IDs.",
+   "C": "Summarise less often, for example every twenty turns, so that details survive for longer.",
+   "D": "Move to a model with a larger context window, which makes summarisation unnecessary."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Progressive summarisation turns amounts, dates and order numbers into vague phrases. The reliable fix is to extract those facts into a persistent \"case facts\" block that is included in each prompt and never summarised. An instruction to the summariser (B) is probabilistic, summarising later (C) only postpones the loss, and a bigger window (D) fills up too in long conversations.",
+  "ref": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ },
+ {
+  "id": "architect-foundations-twt-79",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage conversation context to preserve critical information across long interactions",
+  "question": "Synthesis keeps missing findings that sit in the middle of a long aggregated input. Which changes address this? (Select TWO.)",
+  "options": {
+   "A": "Place a summary of the key findings at the very beginning of the aggregated input.",
+   "B": "Organise the detailed results under explicit section headers, one per source or topic.",
+   "C": "Add \"pay equal attention to every part of the input\" to the synthesis prompt.",
+   "D": "Shuffle the order of the findings on each run, so that no finding is always central."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "Models attend most reliably to the start and end of long inputs (the \"lost in the middle\" effect). Putting a key-findings summary first (A) and structuring the details under explicit headers (B) mitigates the position effect. A reminder (C) does not change how attention is distributed, and shuffling (D) makes the omissions random instead of removing them.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+  "note": "Rule from the exam guide 5.1; cited page does not state it (covers document placement and XML structure only). The lost-in-the-middle sentence is the exam-guide framing."
+ },
+ {
+  "id": "architect-foundations-twt-80",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage conversation context to preserve critical information across long interactions",
+  "question": "lookup_order returns 45 fields per order but the agent needs 6. The context fills up during long conversations. What should you do?",
+  "options": {
+   "A": "Trim each result to the needed fields before it enters the history.",
+   "B": "Keep all 45 fields, since any of them could become useful in a later turn.",
+   "C": "Summarise the entire conversation every two turns to recover the space.",
+   "D": "Ask the model in the system prompt to ignore the fields it does not need."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Tool results accumulate in context and consume tokens out of proportion to their relevance, so verbose outputs are trimmed to the relevant fields before they enter the history (in the tool or in a PostToolUse hook). Keeping everything (B) is the cause, frequent summaries (C) lose important detail, and ignored fields (D) still occupy the context.",
+  "ref": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ },
+ {
+  "id": "architect-foundations-twt-81",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Design effective escalation and ambiguity resolution patterns",
+  "question": "A customer's first message is \"I want to speak to a person.\" The issue looks easy to resolve. What should the agent do?",
+  "options": {
+   "A": "Escalate to a human agent straight away.",
+   "B": "Investigate first, and escalate if it is not solved.",
+   "C": "Ask why a human is wanted before deciding.",
+   "D": "Escalate only if the sentiment is negative."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "An explicit request for a human is an escalation trigger in itself and is honoured immediately, without first attempting an investigation. Trying to resolve first (B) or questioning the request (C) ignores what the customer asked for, and sentiment (D) is an unreliable proxy that is irrelevant once the request is explicit.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Ref is general agent guidance; the escalation rule comes from the exam guide, not from a doc page."
+ },
+ {
+  "id": "architect-foundations-twt-82",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Design effective escalation and ambiguity resolution patterns",
+  "question": "A search by name returns three customers called Ana Garcia. What should the agent do?",
+  "options": {
+   "A": "Ask for another identifier, such as email, phone or order number.",
+   "B": "Select the account with the most recent activity, as it is the likeliest.",
+   "C": "Select the account with the most orders, as it is the main one.",
+   "D": "Escalate to a human agent, since identity cannot be established."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Multiple matches call for clarification: the agent requests an additional identifier instead of choosing by heuristic. Picking by recency (B) or volume (C) risks acting on the wrong account, and escalation (D) is unnecessary when one question resolves the ambiguity.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Ref is general agent guidance; the clarification rule comes from the exam guide, not from a doc page."
+ },
+ {
+  "id": "architect-foundations-twt-83",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Design effective escalation and ambiguity resolution patterns",
+  "question": "Which situations are valid escalation triggers for a support agent? (Select TWO.)",
+  "options": {
+   "A": "The policy does not cover the customer's situation (a policy gap).",
+   "B": "The agent has tried and cannot make any meaningful progress.",
+   "C": "The customer's messages show a strongly negative sentiment.",
+   "D": "The agent rates its own confidence in the case below 6 of 10."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "Appropriate triggers are an explicit request for a human, a policy gap or exception (A) and the inability to make meaningful progress (B). Sentiment (C) and self-reported confidence (D) are unreliable proxies for actual case complexity and should not drive escalation.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Ref is general agent guidance; the trigger list comes from the exam guide, not from a doc page."
+ },
+ {
+  "id": "architect-foundations-twt-84",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Implement error propagation strategies across multi-agent systems",
+  "question": "The document analysis subagent catches a timeout and returns this to the coordinator:\n\n```json\n{\"status\": \"success\", \"results\": []}\n```\n\nWhy is this the worst option?",
+  "options": {
+   "A": "The failure becomes invisible: the coordinator cannot recover, and the report silently lacks coverage.",
+   "B": "The coordinator reads an empty list as a transient error and retries the subagent without limit.",
+   "C": "The empty list wastes context tokens that the coordinator needs for the other subagents.",
+   "D": "The payload breaks the response schema, so the coordinator stops the entire workflow."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Reporting a failure as an empty success suppresses the error: the coordinator believes the documents were analysed and found nothing, so it cannot retry, re-route or annotate the gap. The payload is valid and tiny, so (C) and (D) do not apply, and nothing makes the coordinator retry a result marked as success (B).",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-85",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Implement error propagation strategies across multi-agent systems",
+  "question": "A subagent fails after looking up prices for 3 of 5 suppliers. What should it return to the coordinator?",
+  "options": {
+   "A": "The failure type, what was attempted, the 3 partial results and possible alternatives.",
+   "B": "Nothing yet: it should keep retrying until all 5 lookups have succeeded.",
+   "C": "A short generic status such as \"supplier service unavailable\".",
+   "D": "An unhandled exception that terminates the entire research workflow."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Structured error context (failure type, attempted query, partial results, alternative approaches) lets the coordinator decide how to recover. Endless retries (B) block the workflow, a generic status (C) hides what was tried and what was obtained, and terminating everything (D) discards three good results over one failure.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-86",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Implement error propagation strategies across multi-agent systems",
+  "question": "When should a subagent recover locally instead of propagating an error to the coordinator?",
+  "options": {
+   "A": "On transient failures, propagating only what it cannot resolve.",
+   "B": "Never: every error must reach the coordinator immediately.",
+   "C": "Always: it should keep retrying until the call succeeds.",
+   "D": "Only on permission errors, which resolve after a short wait."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Subagents handle transient failures (such as timeouts) locally with retries, and propagate only the errors they cannot resolve, together with what was attempted and any partial results. Propagating everything (B) floods the coordinator, retrying forever (C) hides permanent failures, and permission errors (D) are exactly the kind a retry does not fix.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-87",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage context effectively in large codebase exploration",
+  "question": "After hours of exploring a large codebase, the agent starts describing \"typical service-layer patterns\" instead of the classes it actually found. Which mitigations are appropriate? (Select TWO.)",
+  "options": {
+   "A": "Record key findings in a scratchpad file and consult it for later questions.",
+   "B": "Delegate specific investigations to subagents, keeping the main context lean.",
+   "C": "Switch to a larger context window so that no earlier finding is pushed out.",
+   "D": "Load the full codebase at the start so that nothing has to be rediscovered."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "This is context degradation in a long session. Persisting findings in a scratchpad file (A) and delegating verbose investigation to subagents while the main agent coordinates (B) both counter it. A larger window (C) delays the problem without restoring attention to earlier findings, and loading everything up front (D) makes the dilution worse.",
+  "ref": "https://code.claude.com/docs/en/best-practices",
+  "note": "Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-88",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage context effectively in large codebase exploration",
+  "question": "Phase 2 subagents keep re-exploring modules that phase 1 already mapped. What fixes this?",
+  "options": {
+   "A": "Inject a structured summary of the phase 1 findings into each phase 2 prompt.",
+   "B": "Let the phase 2 subagents read the coordinator's conversation history.",
+   "C": "Paste the complete phase 1 transcript into each of the phase 2 prompts.",
+   "D": "Repeat phase 1 with more subagents, so that the map is more detailed."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Subagents start with no inherited context, so the key findings of one phase must be summarised and injected into the initial prompt of the next. They have no access to the coordinator's history (B), a full transcript (C) floods their context with verbose discovery output, and repeating phase 1 (D) does not transfer anything.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twt-89",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage context effectively in large codebase exploration",
+  "question": "How should /compact be used in a long Claude Code exploration session? (Select TWO.)",
+  "options": {
+   "A": "Run it before the context is full, with instructions about what must be kept.",
+   "B": "Store critical findings in a scratchpad file too, as summaries can lose detail.",
+   "C": "Run it after every message, so that the context never grows beyond a few turns.",
+   "D": "Avoid it in long sessions, because compaction also removes CLAUDE.md content."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "/compact reduces context usage when verbose discovery output accumulates; used proactively with instructions it keeps what matters (A), and because any summary can drop detail, critical findings are also persisted in a file (B). Compacting after every message (C) discards working detail constantly, and CLAUDE.md is reloaded from disk after compaction (D).",
+  "ref": "https://code.claude.com/docs/en/best-practices"
+ },
+ {
+  "id": "architect-foundations-twt-90",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Design human review workflows and confidence calibration",
+  "question": "Overall extraction accuracy is 96%, but handwritten receipts are at 61% and scanned faxes at 70%. The team wants to automate everything above 0.9 model confidence. What should you advise? (Select TWO.)",
+  "options": {
+   "A": "Measure accuracy by document type and by field before reducing human review.",
+   "B": "Calibrate the confidence thresholds per segment against a labelled validation set.",
+   "C": "Approve the plan, because 96% overall accuracy is above the agreed target.",
+   "D": "Raise the threshold to 0.99 for all documents, which makes automation safe."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "Aggregate accuracy can mask poor performance on specific document types or fields, so accuracy is validated per segment (A) and confidence thresholds are calibrated with labelled data for each segment (B) before automating. Approving on the aggregate (C) automates the weak segments, and a higher uncalibrated threshold (D) is still a guess.",
+  "ref": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+  "note": "Ref is general evaluation guidance; no doc page states the segment/calibration rule directly."
+ },
+ {
+  "id": "architect-foundations-twt-91",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Design human review workflows and confidence calibration",
+  "question": "Your human review sampling only covers low-confidence extractions. What risk does this create?",
+  "options": {
+   "A": "New error patterns that occur at high confidence go undetected.",
+   "B": "Reviewers become overloaded, because most extractions are low confidence.",
+   "C": "Confidence scores drift upwards, because reviewers correct the low ones.",
+   "D": "None, because high-confidence extractions have already been validated."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Without a stratified random sample of high-confidence extractions, there is no measurement of their error rate and no way to detect novel error patterns (for example a new supplier layout extracted wrongly but confidently). Reviewer load (B) and score drift (C) do not follow from this design, and high confidence is not proof of correctness (D).",
+  "ref": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+  "note": "Ref is general evaluation guidance; the stratified-sampling rule comes from the exam guide."
+ },
+ {
+  "id": "architect-foundations-twt-92",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Design human review workflows and confidence calibration",
+  "question": "Reviewers can check 200 items a day out of 3,000 flagged. How should the queue be ordered?",
+  "options": {
+   "A": "Most uncertain first: low field confidence, conflicting sources, weak document types.",
+   "B": "Oldest first, so that each flagged item is reviewed strictly in the order in which it arrived.",
+   "C": "Split evenly by document type, so that all types get the same number of reviews.",
+   "D": "In random order, so that the reviewed items are an unbiased sample of the queue."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Limited reviewer capacity goes where errors are most likely: low field-level confidence, ambiguous or contradictory sources, and document types with weak measured accuracy. Arrival order (B), equal shares (C) and random order (D) spend most of the 200 reviews on items that are probably correct.",
+  "ref": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+  "note": "Ref is general evaluation guidance; the prioritisation rule comes from the exam guide."
+ },
+ {
+  "id": "architect-foundations-twt-93",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage conversation context to preserve critical information across long interactions",
+  "question": "One report says a market grew 14% (2023 data); another says 9% (2025 data). The synthesis agent currently keeps only the newer figure. What should it do?",
+  "options": {
+   "A": "Present both figures with their sources and dates, noting they may cover different periods.",
+   "B": "Keep only the 2025 figure, because the most recent source is the most reliable.",
+   "C": "Report the average of the two figures, 11.5%, as the best single estimate of growth.",
+   "D": "Leave out both figures, because conflicting data would undermine the report."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Conflicting statistics are reported with attribution instead of being resolved silently: both values, each with its source and date, since the difference may come from different periods and not from a contradiction. Choosing one (B) or averaging (C) hides the conflict, and dropping both (D) loses information the reader needs.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "note": "Tests Task Statement 5.6 (information provenance in multi-source synthesis), which is missing from blueprint.json; mapped to 5.1 as the closest entry. Rule comes from the exam guide; the cited doc page covers the topic only partly."
+ },
+ {
+  "id": "architect-foundations-twt-94",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage conversation context to preserve critical information across long interactions",
+  "question": "Claims in final reports are correct but carry no citations, although the subagents do find the sources. Which changes preserve provenance? (Select TWO.)",
+  "options": {
+   "A": "Require subagents to output structured claim-source mappings (claim, URL, excerpt, date).",
+   "B": "Instruct synthesis to preserve and merge those mappings when it combines the findings.",
+   "C": "Let synthesis paraphrase freely and append a bibliography of all URLs at the end.",
+   "D": "Ask the report agent to search for supporting sources again after it has written."
+  },
+  "answer": [
+   "A",
+   "B"
+  ],
+  "rationale": "Attribution is lost when findings are compressed without their claim-source mappings. Subagents therefore return structured mappings (A) and synthesis keeps and merges them (B). A bibliography at the end (C) does not link any claim to its source, and searching again afterwards (D) attaches sources that may not be the ones the claim came from.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "note": "Tests Task Statement 5.6 (information provenance in multi-source synthesis), which is missing from blueprint.json; mapped to 5.1 as the closest entry."
+ },
+ {
+  "id": "architect-foundations-twt-95",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Manage conversation context to preserve critical information across long interactions",
+  "question": "A research report mixes financial comparisons, news events and technical findings. How should the synthesis output be rendered?",
+  "options": {
+   "A": "Financial data as tables, news as prose and technical findings as structured lists.",
+   "B": "Everything as bullet points, so that the three kinds of content look consistent.",
+   "C": "Everything as prose paragraphs, because prose is the most readable format.",
+   "D": "Everything in one large table, with a column for each kind of content."
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Each content type is rendered in the form that suits it: tables for financial comparisons, prose for narrative news, structured lists for technical findings. Forcing one uniform format (B), (C) and (D) makes at least two of the three harder to read and to verify.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+  "note": "Tests Task Statement 5.6 (information provenance in multi-source synthesis), which is missing from blueprint.json; mapped to 5.1 as the closest entry."
+ },
+ {
+  "id": "architect-foundations-twtav-2",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+  "question": "Claude's response contains the two blocks below, and your loop executes both calls.\n\n```json\n[\n  {\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"read_file\", \"input\": {\"path\": \"a.py\"}},\n  {\"type\": \"tool_use\", \"id\": \"toolu_02\", \"name\": \"read_file\", \"input\": {\"path\": \"b.py\"}}\n]\n```\n\nHow should the results go back to the model?",
+  "options": {
+   "A": "In two consecutive user messages, one tool_result each, sent in the same order as the calls were made",
+   "B": "As one tool_result block whose content concatenates both files and references toolu_01 only",
+   "C": "In one assistant message that repeats both tool_use blocks, followed by each file's content as plain text",
+   "D": "In one user message containing two tool_result blocks, each carrying the tool_use_id of its call"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "All results for the calls made in one assistant turn go back together in the next user message, one tool_result block per tool_use_id, so the model can pair each result with its call. Splitting them across messages (A) or merging them under one ID (B) breaks that pairing, and tool results are never sent in an assistant message (C).",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+ },
+ {
+  "id": "architect-foundations-twtav-3",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+  "question": "A research system on \"renewable energy storage\" produces a polished report that covers only lithium-ion batteries. The coordinator's logs show it created three subtasks: \"Li-ion chemistry\", \"Li-ion costs\" and \"Li-ion recycling\". Each subagent did its task well. Where is the root cause?",
+  "options": {
+   "A": "In the coordinator's task decomposition, which narrowed the topic before any subagent ran",
+   "B": "In the web search subagent, whose queries should have been broader than the subtask it received",
+   "C": "In the synthesis subagent, which should have flagged that the report ignored other storage technologies",
+   "D": "In the document analysis subagent, which only analysed the sources the search subagent happened to return"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Every subagent completed its assignment well, and the gap is already visible in the assignments themselves: all three subtasks are about lithium-ion. The root cause is therefore the coordinator's overly narrow decomposition. Search (B), synthesis (C) and analysis (D) each did what they were asked to do within the scope they were given.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twtav-4",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+  "question": "Your coordinator always sends every query through all four subagents (search, analysis, fact-check, synthesis). Simple factual questions now take 90 seconds. What change fits the hub-and-spoke pattern?",
+  "options": {
+   "A": "Let the search subagent answer simple questions directly to the user and skip the coordinator",
+   "B": "Run all four subagents in parallel for every query so the total latency equals the slowest one",
+   "C": "Have the coordinator assess each query and invoke only the subagents it needs, so simple questions skip most of the pipeline",
+   "D": "Merge the four subagents into one agent with all tools so no delegation step is needed at all"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "In hub-and-spoke the coordinator analyses the query and dynamically selects which subagents to invoke instead of always running the full pipeline. Letting a subagent answer the user directly (A) bypasses the coordinator and loses observability; running everything in parallel (B) ignores that synthesis depends on earlier outputs and still does unneeded work; one agent with every tool (D) degrades tool selection and abandons the pattern.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twtav-5",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+  "question": "The synthesis subagent's report contains claims without sources, although the search subagent's results had URLs and dates. The synthesis prompt already says \"always cite sources\". What is the most likely cause?",
+  "options": {
+   "A": "The synthesis prompt lacks a few-shot example showing the exact citation format that is expected in the report",
+   "B": "The coordinator passed the findings to synthesis as prose summaries and dropped the source metadata",
+   "C": "The synthesis subagent inherited the coordinator's history, where the URLs were buried mid-context",
+   "D": "The search subagent did not write its results to a shared file that synthesis could read"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "A subagent knows only what the coordinator puts in its prompt. If citations vanish although the prompt asks for them, the sources never reached synthesis: findings must be passed in a structured form that keeps URL, date and excerpt with each claim. A format example (A) cannot restore data that is absent, subagents do not inherit the coordinator's history (C), and there is no automatic shared memory or file between subagents (D).",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/subagents"
+ },
+ {
+  "id": "architect-foundations-twtav-7",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+  "question": "Policy: refunds above $200 need a manager approval ID before process_refund runs. The agent follows it 98% of the time. Which changes give a deterministic guarantee and a usable handoff? (Select TWO.)",
+  "options": {
+   "A": "A hook that blocks process_refund above $200 unless a valid approval ID is present in the call",
+   "B": "Move the $200 rule to the top of the system prompt and repeat it at the end to avoid lost-in-the-middle",
+   "C": "Add four few-shot examples of correct approval flows, including one where the customer insists",
+   "D": "When blocked, escalate with a structured summary: customer ID, order, amount, reason and action needed",
+   "E": "Train a routing classifier that sends every refund request above $200 to a separate approval agent"
+  },
+  "answer": [
+   "A",
+   "D"
+  ],
+  "rationale": "Guaranteed compliance needs programmatic enforcement: a hook or prerequisite gate that blocks the call (A). The human who takes over has no transcript, so the handoff must be a self-contained structured summary (D). Repositioning the rule (B) and few-shot examples (C) remain probabilistic, and a classifier (E) chooses a route without enforcing that approval precedes the refund.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/hooks"
+ },
+ {
+  "id": "architect-foundations-twtav-10",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+  "question": "A developer-productivity agent must never run `git push --force`. Which hook implementation is correct?",
+  "options": {
+   "A": "A PostToolUse hook on Bash that detects a force push in the output and asks the model to revert it",
+   "B": "A PreToolUse hook on Bash that inspects the command and denies the call when it contains a force push",
+   "C": "A Stop hook that scans the transcript at the end of the session and reports any force push",
+   "D": "A UserPromptSubmit hook that removes the words \"force push\" from every message the user sends"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "To prevent an action it must be blocked before it runs, which is what a PreToolUse hook does by inspecting the outgoing tool call. PostToolUse (A) fires after the push has already happened, a Stop hook (C) only audits afterwards, and filtering the user's prompt (D) does not stop the model from generating the command on its own.",
+  "ref": "https://code.claude.com/docs/en/hooks"
+ },
+ {
+  "id": "architect-foundations-twtav-11",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+  "question": "A PR touches 40 files. A single review pass gives detailed comments on the first files and shallow ones on the rest, and misses a contract mismatch between two modules. What is the best review structure?",
+  "options": {
+   "A": "Run the same single-pass review with a model that has a larger context window and a higher output limit",
+   "B": "Split the PR into two halves, review each half once, and merge the two comment lists at the end",
+   "C": "Ask the reviewer to spend equal effort on every file and to list any cross-file issues in a final section",
+   "D": "Review each file in its own pass for local issues, then run a separate integration pass across files"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "Uneven depth across 40 files is attention dilution. The remedy is to split the review: one focused pass per file for local issues, plus a dedicated integration pass for cross-file data flow and contracts. A larger window (A) does not restore attention, two halves (B) still dilute and can separate the two mismatched modules, and an instruction to spread effort evenly (C) keeps the single overloaded pass.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents"
+ },
+ {
+  "id": "architect-foundations-twtav-12",
+  "source": "curated",
+  "domain": "Agentic Architecture & Orchestration",
+  "task": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+  "question": "Which task is the best fit for dynamic, adaptive decomposition rather than a fixed prompt chain?",
+  "options": {
+   "A": "Investigating why test coverage dropped in an unfamiliar legacy codebase",
+   "B": "Extracting the same seven fields from each of 5,000 supplier invoices",
+   "C": "Translating every docstring in a module and then running the linter on the result",
+   "D": "Generating release notes from merged PR titles with a fixed template"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Dynamic decomposition, where the next step depends on what was just found, fits open-ended investigations whose shape is unknown up front. Repetitive extraction (B), a two-step translate-then-lint sequence (C) and templated release notes (D) are predictable, well-defined tasks that suit a fixed prompt chain.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents"
+ },
+ {
+  "id": "architect-foundations-twtav-15",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+  "question": "The agent has `search_orders(query)` and `get_order(order_id)`. It keeps calling search_orders with exact order IDs, which is slow and sometimes returns several matches. What is the best first fix?",
+  "options": {
+   "A": "Merge the two tools into one `orders(query_or_id)` tool that detects which kind of input it received",
+   "B": "Add a routing classifier that inspects the user message and enables only one of the two tools per turn",
+   "C": "Add few-shot examples to the system prompt showing get_order called when an ID is present",
+   "D": "Rewrite both descriptions: when to use each, input format, an example, and when to prefer the other"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "Tool descriptions are the main thing the model uses to choose between tools, so the first and cheapest fix is descriptions that state purpose, input format, an example and the boundary with the similar tool. Merging the tools (A), a routing classifier (B) and few-shot examples (C) are heavier steps that leave the ambiguous descriptions in place.",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+ },
+ {
+  "id": "architect-foundations-twtav-16",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+  "question": "You improved the descriptions of two overlapping tools, `search_docs` and `get_doc_by_id`, but the agent still calls search_docs even when it has an exact ID. The system prompt contains:\n\n```text\nYou are a documentation assistant.\nFor any lookup, use search_docs.\n```\n\nWhat should you do?",
+  "options": {
+   "A": "Rename search_docs to something less generic so that the model stops choosing it",
+   "B": "Remove search_docs and keep only the new tool so no ambiguity is left",
+   "C": "Update the system prompt so it no longer contradicts the new tool descriptions",
+   "D": "Add more detail to the new description until it outweighs the prompt"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "System prompt wording creates tool associations that can override well-written descriptions, and here the prompt tells the model to use search_docs for every lookup. The fix is to correct that instruction. Renaming (A) leaves the instruction pointing at the tool, removing search_docs (B) deletes a capability that is still needed for real searches, and a longer description (D) does not resolve a direct contradiction.",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+ },
+ {
+  "id": "architect-foundations-twtav-17",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.2: Implement structured error responses for MCP tools",
+  "question": "`process_refund` fails because the order is 95 days old and policy allows refunds only within 90 days. What should the MCP tool return?",
+  "options": {
+   "A": "isError true, errorCategory \"business\", isRetryable false, plus an explanation the agent can relay to the customer",
+   "B": "isError true, errorCategory \"transient\", isRetryable true, so the agent can try again later",
+   "C": "isError true, errorCategory \"validation\", isRetryable true, so the agent can fix the input",
+   "D": "isError false with an empty result, letting the agent infer the refund could not be issued"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A policy violation is a business error: retrying will not change the outcome and the input is not malformed, so the tool should return isError with a business category, isRetryable false and a customer-friendly explanation. Marking it transient (B) or validation (C) invites pointless retries, and an empty success (D) hides the failure so the agent may tell the customer the refund went through.",
+  "ref": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+ },
+ {
+  "id": "architect-foundations-twtav-18",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.2: Implement structured error responses for MCP tools",
+  "question": "A subagent's `search_archive` returns zero results for a narrow query. Separately, the archive API times out on another query. How should these two outcomes reach the agent?",
+  "options": {
+   "A": "Both as errors, so the coordinator knows that neither query produced any usable information",
+   "B": "Zero results as a successful empty result; the timeout as a transient, retryable error",
+   "C": "Both as successful empty results, so the agent can decide on its own whether to retry",
+   "D": "Zero results as a retryable error; the timeout as a successful result with a warning note"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "A query that ran and matched nothing is a valid empty result, while a timeout is an access failure that may succeed on retry; the agent needs to tell them apart. Reporting both as errors (A) triggers useless retries of the narrow query, reporting both as empty (C) makes a failure look like absence of data, and the inverted mapping (D) gets both cases wrong.",
+  "ref": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+ },
+ {
+  "id": "architect-foundations-twtav-19",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+  "question": "An extraction step must always return its data through `record_invoice`. The request defines two tools:\n\n```python\ntools = [record_invoice_tool, record_receipt_tool]\n```\n\nWhich tool_choice setting guarantees a record_invoice call?",
+  "options": {
+   "A": "{\"type\": \"any\"}, since the document is clearly an invoice",
+   "B": "{\"type\": \"auto\"} with a system prompt that forbids plain text",
+   "C": "{\"type\": \"none\"} and a JSON schema embedded in the prompt",
+   "D": "{\"type\": \"tool\", \"name\": \"record_invoice\"}"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "Forced tool selection with type \"tool\" and a name is the only setting that guarantees a specific tool is called. With \"any\" (A) the model must call some tool but may pick record_receipt; with \"auto\" (B) it may still answer in text, because a prompt rule is not a guarantee; \"none\" (C) disables tool calls altogether and leaves only prompt-based JSON.",
+  "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+ },
+ {
+  "id": "architect-foundations-twtav-20",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+  "question": "The synthesis subagent often needs to check one simple fact, which today requires a round trip through the coordinator to the search subagent. What is the best design?",
+  "options": {
+   "A": "Give synthesis a scoped verify_fact tool and keep complex searches routed via the coordinator",
+   "B": "Give synthesis the full set of web search and fetch tools so it never depends on other subagents",
+   "C": "Let synthesis message the search subagent directly for quick checks, bypassing the coordinator",
+   "D": "Keep every lookup going through the coordinator, because cross-role tools are always an anti-pattern"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Tools should be scoped to each role, with a narrow cross-role tool for a frequent, simple need: a verify_fact tool removes most round trips while complex searches still go through the coordinator. The full search toolset (B) degrades tool selection and blurs the role, direct subagent-to-subagent messages (C) break hub-and-spoke routing, and forbidding any cross-role tool (D) keeps the latency problem.",
+  "ref": "https://code.claude.com/docs/en/agent-sdk/subagents"
+ },
+ {
+  "id": "architect-foundations-twtav-21",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+  "question": "Your team wants every developer to get the same GitHub MCP server in Claude Code, but each developer must use their own token. Which steps make up the correct setup? (Select TWO.)",
+  "options": {
+   "A": "Have each developer add the server to ~/.claude.json by following a page in the team wiki",
+   "B": "Define the server in the project's .mcp.json and commit that file to the repository",
+   "C": "Reference the token as ${GITHUB_TOKEN} in the config and have each developer set it locally",
+   "D": "Commit a shared bot token in .mcp.json, which is acceptable because the repository is private",
+   "E": "Add a CLAUDE.md section telling Claude to connect to GitHub with the current user's token"
+  },
+  "answer": [
+   "B",
+   "C"
+  ],
+  "rationale": "Shared tooling belongs in the project-scoped .mcp.json under version control (B), and credentials are supplied through environment variable expansion so no secret is committed (C). User-level ~/.claude.json (A) is personal and drifts between developers, a committed token (D) is a leak even in a private repository and is not per-developer, and CLAUDE.md (E) gives instructions but does not configure servers.",
+  "ref": "https://code.claude.com/docs/en/mcp"
+ },
+ {
+  "id": "architect-foundations-twtav-23",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+  "question": "You need to find every place where `calculate_tax(` is called across a large repository, then change one argument in each call. Which tool sequence is best?",
+  "options": {
+   "A": "Glob for *.py files, Read each file completely, then Write the new versions",
+   "B": "Grep for the call pattern, Read the matching regions, then Edit each occurrence individually",
+   "C": "Glob for files named calculate_tax*, then Edit the files that were found",
+   "D": "Bash with find and sed to replace the argument across the repository"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "Grep searches file contents, so it finds every call site; Read confirms the context and Edit makes a targeted change at each one. Glob matches file paths, not contents, so reading every Python file (A) is wasteful and globbing on the function name (C) finds files named after it, not its callers. A blind sed (D) changes every match without reviewing each call.",
+  "ref": "https://code.claude.com/docs/en/tools-reference"
+ },
+ {
+  "id": "architect-foundations-twtav-24",
+  "source": "curated",
+  "domain": "Tool Design & MCP Integration",
+  "task": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+  "question": "Edit fails with \"old_string is not unique in the file\" when you try to change only the worker timeout in this config:\n\n```yaml\nservices:\n  api:\n    timeout: 30\n  worker:\n    timeout: 30\n```\n\nWhat should you try first, before falling back to Read + Write?",
+  "options": {
+   "A": "Set replace_all to true so Edit rewrites every line that matches old_string",
+   "B": "Switch to Bash and run sed against a line number taken from an earlier Grep",
+   "C": "Use Glob to find a backup copy of the file and edit that one",
+   "D": "Include more surrounding lines in old_string so the match becomes unique"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "Edit relies on unique text matching, so the first step is to widen old_string with neighbouring lines (here the `worker:` line) until it identifies one location; Read + Write remains the fallback if a unique anchor cannot be found. replace_all (A) would also change the api timeout, sed by line number (B) is brittle when a dedicated tool can do the job, and editing a backup copy (C) does not change the real file.",
+  "ref": "https://code.claude.com/docs/en/tools-reference"
+ },
+ {
+  "id": "architect-foundations-twtav-25",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+  "question": "A new developer clones the repo and Claude Code ignores the team's testing conventions, while it follows them perfectly for the tech lead. The conventions are not in the repo's CLAUDE.md. Where are they most likely?",
+  "options": {
+   "A": "In the tech lead's ~/.claude/CLAUDE.md, which applies only to that user",
+   "B": "In a skill under .claude/skills that the new developer simply hasn't invoked yet",
+   "C": "In .mcp.json, which the new developer has not yet approved on first launch",
+   "D": "In the tech lead's /memory history, which is stored only in that session"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Behaviour that works for one person and not for a fresh clone points to user-level configuration: ~/.claude/CLAUDE.md is not shared through version control. The fix is to move the conventions into the project CLAUDE.md or .claude/rules/. A project skill (B) would arrive with the clone, .mcp.json (C) configures servers rather than conventions, and /memory (D) is a command for viewing loaded memory files, not a store.",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twtav-26",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+  "question": "Your root CLAUDE.md has grown to 900 lines mixing API, testing, frontend and deployment rules. What is the recommended restructuring?",
+  "options": {
+   "A": "Move everything into a skill so it only loads when somebody invokes the skill",
+   "B": "Put a CLAUDE.md in every directory and copy the shared rules into each of them",
+   "C": "Split it into topic files and pull them in with @imports or .claude/rules/",
+   "D": "Keep one file but sort sections so the most important rules come first"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "Large instruction files should be modular: focused topic files referenced with @import or placed in .claude/rules/. A skill (A) is loaded on demand, so always-needed standards would be missing; copying shared rules into every directory (B) duplicates them and they drift apart; reordering (D) keeps the 900-line monolith.",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twtav-27",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.2: Create and configure custom slash commands and skills",
+  "question": "You want a /security-review workflow that explores many files verbosely, must not flood the main conversation, and should run only Read, Grep and Glob without permission prompts. Which parts of the skill definition achieve this? (Select TWO.)",
+  "options": {
+   "A": "context: fork, so the skill runs in an isolated subagent context",
+   "B": "argument-hint: read-only, so the skill is prompted to avoid edits",
+   "C": "A prompt body telling Claude to keep the review output very brief",
+   "D": "A hooks entry that re-runs the review before every tool call",
+   "E": "allowed-tools listing only Read, Grep and Glob, so they run without permission prompts"
+  },
+  "answer": [
+   "A",
+   "E"
+  ],
+  "rationale": "Skill frontmatter covers both needs: context: fork runs the skill in an isolated subagent so verbose output stays out of the main conversation (A), and allowed-tools pre-approves the listed tools so they run without permission prompts (it does not block other tools; disallowed-tools removes them) (E). argument-hint (B) only prompts the user for parameters, asking for brevity (C) does not isolate the exploration itself, and a hook on every tool call (D) is unrelated to an on-demand workflow.",
+  "ref": "https://code.claude.com/docs/en/skills"
+ },
+ {
+  "id": "architect-foundations-twtav-28",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.2: Create and configure custom slash commands and skills",
+  "question": "A developer created `~/.claude/commands/deploy-check.md`, and teammates can't use /deploy-check. What is the fix?",
+  "options": {
+   "A": "Rename the file to deploy-check.skill so that Claude Code shares it with the team",
+   "B": "Add the command name to a commands array in .claude/config.json of the project",
+   "C": "Reference the file from the root CLAUDE.md so it loads for every teammate",
+   "D": "Move the file to .claude/commands/ inside the project repository and commit it so teammates get it"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "Commands in ~/.claude/commands/ are personal; team commands live in the project's .claude/commands/ and are shared through version control. There is no .skill extension that shares a command (A) and no commands array in a .claude/config.json (B), and a CLAUDE.md reference (C) cannot reach a file that exists only in one developer's home directory.",
+  "ref": "https://code.claude.com/docs/en/skills"
+ },
+ {
+  "id": "architect-foundations-twtav-29",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+  "question": "Test files live next to source files throughout the repo (`src/**/x.test.ts`). You want testing conventions applied only when Claude edits test files. What is the best mechanism?",
+  "options": {
+   "A": "A CLAUDE.md file inside every directory that contains at least one test",
+   "B": "A .claude/rules/ file with paths: [\"**/*.test.ts\"] in its frontmatter",
+   "C": "A /test-conventions skill developers invoke before editing tests",
+   "D": "A root CLAUDE.md section titled \"Testing: test files only\""
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "Conventions tied to a file type that is spread across the repository are best expressed as a path-scoped rule with a glob, which loads only when matching files are edited. Directory-level CLAUDE.md files (A) are bound to directories and would have to be repeated everywhere, a skill (C) depends on someone remembering to invoke it, and a root section (D) is always loaded regardless of the file.",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twtav-30",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+  "question": "A file in .claude/rules/ starts with this frontmatter:\n\n```yaml\n---\npaths: [\"terraform/**\"]\n---\n```\n\nWhen is it loaded into context?",
+  "options": {
+   "A": "When Claude works with files matching terraform/**",
+   "B": "At session start for every developer in the repository",
+   "C": "Only when a developer runs /memory during the session",
+   "D": "Only when it is @imported from the root CLAUDE.md file"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A rule file with a paths field loads conditionally, when Claude works with files that match the glob; only rules without paths load at session start (B). /memory (C) shows which memory files are loaded but does not trigger loading, and rules in .claude/rules/ need no @import (D).",
+  "ref": "https://code.claude.com/docs/en/memory"
+ },
+ {
+  "id": "architect-foundations-twtav-31",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+  "question": "Which request is the best candidate for direct execution instead of plan mode?",
+  "options": {
+   "A": "Migrate the logging library across 30 services with different patterns",
+   "B": "Restructure a monolith module into two packages with a shared interface",
+   "C": "Fix a null check in one function whose stack trace you already have",
+   "D": "Choose between two caching strategies before touching any file"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "Direct execution suits small, well-scoped changes where the fix is already understood, such as a one-function null check with a clear stack trace. A multi-service migration (A), a restructuring with architectural implications (B) and a choice between approaches (D) all benefit from exploring and planning before any edit.",
+  "ref": "https://code.claude.com/docs/en/permission-modes"
+ },
+ {
+  "id": "architect-foundations-twtav-32",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+  "question": "During a large migration in plan mode, exploring the codebase is filling the main context with hundreds of file listings. What should you do?",
+  "options": {
+   "A": "Switch to direct execution so Claude stops listing files and edits right away",
+   "B": "Run /compact after each listing so the context never reaches its limit",
+   "C": "Ask Claude to keep exploring but to print less detail in each listing",
+   "D": "Delegate the exploration to an Explore subagent and keep only its summary in the main context"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "The Explore subagent does verbose discovery in its own context and returns a summary, which preserves the main conversation for planning. Switching to direct execution (A) skips exploration a large migration needs, compacting after every listing (B) is disruptive and loses detail, and asking for terser output (C) still puts every tool result in the main context.",
+  "ref": "https://code.claude.com/docs/en/sub-agents"
+ },
+ {
+  "id": "architect-foundations-twtav-33",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+  "question": "You've rewritten your description of the desired date-parsing behaviour three times and Claude still handles edge cases differently than you expect. What is the most effective next step?",
+  "options": {
+   "A": "Rewrite the description a fourth time using more precise wording",
+   "B": "Give 2–3 concrete input/output examples, including edge cases",
+   "C": "Ask Claude to interview you about every requirement before coding",
+   "D": "Let Claude implement it its own way and fix the edge cases by hand"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "When prose descriptions keep being interpreted differently, concrete input/output examples are the most effective way to pin down the expected transformation. A fourth rewrite (A) repeats what already failed, the interview pattern (C) helps when requirements are still unknown rather than when you know the exact behaviour, and fixing by hand (D) gives up on communicating the requirement.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twtav-34",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+  "question": "You found five issues in Claude's output: three are related (all caused by the same misread of the schema) and two are independent. How should you give feedback?",
+  "options": {
+   "A": "The three related issues in one message; the two independent ones one at a time",
+   "B": "All five issues in one long message so Claude can fix them in one pass",
+   "C": "Each of the five issues in its own message, waiting for a fix each time",
+   "D": "Only the most severe issue first, then re-test everything before mentioning more"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Problems that interact should be reported together so they are fixed consistently, while independent problems are better handled sequentially. One long message (B) mixes unrelated fixes, five separate messages (C) split issues that share a cause and risk partial fixes, and withholding known issues (D) just adds iterations.",
+  "ref": "https://code.claude.com/docs/en/best-practices"
+ },
+ {
+  "id": "architect-foundations-twtav-35",
+  "source": "curated",
+  "domain": "Claude Code Configuration & Workflows",
+  "task": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+  "question": "A CI job contains the step below and hangs until the job times out.\n\n```yaml\n- name: Claude review\n  run: claude \"Review this PR for security issues\"\n```\n\nWhat is the fix?",
+  "options": {
+   "A": "Set CLAUDE_HEADLESS=true in the CI job's environment block",
+   "B": "Pipe the prompt through stdin with an echo command",
+   "C": "Add --batch so the request is sent via the Batches API",
+   "D": "Run it with -p so Claude Code runs non-interactively"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "The -p (--print) flag runs Claude Code non-interactively: it processes the prompt, prints the result and exits, which is what a pipeline needs. CLAUDE_HEADLESS (A) and --batch (C) are not Claude Code features, and piping the prompt through stdin (B) does not by itself switch off interactive mode.",
+  "ref": "https://code.claude.com/docs/en/headless",
+  "note": "blueprint.json is cut off before the official statement \"Task Statement 3.6: Integrate Claude Code into CI/CD pipelines\"; task is the closest entry present in that domain."
+ },
+ {
+  "id": "architect-foundations-twtav-37",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+  "question": "Your automated reviewer flags many style comments as \"bugs\", and developers have started ignoring all its findings, including real ones. Which immediate actions are best? (Select TWO.)",
+  "options": {
+   "A": "Tell the reviewer to be conservative and report only findings it is highly confident about",
+   "B": "Temporarily disable the high false-positive categories while their prompts are improved",
+   "C": "Add a confidence score to each finding and hide everything that scores below 0.8",
+   "D": "Define explicit criteria for what counts as a bug, with concrete examples per severity",
+   "E": "Keep all categories active but sort findings so the most important ones appear first"
+  },
+  "answer": [
+   "B",
+   "D"
+  ],
+  "rationale": "High false-positive categories undermine trust in the accurate ones, so they should be switched off while their prompts are fixed (B), and the prompt needs explicit, checkable criteria for what to report (D). \"Be conservative\" (A) is a vague instruction that does not improve precision, self-reported confidence (C) is not calibrated enough to filter on, and reordering (E) leaves the mislabelled findings in the output.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twtav-38",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+  "question": "Which instruction is most likely to produce consistent review output?",
+  "options": {
+   "A": "Be conservative and only report issues that you are really sure are bugs in this code",
+   "B": "Report everything you notice and rate each finding from 1 to 10 for its severity",
+   "C": "Report a bug only if the code fails a stated requirement; never report naming or formatting",
+   "D": "Use your best judgement as an experienced senior engineer to decide which issues deserve a comment"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "Consistency comes from explicit, checkable criteria that say what to report and what to skip. \"Be conservative\" (A) and \"use your best judgement\" (D) are vague and interpreted differently on each run, and a 1–10 rating without defined levels (B) is uncalibrated and filters nothing.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twtav-39",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+  "question": "Your extractor handles standard invoices well but treats credit notes (negative totals) inconsistently: sometimes as invoices, sometimes skipped. The instructions already explain credit notes in detail. What should you add?",
+  "options": {
+   "A": "2–4 few-shot examples including a credit note, showing the expected output and the reasoning",
+   "B": "A longer paragraph that describes credit notes even more precisely, including all the edge cases",
+   "C": "A confidence threshold so credit notes below 0.7 confidence are sent to a human reviewer",
+   "D": "Several dozen examples covering every document variant that the extractor has processed so far"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "When detailed instructions already exist and output is still inconsistent on an ambiguous case, a few targeted examples that include the hard case and the reasoning are the most effective addition. More prose (B) repeats what has not worked, a confidence threshold (C) routes documents without fixing the inconsistent judgement, and dozens of examples (D) add cost without the focus of 2–4 well-chosen ones.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twtav-40",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+  "question": "Why should few-shot examples for ambiguous support cases show the reasoning, not just the final action?",
+  "options": {
+   "A": "So the examples are longer and therefore receive more weight than the system prompt instructions",
+   "B": "So the model generalises the decision rule to new cases instead of copying surface patterns",
+   "C": "So the model can reuse the example's exact wording when replying to customers in similar cases",
+   "D": "So reviewers can audit each example, since the model ignores the reasoning part when it responds"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "Showing why one action was chosen over a plausible alternative lets the model generalise the judgement to cases the examples do not cover, instead of matching surface features. Length does not give examples priority over instructions (A), copying wording (C) is the pattern-matching the reasoning is meant to avoid, and the model does use the reasoning it is shown (D).",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "architect-foundations-twtav-41",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+  "question": "Your extractor uses tool_use with a JSON schema and never produces malformed JSON, but for an invoice dated 3 March 2025 and due 2 April 2025 it returned:\n\n```json\n{\"invoice_number\": \"F-2291\", \"invoice_date\": \"2025-03-03\", \"due_date\": \"2025-03-03\"}\n```\n\nWhat does this show?",
+  "options": {
+   "A": "tool_choice must be set to auto so the model can reason before it fills fields",
+   "B": "The schema is wrong: due_date should be optional so the model can leave it empty",
+   "C": "Schemas eliminate syntax errors but not semantic ones, so the pipeline still needs content validation",
+   "D": "tool_use is unreliable for dates, so dates should be extracted with regex instead"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "A schema, even with strict tool use (strict: true), guarantees structure, not that values are right or in the right field, so semantic validation (and a retry with the specific error) is still required. tool_choice auto (A) only removes the guarantee of structured output, an optional due_date (B) does not apply because the document has a due date, and regex (D) discards the model's ability to read varied layouts.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+ },
+ {
+  "id": "architect-foundations-twtav-43",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+  "question": "Validation finds that line items don't add up to the stated total. A retry with the specific error fixes it in some documents but not others. In the failing ones, the source PDF itself has a total that doesn't match its lines. What should the pipeline do?",
+  "options": {
+   "A": "Keep retrying with a more forceful prompt until the extracted totals add up",
+   "B": "Stop retrying those, record both values and flag the document for review",
+   "C": "Overwrite the stated total with the sum of the line items and move on",
+   "D": "Drop the line items and keep only the stated total, which is authoritative"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "Retry with error feedback works when the mistake is in the extraction; when the source document is itself inconsistent, no retry can fix it. The pipeline should keep both the stated and the calculated total and flag the conflict for review. Further retries (A) push the model to alter data, while overwriting the total (C) or dropping the lines (D) silently picks one side and hides the discrepancy.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+ },
+ {
+  "id": "architect-foundations-twtav-44",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+  "question": "After a validation failure, the pipeline retries with the message below. Retry success is low.\n\n```python\nmessages.append({\"role\": \"user\",\n                 \"content\": \"Your output was invalid, try again.\"})\n```\n\nWhat improves it most?",
+  "options": {
+   "A": "Send back the original document, the failed output and the specific error",
+   "B": "Increase the number of retries from two to five before sending it to manual review",
+   "C": "Switch tool_choice to auto so that the model can explain why its first output failed",
+   "D": "Remove the validation rule that fails most often, since retries rarely manage to fix it"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "A retry is effective when the follow-up request contains the original document, the failed extraction and the specific validation error, so the model knows what to correct. More attempts with the same empty message (B) repeat the failure, tool_choice auto (C) gives up guaranteed structure in exchange for an explanation, and deleting the rule (D) hides the errors rather than fixing them.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+ },
+ {
+  "id": "architect-foundations-twtav-45",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.5: Design efficient batch processing strategies",
+  "question": "Which workloads fit the Message Batches API? (Select TWO.)",
+  "options": {
+   "A": "A nightly audit of 20,000 past tickets whose report is read the next morning",
+   "B": "The pre-merge review job that blocks a PR until Claude has approved the change",
+   "C": "A weekly job that generates test cases for modules changed during the week",
+   "D": "A support chat where customers wait for each answer before they type again",
+   "E": "An agent that calls your internal tools several times within each request"
+  },
+  "answer": [
+   "A",
+   "C"
+  ],
+  "rationale": "The Batches API trades latency for cost: about half the price, results within up to 24 hours and no latency guarantee, which suits non-blocking jobs such as a nightly audit (A) or weekly test generation (C). A blocking pre-merge check (B) and a live chat (D) need prompt answers, and a batch request cannot execute tools mid-request and receive their results (E).",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+ },
+ {
+  "id": "architect-foundations-twtav-46",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.5: Design efficient batch processing strategies",
+  "question": "You submit 10,000 extraction requests in a batch. 230 fail validation. How do you resubmit only those and match results back to documents?",
+  "options": {
+   "A": "Resubmit the whole batch, since results always come back in input order",
+   "B": "Match results by position in the output file and rerun the failing rows",
+   "C": "Give each request a custom_id derived from the document ID, then resubmit only the IDs that failed",
+   "D": "Use the batch ID to retrieve and rerun the 230 failing requests directly"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "custom_id is the field that correlates each batch request with its result, so it identifies exactly which documents failed and lets you resubmit only those. Batch results are not guaranteed to come back in input order, so relying on order (A) or position (B) is unsafe, and a batch ID (D) identifies the whole batch, not individual requests to rerun.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+ },
+ {
+  "id": "architect-foundations-twtav-48",
+  "source": "curated",
+  "domain": "Prompt Engineering & Structured Output",
+  "task": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+  "question": "Which elements belong in a review architecture for a large, Claude-authored PR? (Select TWO.)",
+  "options": {
+   "A": "One careful pass in the authoring session, told to re-read its own reasoning",
+   "B": "Per-file passes for local issues followed by a cross-file integration pass",
+   "C": "One pass with the most capable model and the full repository in context",
+   "D": "Extended thinking in the authoring session so that it reviews itself in depth",
+   "E": "A reviewer instance that is separate from the session that wrote the code"
+  },
+  "answer": [
+   "B",
+   "E"
+  ],
+  "rationale": "Large reviews are split into focused per-file passes plus an integration pass to avoid attention dilution (B), and the reviewer should be an independent instance that does not carry the author's reasoning (E). Self-review instructions (A) and extended thinking (D) stay inside the biased authoring context, and a bigger model with more context (C) does not solve dilution across many files.",
+  "ref": "https://code.claude.com/docs/en/best-practices",
+  "note": "blueprint.json is cut off before the official statement \"Task Statement 4.6: Design multi-instance and multi-pass review architectures\"; task is the closest entry present in that domain."
+ },
+ {
+  "id": "architect-foundations-twtav-49",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+  "question": "In a 40-turn support conversation the agent forgets the exact refund amount and order number mentioned early on. The context is auto-summarised every 15 turns. What is the best fix?",
+  "options": {
+   "A": "Keep a persistent case-facts block (IDs, amounts, dates) outside the summaries",
+   "B": "Summarise every five turns so the summary always reflects the latest information",
+   "C": "Ask the customer to repeat the order number and amount every few turns",
+   "D": "Move to a model with a much larger context window and turn summarisation off entirely"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "Progressive summarisation compresses exact values such as amounts and order numbers into vague wording. Transactional facts should be extracted into a persistent block that is included in every prompt and never summarised. Summarising more often (B) compresses the facts even sooner, asking the customer to repeat them (C) pushes the defect onto the user, and a larger window (D) postpones the problem without protecting the facts.",
+  "ref": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+ },
+ {
+  "id": "architect-foundations-twtav-50",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+  "question": "A synthesis prompt contains 30 findings. Findings in the middle are used much less than those at the start and end. What is the most effective mitigation?",
+  "options": {
+   "A": "Instruct the model to give equal weight to every finding regardless of its position",
+   "B": "Put a key-findings summary at the top and organise the rest under clear headers",
+   "C": "Shuffle the order of findings on every run so that each one appears first sometimes",
+   "D": "Remove the middle findings, because the model would not use them reliably anyway"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "The lost-in-the-middle effect is a positional one, so the mitigation is structural: key findings summarised at the start and the detail organised under explicit section headers. An instruction to weigh everything equally (A) does not change how position affects attention, shuffling (C) only moves which findings get neglected, and deleting findings (D) loses information outright.",
+  "ref": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+  "note": "Rule from the exam guide 5.1; cited page does not state it (covers document placement and XML structure only)."
+ },
+ {
+  "id": "architect-foundations-twtav-51",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+  "question": "A customer is angry about a late delivery but asks only for tracking information, which the agent can provide. The current rule escalates whenever sentiment is very negative. Which conditions are appropriate escalation triggers instead? (Select TWO.)",
+  "options": {
+   "A": "The customer explicitly asks to speak to a human agent",
+   "B": "The model's self-rated confidence drops below 6 out of 10",
+   "C": "The request needs several tool calls and so looks complex",
+   "D": "Policy is silent or ambiguous on the customer's specific request",
+   "E": "Sentiment analysis rates the customer's tone as hostile"
+  },
+  "answer": [
+   "A",
+   "D"
+  ],
+  "rationale": "Appropriate triggers are an explicit request for a human (A), a policy gap or exception (D), and inability to make meaningful progress; here the agent can simply provide the tracking information. Self-reported confidence (B), apparent complexity (C) and sentiment (E) are unreliable proxies that do not say whether the agent can resolve the case.",
+  "ref": "https://www.anthropic.com/engineering/building-effective-agents",
+  "note": "Ref is the customer-support article; support for the specific escalation triggers is unconfirmed."
+ },
+ {
+  "id": "architect-foundations-twtav-54",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+  "question": "Two of five subagents failed for good, and the coordinator still has three solid results. What should the final report do?",
+  "options": {
+   "A": "Present the findings and state clearly which areas weren't covered and why",
+   "B": "Hold the report back until the two failed areas can be researched successfully",
+   "C": "Present the three results as complete, since the failures were technical",
+   "D": "Fill the two gaps with the synthesis model's own general background knowledge"
+  },
+  "answer": [
+   "A"
+  ],
+  "rationale": "With permanent partial failure, the report should deliver the well-supported findings and annotate the coverage gaps, so readers know which areas rest on evidence and which are missing. Withholding everything (B) wastes three good results, presenting them as complete (C) misleads the reader, and filling the gaps from general knowledge (D) mixes unsourced claims into the report.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system"
+ },
+ {
+  "id": "architect-foundations-twtav-56",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+  "question": "You need answers to three independent questions about a large codebase (auth flow, billing jobs, logging). What keeps the main context cleanest?",
+  "options": {
+   "A": "Ask all three questions in the main session one after another, quickly",
+   "B": "One Explore subagent per question, each returning a concise summary",
+   "C": "One subagent that receives the full main transcript plus all questions",
+   "D": "Read the whole codebase up front so every later answer is in context"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "Giving each independent question to its own subagent keeps the verbose file reading in isolated contexts, and only the summaries return to the main conversation. Asking in the main session (A) puts all exploration output there, passing the full transcript to one subagent (C) cancels the isolation, and reading the whole codebase first (D) fills the context before any question is asked.",
+  "ref": "https://code.claude.com/docs/en/sub-agents"
+ },
+ {
+  "id": "architect-foundations-twtav-57",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.5: Design human review workflows and confidence calibration",
+  "question": "Overall extraction accuracy is 97%, so the team proposes removing human review. What should the architect check first?",
+  "options": {
+   "A": "Whether the 97% figure stays stable over two more weeks of production traffic",
+   "B": "Whether the model's average self-reported confidence is above 0.9",
+   "C": "Accuracy by document type and field, since some segments may be far worse",
+   "D": "Whether reviewers agree with each other on a sample of the documents"
+  },
+  "answer": [
+   "C"
+  ],
+  "rationale": "An aggregate figure can hide a document type or field that performs far below average, so accuracy must be validated per segment before human review is reduced. Stability over time (A) still measures the aggregate, self-reported confidence (B) is not calibrated evidence of accuracy, and inter-reviewer agreement (D) measures the reviewers, not the extractor.",
+  "ref": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+  "note": "Rule from exam guide 5.5; not stated on the cited page."
+ },
+ {
+  "id": "architect-foundations-twtav-58",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.5: Design human review workflows and confidence calibration",
+  "question": "You route low-confidence extractions to humans. How should you sample the high-confidence ones?",
+  "options": {
+   "A": "No sampling, since high-confidence items have already been validated by the schema",
+   "B": "Sample only the items whose confidence is just above the routing threshold level",
+   "C": "Sample whatever the reviewers have time for, preferring the most recent documents",
+   "D": "Stratified random sampling of high-confidence items, to measure error rates and detect new error patterns"
+  },
+  "answer": [
+   "D"
+  ],
+  "rationale": "High-confidence extractions still need ongoing measurement: stratified random sampling gives an error rate per segment and surfaces novel error patterns. Schema validation (A) checks structure, not correctness; sampling only near the threshold (B) leaves confidently wrong items unexamined; and convenience sampling of recent documents (C) is neither random nor representative.",
+  "ref": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+  "note": "Rule from exam guide 5.5; the cited page does not support it."
+ },
+ {
+  "id": "architect-foundations-twtav-60",
+  "source": "curated",
+  "domain": "Context Management & Reliability",
+  "task": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+  "question": "Subagents return findings as free-text paragraphs, and the final report has claims no one can trace to a source. What change fixes this at the root?",
+  "options": {
+   "A": "Ask the synthesis model to append a full reference list at the end of every report",
+   "B": "Require subagents to return claim–source mappings that synthesis must preserve",
+   "C": "Have a fact-checking agent search the web again for each claim in the final report",
+   "D": "Tell subagents to write shorter paragraphs so that synthesis can keep more of them"
+  },
+  "answer": [
+   "B"
+  ],
+  "rationale": "Attribution is lost when findings are compressed without their sources, so the fix is at the origin: subagents return structured claim–source mappings (URL, document, excerpt, date) and synthesis must carry them through. A reference list at the end (A) does not say which source supports which claim, re-searching each claim (C) is costly and may find different sources than the ones used, and shorter paragraphs (D) still carry no attribution.",
+  "ref": "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "note": "Task mapped to 5.1 (metadata and provenance in structured subagent outputs); 5.6 is absent from the truncated blueprint. Claim-source mapping is from the exam guide; the cited article supports attribution only."
  }
 ]
