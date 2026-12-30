@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { resetEmail, resetLang } from '../../worker/email'
 
 const link = (cb: string) => `https://exam.jarsss8.es/api/auth/reset-password/TOKEN?callbackURL=${encodeURIComponent(cb)}`

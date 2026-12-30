@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 // @ts-expect-error plain ESM script without types
 import { calibratedProblems, itemProblems, nearDuplicates, setProblems } from '../../scripts/lint-questions.mjs'
 import { CERTS } from '../../src/shared/certs'

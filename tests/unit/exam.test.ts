@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { asDisplayed, displayLetter, optionOrder, questionHash, relabel, stemParts, stemPreview, type Question } from '../../src/shared/exam'
 import { CERTS, DEFAULT_CERT, certById, certOfAttempt, certOfDomain, certOfExamDateKey, certOfQuestion, domainQuotas, examDateKey, isCertId, quickMinutes } from '../../src/shared/certs'
 

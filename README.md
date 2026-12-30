@@ -141,7 +141,7 @@ Each sign-in provider appears on the sign-in screen only when both of its secret
 ## Tests
 
 ```bash
-npm test             # unit tests (Vitest): shuffling, scoring, chart data, CSV, i18n parity, translations, reset email
+npm test             # unit tests (bun test, pure logic only): shuffling, scoring, chart data, CSV, i18n parity, translations, reset email
 npm run lint:bank   # answer-pattern lint of the question banks (calibrated rules fail the exit code)
 npm run test:e2e     # builds, starts the Worker on a throwaway local D1, runs API + headless-browser tests
 npm run test:smoke   # checks a deployed instance with a self-deleting account (-- --base <url>, -- --ai)
