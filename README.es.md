@@ -137,7 +137,7 @@ Cada proveedor de inicio de sesión aparece en la pantalla de entrada en cuanto 
 ## Tests
 
 ```bash
-npm test             # unitarios (Vitest): barajado, notas, datos de gráficos, CSV, paridad i18n, traducciones, email
+npm test             # unitarios (bun test, solo lógica): barajado, notas, datos de gráficos, CSV, paridad i18n, traducciones, email
 npm run lint:bank   # lint de patrones de respuesta de los bancos (las reglas del banco calibrado fallan el código de salida)
 npm run test:e2e     # compila, arranca el Worker con una D1 local desechable y lanza los tests de API y navegador
 npm run test:smoke   # comprueba una instancia desplegada con una cuenta que se borra sola (-- --base <url>, -- --ai)

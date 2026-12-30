@@ -3,16 +3,19 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "sync": "node scripts/sync-content.mjs",
     "predeploy": "git diff --quiet -- src/content || (echo 'src/content has uncommitted changes: review and commit them before deploying' >&2; exit 1)",
     "dev": "vite",
     "dev:worker": "npm run build && wrangler dev",
-    "build": "tsc -b && tsc -p worker && vite build",
-    "lint": "oxlint",
+    "typecheck": "bun check --no-script -b && bun check --no-script -p worker",
+    "build": "npm run typecheck && vite build",
+    "lint": "bun lint",
     "lint:bank": "node scripts/lint-questions.mjs",
-    "test": "vitest run",
+    "test": "bun test --isolate tests/unit",
     "test:e2e": "node scripts/test-local.mjs",
     "test:smoke": "node tests/smoke.mjs",
     "db:migrate": "wrangler d1 migrations apply ccdvf-practice --remote",
@@ -30,18 +33,19 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261117.1",
+    "@types/bun": "1.5.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "oxlint": "^1.94.0",
+    "bun": "1.5.0",
     "playwright-core": "1.65.1",
     "typescript": "~6.0.3",
     "vite": "^8.3.8",
-    "vitest": "5.1.0",
     "wrangler": "^4.163.0"
   },
   "allowScripts": {
+    "bun@1.5.0": true,
     "esbuild@0.28.2": true,
     "workerd@1.20261023.1": true
   }

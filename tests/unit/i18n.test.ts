@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { en } from '../../src/i18n/en'
 import { es } from '../../src/i18n/es'
 import { CERTS } from '../../src/shared/certs'

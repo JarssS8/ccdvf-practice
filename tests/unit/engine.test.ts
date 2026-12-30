@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { ensureAll, inCert, questionIndex, questionsOf, repoQuestions as allQuestions } from '../../src/lib/content'
 import { attemptsOf, buildAttempt, countsForReadiness, isCalibratedBank, domainMisses, domainStats, domainTrends, exposures, isCorrect, latestByQuestion, modeSpec, mostMissed, readiness, resultOf, scoreAttempt } from '../../src/lib/engine'
 import { deck, queue, schedule } from '../../src/lib/srs'

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { ensureCert, flashcardsOf, guideCount, isLoaded, metaOf, notesFor, questionIndex, questionsOf } from '../../src/lib/content'
 import { certById } from '../../src/shared/certs'
 
