@@ -9,7 +9,7 @@
  {
   "id": "fc-cca1346aa4",
   "front": "Developer – Foundations: how many items",
-  "back": "53 items",
+  "back": "70 items, 60 scored",
   "kind": "facts",
   "scope": "developer-foundations"
  },
@@ -23,21 +23,21 @@
  {
   "id": "fc-1cb14e1ecb",
   "front": "Developer – Foundations: heaviest domain and its weight",
-  "back": "Applications and integration at 33.1%",
+  "back": "Applications and integration at 20%",
   "kind": "blueprint",
   "scope": "developer-foundations"
  },
  {
   "id": "fc-0544f7f88b",
   "front": "Developer – Foundations: lightest domain and its weight",
-  "back": "Eval, testing, and debugging at 2.6%",
+  "back": "Security and safety at 8%",
   "kind": "blueprint",
   "scope": "developer-foundations"
  },
  {
   "id": "fc-4c9bec5775",
   "front": "Developer – Foundations: domains in weight order",
-  "back": "Applications and integration 33.1% → Model selection and optimization 16.8% → Agents and workflows 14.7% → Prompt and context engineering 11.0% → Tools and MCPs 10.6% → Security and safety 8.1% → Claude Code 3.1% → Eval, testing, and debugging 2.6%",
+  "back": "Applications and integration 20% → Agents and workflows 17% → Prompt and context engineering 15% → Model selection and optimization 12% → Eval, testing, and debugging 10% → Tools and MCP 10% → Claude Code 8% → Security and safety 8%",
   "kind": "blueprint",
   "scope": "developer-foundations"
  },
@@ -45,6 +45,90 @@
   "id": "fc-4228f38d8a",
   "front": "Developer – Foundations: who is it for",
   "back": "Engineers building on the Claude platform",
+  "kind": "facts",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-ca954778e3",
+  "front": "Developer – Foundations: weight of Applications and integration",
+  "back": "20%",
+  "kind": "blueprint",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-396fe9a8d3",
+  "front": "Developer – Foundations: weight of Agents and workflows",
+  "back": "17%",
+  "kind": "blueprint",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-9225ac81bb",
+  "front": "Developer – Foundations: weight of Prompt and context engineering",
+  "back": "15%",
+  "kind": "blueprint",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-01dac76ee7",
+  "front": "Developer – Foundations: weight of Model selection and optimization",
+  "back": "12%",
+  "kind": "blueprint",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-1372232eea",
+  "front": "Developer – Foundations: weight of Eval, testing, and debugging",
+  "back": "10%",
+  "kind": "blueprint",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-c1ef93a38a",
+  "front": "Developer – Foundations: weight of Tools and MCP",
+  "back": "10%",
+  "kind": "blueprint",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-d3de2f90b0",
+  "front": "Developer – Foundations: weight of Claude Code",
+  "back": "8%",
+  "kind": "blueprint",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-46b84753d8",
+  "front": "Developer – Foundations: weight of Security and safety",
+  "back": "8%",
+  "kind": "blueprint",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-1466295b59",
+  "front": "Developer – Foundations: time limit and pass mark",
+  "back": "120 minutes, passing at 720 on a scale of 100 to 1,000",
+  "kind": "facts",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-abd1e54c4f",
+  "front": "Developer – Foundations: how long the credential lasts",
+  "back": "12 months, renewable free by an open-book assessment on Partner Academy",
+  "kind": "facts",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-8f3b284b9e",
+  "front": "Developer – Foundations: does it count toward partner tier",
+  "back": "Counts toward partner tier",
+  "kind": "facts",
+  "scope": "developer-foundations"
+ },
+ {
+  "id": "fc-b7b1f137bf",
+  "front": "Developer – Foundations: what to prepare with",
+  "back": "Building with the Claude API, Introduction to MCP, Claude Code in Action, Introduction to agent skills, Introduction to subagents",
   "kind": "facts",
   "scope": "developer-foundations"
  },
@@ -112,6 +196,27 @@
   "scope": "developer-foundations"
  },
  {
+  "id": "fc-5ff24fb815",
+  "front": "Which exams were revised on 7 December 2026",
+  "back": "Associate – Foundations, Developer – Foundations, and Architect – Professional. Architect – Foundations and Developer – Professional are unchanged",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
+  "id": "fc-2eeb80a8c4",
+  "front": "What those three exams became on 7 December 2026",
+  "back": "70 items, of which 60 are scored and 10 unscored, scenario-based multiple-choice only, with rewritten blueprints",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
+  "id": "fc-548cdf5bdf",
+  "front": "What the 7 December 2026 revision did not change",
+  "back": "120 minutes, 720 on the 100 to 1,000 scale, the fees, 12 months of validity, and the retake rules",
+  "kind": "facts",
+  "scope": "shared"
+ },
+ {
   "id": "fc-0477602df0",
   "front": "Passing score on every Claude certification exam",
   "back": "720 on a scaled range of 100 to 1,000",
@@ -163,7 +268,7 @@
  {
   "id": "fc-c16f777e56",
   "front": "Free cancellation or reschedule window",
-  "back": "At least 24 hours before the appointment; inside that, the fee is forfeited",
+  "back": "One hour before an online exam, 48 hours before a test center exam; later than that, the fee is forfeited",
   "kind": "policy",
   "scope": "shared"
  },
@@ -268,7 +373,7 @@
  {
   "id": "fc-f027016441",
   "front": "Glossary: Domain weight",
-  "back": "The approximate share of scored items drawn from a domain, for example 33.1% for the Developer exam's Applications and integration domain",
+  "back": "The approximate share of scored items drawn from a domain, for example 20% for the Developer exam's Applications and integration domain",
   "kind": "glossary",
   "scope": "shared"
  },
@@ -303,7 +408,7 @@
  {
   "id": "fc-0f342a105e",
   "front": "Glossary: Cut score",
-  "back": "The passing threshold: 720 scaled, for all four exams",
+  "back": "The passing threshold: 720 scaled, for all five exams",
   "kind": "glossary",
   "scope": "shared"
  },
